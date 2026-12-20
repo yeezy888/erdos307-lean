@@ -1,0 +1,2 @@
+BEGIN max=499 target=2/1 budget=967095528386735 cut=24 threads=100 tmax=24 tasks=6552
+DONE max=499 n=95 shards=[0,1)/1 B=32 G=5 roots=6552/6552 prefix=276727 built=2712173911 probes=2232610737 pairs=5603720371 light=42949 leaves=0 rankloss=530 seconds=1.7468

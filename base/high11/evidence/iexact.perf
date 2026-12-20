@@ -1,0 +1,68 @@
+completed 1000
+completed 2000
+completed 3000
+completed 4000
+completed 5000
+completed 6000
+completed 7000
+completed 8000
+completed 9000
+completed 10000
+completed 11000
+completed 12000
+completed 13000
+completed 14000
+completed 15000
+completed 16000
+completed 17000
+completed 18000
+completed 19000
+completed 20000
+completed 21000
+completed 22000
+completed 23000
+completed 24000
+completed 25000
+completed 26000
+completed 27000
+completed 28000
+completed 29000
+completed 30000
+completed 31000
+completed 32000
+completed 33000
+completed 34000
+completed 35000
+completed 36000
+completed 37000
+completed 38000
+completed 39000
+completed 40000
+completed 41000
+completed 42000
+completed 43000
+completed 44000
+completed 45000
+completed 46000
+completed 47000
+completed 48000
+completed 49000
+completed 50000
+      611.28 real      1750.39 user        29.79 sys
+           333152256  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               20904  page reclaims
+                  20  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  14  voluntary context switches
+             6706206  involuntary context switches
+      18582461671657  instructions retired
+       7060617901898  cycles elapsed
+           333087392  peak memory footprint

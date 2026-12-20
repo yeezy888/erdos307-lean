@@ -1,0 +1,10 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking high13/PrimeMass
+Checking high13/Reference
+Checking high13/Bounds13
+Checking high13/Split13
+Checking high15/Start15
+'E307.Level15.start15' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Start15
+replaying Start15 with --fresh
+Start15 checked. This is a necessary bound, not an exclusion.

@@ -1,0 +1,13 @@
+pass 4 4 13 73 8 terminals
+pass 4 8 13 73 49 terminals
+pass 6 6 19 73 11 terminals
+pass 6 12 19 73 209 terminals
+pass 8 8 29 73 0 terminals
+pass 8 16 29 73 144 terminals
+pass 10 10 37 73 0 terminals
+pass 10 20 37 73 41 terminals
+pass 12 12 43 73 0 terminals
+pass 12 24 43 73 17 terminals
+pass 15 15 59 73 0 terminals
+pass 15 30 59 73 1 terminals
+PASS small cases 48

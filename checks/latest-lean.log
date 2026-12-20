@@ -1,0 +1,129 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling Weights19
+Compiling Select19
+'E307.Dec19.two_sided_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Weights13
+Compiling Numeric13
+'E307.Tail13.numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Select13
+'E307.Tail13.tail_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Core19
+Compiling Terminal19
+'E307.Dec19.Leaves.certified_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Leaves601
+'E307.Dec19.Leaves.excluded601' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Leaves613
+'E307.Dec19.Leaves.excluded613' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Leaves2000000000
+'E307.Dec19.Leaves.excluded2000000000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Range12
+'E307.Range12.easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Range12.last_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Range12.one_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling SquareTail19
+'E307.SquareTail19.tail_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.SquareTail19.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.SquareTail19.large_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.SquareTail19.square_sieve_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Frontier19
+'E307.Frontier19.drop_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Frontier19.conservative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Frontier19.adjacent_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Frontier19.keys' does not depend on any axioms
+'E307.Frontier19.chunks' depends on axioms: [propext, Quot.sound]
+Compiling Half19
+'E307.Half19.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Half19.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Kloosterman19
+'E307.Kloosterman19.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Kloosterman19.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Kloosterman19.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Kloosterman19.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Kloosterman19.two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Range10
+'E307.Range10.det_trans' depends on axioms: [propext, Quot.sound]
+'E307.Range10.cases4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Range10.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Range10.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Range10.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Range10.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Triple19
+'E307.Triple19.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Triple19.quadratic' depends on axioms: [propext]
+'E307.Triple19.root' depends on axioms: [propext]
+'E307.Triple19.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Triple19.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Mark19
+'E307.Mark19.permCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Mark19.hyperbola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Mark19.localStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Mark19.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Mark19.Curved.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Gap19
+'E307.Gap19.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Gap19.recurrence' depends on axioms: [propext, Quot.sound]
+'E307.Gap19.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Gap19.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Gap19.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Gap19.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Gap19.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Weights9
+Compiling Slices9
+Compiling Margins9
+Compiling Select9
+'E307.Tail9.tail_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Graph19
+Compiling Witness19
+'E307.Graph.graph78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Graph.graph84' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay
+replaying Weights19 with --fresh
+PASS Weights19
+replaying Select19 with --fresh
+PASS Select19
+replaying Weights13 with --fresh
+PASS Weights13
+replaying Numeric13 with --fresh
+PASS Numeric13
+replaying Select13 with --fresh
+PASS Select13
+replaying Core19 with --fresh
+PASS Core19
+replaying Terminal19 with --fresh
+PASS Terminal19
+replaying Leaves601 with --fresh
+PASS Leaves601
+replaying Leaves613 with --fresh
+PASS Leaves613
+replaying Leaves2000000000 with --fresh
+PASS Leaves2000000000
+replaying Range12 with --fresh
+PASS Range12
+replaying SquareTail19 with --fresh
+PASS SquareTail19
+replaying Frontier19 with --fresh
+PASS Frontier19
+replaying Half19 with --fresh
+PASS Half19
+replaying Kloosterman19 with --fresh
+PASS Kloosterman19
+replaying Range10 with --fresh
+PASS Range10
+replaying Triple19 with --fresh
+PASS Triple19
+replaying Mark19 with --fresh
+PASS Mark19
+replaying Gap19 with --fresh
+PASS Gap19
+replaying Weights9 with --fresh
+PASS Weights9
+replaying Slices9 with --fresh
+PASS Slices9
+replaying Margins9 with --fresh
+PASS Margins9
+replaying Select9 with --fresh
+PASS Select9
+replaying Graph19 with --fresh
+PASS Graph19
+replaying Witness19 with --fresh
+PASS Witness19

@@ -1,0 +1,8 @@
+BEGIN k=61 H=122 B=83 low=1048576 top=2097151 target=2/1 lo=82025 hi=155611 cap=4000000
+JOIN r=1 stored=R key=17 records=73586 expanded=73586 probes=11155911 L=19999990463320500,403990460 R=-59088703115065,23018518
+STEP r=1 rows=73586 comparisons=6258828 tested=0 leaves=0 sec=0.45498
+JOIN r=2 stored=L key=19 records=439025 expanded=439025 probes=3652614 L=19976895775098790,394806798 R=-23501514502965,31548082
+STEP r=2 rows=439025 comparisons=3059931 tested=0 leaves=0 sec=0.10884
+JOIN r=3 stored=L key=13 records=4738 expanded=4738 probes=4832041 L=19954116731818607,385602317 R=12599568529526,40055957
+STEP r=3 rows=4738 comparisons=2794965 tested=0 leaves=0 sec=0.06183
+DONE k=61 H=122 B=83 low=1048576 top=2097151 levels=3 comparisons=12113724 tested=0 leaves=0 sec=0.6836

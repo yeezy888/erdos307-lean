@@ -1,0 +1,8 @@
+DIRECT 5 6 17 53 7 10 23 PASS
+DIRECT 6 8 23 67 9 10 39 PASS
+DIRECT 6 7 23 67 1 1 17 PASS
+DIRECT 8 9 31 67 9 10 8 PASS
+DIRECT 9 12 31 67 10 10 15 PASS
+DIRECT 7 10 37 71 11 10 23 PASS
+successful comparisons 164 two-pass joins tested 2
+139 regression on individual maxima PASS 692 checks

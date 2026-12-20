@@ -1,0 +1,2 @@
+size=58 range 5 6 200000 checked=17981 feasible=8002 nodes=2500119 cfs=1488736 closed=1225201 leaves=87 maxdepth=118 failed=0 seconds=13.1376
+size=58 range 7 8 200000 checked=17980 feasible=7205 nodes=14491684 cfs=9769024 closed=8088354 leaves=6277 maxdepth=218 failed=0 seconds=81.2254

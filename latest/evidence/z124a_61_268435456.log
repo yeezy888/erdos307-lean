@@ -1,0 +1,4 @@
+BEGIN k=61 H=124 B=96 low=268435456 top=405713970 target=2/1 lo=14630843 hi=21624621 cap=13000000
+JOIN r=1 stored=L key=12 records=2521 expanded=2521 probes=6993778 L=19999999962747097,402568452 R=-59088703115065,29985108
+STEP r=1 rows=2521 comparisons=4302382 tested=0 leaves=0 sec=0.08543
+DONE k=61 H=124 B=96 low=268435456 top=405713970 levels=1 comparisons=4302382 tested=0 leaves=0 sec=7.5949

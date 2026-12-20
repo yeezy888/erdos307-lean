@@ -1,0 +1,5 @@
+x congruent to 3 mod 2525 : 10 residues, all excluded
+x congruent to 4 mod 6975 : 30 residues, all excluded
+x congruent to 8 mod 28 : 4 residues, all excluded
+excluded primes and ranks [(2, 3), (3, 3), (13, 7), (17, 9), (19, 9), (23, 6), (29, 7), (31, 15), (53, 27), (61, 15), (71, 35), (79, 39), (83, 21), (97, 49), (107, 9), (109, 27), (137, 69), (167, 42), (173, 87), (181, 45), (197, 99), (211, 21), (223, 56), (227, 57), (229, 57), (239, 119), (241, 30), (257, 129), (271, 135), (281, 7)]
+analytic constants verified using rational arithmetic

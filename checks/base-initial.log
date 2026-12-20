@@ -1,0 +1,476 @@
+== audit ==
+191 Lean sources match the inventory.
+417 verification files match SHA256SUMS.txt.
+x congruent to 3 mod 2525 : 10 residues, all excluded
+x congruent to 4 mod 6975 : 30 residues, all excluded
+x congruent to 8 mod 28 : 4 residues, all excluded
+excluded primes and ranks [(2, 3), (3, 3), (13, 7), (17, 9), (19, 9), (23, 6), (29, 7), (31, 15), (53, 27), (61, 15), (71, 35), (79, 39), (83, 21), (97, 49), (107, 9), (109, 27), (137, 69), (167, 42), (173, 87), (181, 45), (197, 99), (211, 21), (223, 56), (227, 57), (229, 57), (239, 119), (241, 30), (257, 129), (271, 135), (281, 7)]
+analytic constants verified using rational arithmetic
+59-element unions 1532310 by extras [(0, 1579), (1, 149703), (2, 676616), (3, 616259), (4, 87235), (5, 918)]
+59-element unions 50481 by extras [(0, 1), (1, 706), (2, 11980), (3, 27351), (4, 10064), (5, 379)]
+nonpositive terminal denominators 3
+planted terminal identities 4
+prime-square tests 58140
+OK
+59-element unions 1533005 by extras [(0, 1579), (1, 150038), (2, 676750), (3, 616442), (4, 87278), (5, 918)]
+59-element unions 50108 by extras [(0, 1), (1, 701), (2, 11926), (3, 27146), (4, 9959), (5, 375)]
+prefix proof cross-check 12 (69978, (2, 3, 107, 109))
+prefix proof cross-check 13 (5272635, (3, 5, 17, 23, 29, 31))
+anchor cross-check 8073 5472654
+anchor cross-check 59 1330665
+high13 ifirst recovered nonpositive terminal denominators 4
+high13 irest recovered nonpositive terminal denominators 56
+high14 iall recovered nonpositive terminal denominators 2
+exact fractional refinement checks 6000
+planted terminal identities 4
+prime-square tests 58140
+OK
+odd side minimum product 822891775397605193867790505717795363990583661334824624707314926098627967065375935455
+exact bound implies z > 10^21
+G [2, 3, 23, 97, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281]
+D(G) 17293859979321846074185570146 > 2^93
+coarse interval and strict mass-product tests passed
+exact completion fails: z is not integral and z < 10^21
+remainder of (D(Q) - D(G)) modulo N(G) 7606137893942026940173408587
+six-prime prefixes 561 maximum product 8700405
+seven-prime anchors 639 maximum product 95704455
+price ceiling 1200736475 sum of bits <= 9133
+short progressions vs direct test 4354
+59-element unions 1533005 by extras [(0, 1579), (1, 150038), (2, 676750), (3, 616442), (4, 87278), (5, 918)]
+59-element unions 50108 by extras [(0, 1), (1, 701), (2, 11926), (3, 27146), (4, 9959), (5, 375)]
+high16 iall recovered nonpositive terminal denominators 65
+OK
+49961/49961 certificates passed the independent omission-based reconstruction
+error negative, zero, positive: 25016 0 24945
+maximal error/budget and denominator/budget (decimal display only) 0.9999832359555718 0.9027040786889733
+Source and arithmetic diagnostics passed. Full enumerations were not run.
+== power ==
+Verification directory base/power/.check/run-BDIaXy
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling PrimeMass
+Compiling Kernel
+Compiling Tensor
+Compiling Weights
+Compiling Symbols
+Compiling Sieve
+'E307.PS.square_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Heights
+Compiling Primes
+Compiling SquareBound
+'E307.PS.fixed_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Energy
+'E307.PS.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Incidence
+'E307.PS.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Relation
+Compiling Gap
+'E307.PS.light_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Scale
+Compiling BoxBound
+'E307.PS.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Smooth
+'E307.PS.smooth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Large
+'E307.PS.large_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Total
+'E307.PS.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Power
+'E307.PS.mem_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.all_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Power
+replaying Power with --fresh
+All checks passed.
+== joint ==
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling joint/PrimeMass
+Compiling joint/Jump
+'E307.SumCase.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/Sum
+'E307.SumCase.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/SumDelete
+'E307.SumCase.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.SumCase.topTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.SumCase.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/Recurrence
+Compiling joint/Residues
+Compiling joint/Obstructions
+'E307.Joint.restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffJump
+'E307.Diff.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffCore
+'E307.Diff.two_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffWalk
+'E307.Diff.make_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffDelete
+'E307.Diff.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffJacobi
+'E307.Diff.impossible_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffX
+'E307.Diff.no_odd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffRule
+'E307.Diff.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Diff.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Diff.more_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/Cuts
+'E307.Cuts.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.belowBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/TwoSide
+'E307.Cuts.noSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/Two
+'E307.Cuts.casesPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.classifyPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.uniquePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.noEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Two with --fresh
+== main ==
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Index 41. Exact identity checks passed. Digits of Y, R, R2: 2221 836 832
+Order: 5749145064350333 | R-1; gcd(x-1,R) = 1 and x^L mod R = 1
+R < L^54, 53 R < n L. The second obstruction requires gcd(R2,B!)=1 for B = 28485204464640
+Generated sources match. Compiling the standalone file.
+'E307.three_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.four_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1471' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1087' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.necessary61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.second_bound_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.huge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bound213_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height263_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height259_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.identify' depends on axioms: [propext]
+'E307.Index41.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.no_reciprocal_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.exclude_index41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.via_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Erdos307
+replaying Erdos307 with --fresh
+Checks completed.
+== index ==
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+'E307.Index41.identify' depends on axioms: [propext]
+'E307.Index41.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.no_reciprocal_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.exclude_index41' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Index41
+== general ==
+Verification directory base/general/.check/run-o3hIRv
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling PrimeMass
+Compiling Count8
+'E307.Splice.count8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Signs
+'E307.Splice.mark_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Block8
+'E307.Splice.countA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Splice.countB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Blocks
+'E307.Splice.split8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Growth
+'E307.Splice.case_two_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Weighted
+'E307.Shift.weight_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Window
+'E307.Shift.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Packing
+'E307.Shift.same_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling LineBound
+'E307.Shift.line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Cycles
+'E307.Shift.sqrt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Shift.fixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling UnionCover
+'E307.Shift.flex_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling PairTags
+'E307.Shift.pair_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Shift.tag_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Hyperbola
+'E307.Shift.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Slices
+'E307.Shift.uniform_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Results
+'E307.Splice.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Shift.sqrt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Shift.uniform_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Results
+replaying Results with --fresh
+All checks passed.
+== layers ==
+Verification directory base/layers/.check/run-KFWCjA
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling PrimeMass
+Compiling Kernel
+Compiling Tensor
+Compiling Weights
+Compiling Symbols
+Compiling Sieve
+'E307.PS.square_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Heights
+Compiling Primes
+Compiling SquareBound
+'E307.PS.fixed_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Energy
+'E307.PS.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Incidence
+'E307.PS.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Relation
+Compiling Gap
+'E307.PS.light_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Scale
+Compiling Cross
+Compiling LayerSymbols
+Compiling RectSieve
+'E307.PS.layer_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling LayerBox
+Compiling LayerSmall
+'E307.PS.layer_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling LayerLarge
+'E307.PS.layer_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Layers
+'E307.PS.in_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.square_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.all_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.minus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.forced_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Layers
+replaying Layers with --fresh
+All checks passed.
+== gates ==
+Verification directory base/gates/.check/run-hcPprQ
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling PrimeMass
+Compiling Kernel
+Compiling Tensor
+Compiling Weights
+Compiling Symbols
+Compiling Sieve
+'E307.PS.square_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Heights
+Compiling Primes
+Compiling SquareBound
+'E307.PS.fixed_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Energy
+'E307.PS.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Incidence
+'E307.PS.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Relation
+Compiling Gap
+'E307.PS.light_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Scale
+Compiling BoxBound
+'E307.PS.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Smooth
+'E307.PS.smooth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Large
+'E307.PS.large_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Total
+'E307.PS.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Power
+'E307.PS.mem_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.all_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Affine
+'E307.PS.Gate.local_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling AffineGap
+'E307.PS.Gate.prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling AffineBox
+'E307.PS.Gate.aff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling AffineSmooth
+'E307.PS.Gate.calm_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling AffineLarge
+'E307.PS.Gate.aff_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling AffineCount
+'E307.PS.Gate.affine_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Roots
+'E307.PS.Gate.normalize_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RootLines
+'E307.PS.Gate.line_lhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.line_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RootCover
+'E307.PS.Gate.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RootCount
+'E307.PS.Gate.repeat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Gates
+'E307.PS.Gate.mem_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.mem_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.cycle_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.shifts_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.all_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.both_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Gates
+replaying Gates with --fresh
+All checks passed.
+== start15 ==
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking high13/PrimeMass
+Checking high13/Reference
+Checking high13/Bounds13
+Checking high13/Split13
+Checking high15/Start15
+'E307.Level15.start15' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Start15
+replaying Start15 with --fresh
+Start15 checked. This is a necessary bound, not an exclusion.
+== branches ==
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling high11/PrimeMass
+Compiling high11/Reference
+Compiling high11/Bounds11
+Compiling high11/Split11
+Compiling high11/Ten11
+Compiling high11/Gap11
+Compiling high11/High11
+Compiling high11/Far11
+Compiling high11/Witness11
+'E307.Level11.no_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling high11/Reduce11
+'E307.Level11.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Level11.not11_50_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling high11/Check11
+'E307.Level11.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Check11 with --fresh
+Compiling joint/PrimeMass
+Compiling joint/Recurrence
+Compiling joint/Residues
+Compiling joint/Obstructions
+'E307.Joint.restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Obstructions with --fresh
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling high13/PrimeMass
+Compiling high13/Reference
+Compiling high13/Bounds13
+Compiling high13/Split13
+Compiling high13/High13
+Compiling high13/Front
+Compiling high13/Dyadic
+Compiling high13/Block
+Compiling high13/Gap13
+Compiling high13/Far13
+Compiling high13/Reduce13
+'E307.Level13.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Level13.not13_48_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling high13/Witness13
+'E307.Level13.no_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling high13/Check13
+'E307.Level13.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling high13/Odd14
+Compiling high13/Split14
+Compiling high13/Check14
+'E307.Level14.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Level14.not14_47_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Level14.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Check14 with --fresh
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking high13/PrimeMass
+Checking high13/Reference
+Checking high13/Bounds13
+Checking high13/Split13
+Checking high13/Front
+Checking high13/Dyadic
+Checking high13/Block
+Checking high13/Gap13
+Checking high13/Far13
+Checking high13/Witness13
+'E307.Level13.no_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking high16/Odd16
+Checking high16/Split16
+Checking high16/Price16
+'E307.Level16.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking high16/Reduce16
+'E307.Level16.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Level16.not16_45_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking high16/Check16
+'E307.Level16.no_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Level16.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Check16 with --fresh
+Check16 reduction completed.
+== height ==
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking Erdos307
+'E307.three_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.four_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1471' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1087' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.necessary61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.second_bound_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.huge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bound213_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height263_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height259_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.identify' depends on axioms: [propext]
+'E307.Index41.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.no_reciprocal_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.exclude_index41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.via_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Checks
+Checking Coverage
+Checking Radius
+Checking Period
+Checking LocalGap
+Checking Collect
+Checking Gap
+Checking HeightCore
+'E307.Det.height_of_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Det.gap59_of_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Deletion
+Checking Short
+Checking ModPair
+Checking Signed
+'E307.Det.no_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Data01
+Checking Data02
+Checking Data03
+Checking Data04
+Checking Data05
+Checking Data06
+Checking Data07
+Checking Data08
+'E307.Det.branch0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Height300
+'E307.gap59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.gap59_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height300' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.no_short61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.no_signed61' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Height300 with --fresh
+Height300 checks completed.
+== oldheight ==
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+{'nodes': 789, 'certificates': 49961, 'blocks': 395}
+Checking Erdos307...
+'E307.three_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.four_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1471' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1087' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.necessary61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.second_bound_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.huge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bound213_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height263_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height259_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.identify' depends on axioms: [propext]
+'E307.Index41.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.no_reciprocal_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.exclude_index41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.via_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Approx...
+Checking Quadratic...
+Checking Connector...
+'E307.CF.height_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tests...
+'E307.CF.branch0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Height346...
+'E307.height346' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Height346 with --fresh
+Height346 checks completed.
+Selected checks completed.

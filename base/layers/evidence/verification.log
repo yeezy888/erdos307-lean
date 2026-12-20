@@ -1,0 +1,40 @@
+Verification directory .check/run-tdiIGQ
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling PrimeMass
+Compiling Kernel
+Compiling Tensor
+Compiling Weights
+Compiling Symbols
+Compiling Sieve
+'E307.PS.square_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Heights
+Compiling Primes
+Compiling SquareBound
+'E307.PS.fixed_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Energy
+'E307.PS.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Incidence
+'E307.PS.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Relation
+Compiling Gap
+'E307.PS.light_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Scale
+Compiling Cross
+Compiling LayerSymbols
+Compiling RectSieve
+'E307.PS.layer_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling LayerBox
+Compiling LayerSmall
+'E307.PS.layer_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling LayerLarge
+'E307.PS.layer_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Layers
+'E307.PS.in_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.square_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.all_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.minus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.forced_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Layers
+replaying Layers with --fresh
+All checks passed.

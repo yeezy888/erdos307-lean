@@ -1,0 +1,10 @@
+cut=10000 c=0.42824950546 kappa=0.0164057401 arg_G=-0.116375930 (estimates)
+cut=100000 c=0.42824950568 kappa=0.0164057327 arg_G=-0.116379786 (estimates)
+cut=1000000 c=0.42824950568 kappa=0.0164057321 arg_G=-0.116380104 (estimates)
+direct 100 46
+direct 1000 457
+direct 10000 4485
+direct 100000 44324
+direct 1000000 440434
+Mobius and Ramanujan 10000 4485 frequency 6 54.73699861601925
+PASS enumeration, frequency split, pairing at six cutoffs

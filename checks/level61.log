@@ -1,0 +1,19 @@
+restored u18.hit 04a51d71d86384ced4b9ebb4eda57d5aa7f678ed72c5d8aa43356fa9aececc0a
+restored u20.hit 85afca7d87ac6ade6a3a4855dc00407cccf1560b0f56db0ec1af453598c8460c
+n, max prime, min gap: 49961 787 7.144511906066359e-09
+gap > 10^(-k) for k = 9
+min and max product 87714969705038411076272137418539099801877190558970371113762453702525982911939243939521562715111692818014473106390 249211845335253536162549357936426973083311729133247949698668054382266962280491642528532382154487011724828123952090
+common prefix lengths: [(39, 3), (40, 13), (41, 21), (42, 104), (43, 134), (44, 221), (45, 279), (46, 940), (47, 2509), (48, 3298), (49, 3685), (50, 4574), (51, 6023), (52, 6057), (53, 7811), (54, 6821), (55, 4610), (56, 2173), (57, 605), (58, 79), (59, 1)]
+distinct prefixes [(30, 1), (31, 1), (32, 1), (33, 1), (34, 1), (35, 1), (36, 1), (37, 1), (38, 1), (39, 1), (40, 2), (41, 3), (42, 4), (43, 5), (44, 6), (45, 7), (46, 8), (47, 10), (48, 14), (49, 19), (50, 27), (51, 43), (52, 68), (53, 110), (54, 193), (55, 360), (56, 726), (57, 1783), (58, 6405), (59, 49961)]
+number below 2: 0
+A 6469693230 records 49961 widths 61527313128 35298572054340
+rows checked 49961 matches 76816 cases {('positive', 'nonintegral', 'nonintegral', 'nonintegral'): 76816}
+No admissible placement at second-largest prime >= 10^20
+core count 49961 width range 101838311353 58425222705693 mean 481146659753
+probes 209551622144 average buckets 8.001605405143597
+rows 49961 probes 209551622144 rows with matches 49961
+counts {'fails ArithmeticTest': 3680589, 'matches': 3680589, 'window': 3680589}
+mask-set SHA256 03811f7a421cc6f1e6d4376c454f0b695f7f6389f389118b92a9cd059d55c709
+10^20 hits recovered 76816
+No split satisfies the required conditions at second-largest prime >= 10^18.
+Both exact checks completed.

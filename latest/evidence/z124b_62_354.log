@@ -1,0 +1,22 @@
+BEGIN k=62 H=124 B=61,64,65,67,69,70,71 low=354 top=616 target=2/1 lo=71 hi=112 cap=23000000
+JOIN r=1 stored=R key=10 records=41 expanded=41 probes=10221 L=19972144846796657,423028435 R=-94424392161002,21444815
+STEP r=1 lb=64 rb=61 rows=41 comparisons=427 tested=0 leaves=0 sec=0.00042
+JOIN r=2 stored=R key=15 records=1107 expanded=1107 probes=438943 L=19940195965007519,414335721 R=-59088703115065,29985108
+STEP r=2 lb=65 rb=64 rows=1107 comparisons=14996 tested=0 leaves=0 sec=0.01704
+JOIN r=3 stored=R key=18 records=16195 expanded=16195 probes=17853397 L=19910387625109197,405539210 R=-23501514502965,38514672
+STEP r=3 lb=67 rb=65 rows=16195 comparisons=1103296 tested=0 leaves=0 sec=0.57746
+JOIN r=4 stored=R key=22 records=148994 expanded=148994 probes=110755394 L=19884999517359230,396517835 R=12599568529526,47022547
+STEP r=4 lb=69 rb=67 rows=148994 comparisons=3936318 tested=0 leaves=0 sec=3.64711
+JOIN r=5 stored=R key=23 records=962598 expanded=962598 probes=110139243 L=19861105331891899,387404875 R=49499937533217,55497294
+STEP r=5 lb=70 rb=69 rows=962598 comparisons=12639131 tested=0 leaves=0 sec=6.78383
+JOIN r=6 stored=R key=23 records=5245786 expanded=5245786 probes=52290143 L=19837263742172019,378282085 R=86674658722809,63960835
+STEP r=6 lb=71 rb=70 rows=5245786 comparisons=32697953 tested=0 leaves=0 sec=6.24501
+JOIN r=7 stored=L key=24 records=8608162 expanded=8608162 probes=22462897 L=19814696496319425,369082826 R=124697472411022,72390252
+STEP r=7 lb=71 rb=71 rows=8608162 comparisons=11526854 tested=0 leaves=0 sec=1.96065
+JOIN r=8 stored=L key=23 records=1032848 expanded=1032848 probes=70273324 L=19789758840459075,360015309 R=163607978247598,80784757
+STEP r=8 lb=71 rb=71 rows=1032848 comparisons=8649287 tested=0 leaves=0 sec=1.18782
+JOIN r=9 stored=L key=20 records=53261 expanded=53261 probes=27460597 L=19765308962708463,350917909 R=203448615697798,89143526
+STEP r=9 lb=71 rb=71 rows=53261 comparisons=1393261 tested=0 leaves=0 sec=0.24330
+JOIN r=10 stored=L key=14 records=620 expanded=620 probes=144400 L=19741442614259775,341783967 R=244942391631408,97440791
+STEP r=10 lb=71 rb=71 rows=620 comparisons=5425 tested=0 leaves=0 sec=0.00134
+DONE k=62 H=124 B=61,64,65,67,69,70,71 low=354 top=616 levels=10 comparisons=71966948 tested=0 leaves=0 sec=20.6988

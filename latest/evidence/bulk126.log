@@ -1,0 +1,36 @@
+PASS v126a_61_17600000001.log {'files': 1, 'segments': 39, 'primes': 954599019, 'cores': 855522, 'comparisons': 323082, 'hits': 0, 'leaves': 0}
+PASS v126a_61_2000000001.log {'files': 1, 'segments': 26, 'primes': 682534363, 'cores': 3431595296, 'comparisons': 1380370738, 'hits': 0, 'leaves': 0}
+PASS v126a_62_1024.log {'files': 1, 'cuts': 881, 'levels': 17, 'rounds': 21, 'comparisons': 74907109, 'tested': 0, 'leaves': 0}
+PASS v126a_62_1048576.log {'files': 1, 'cuts': 890, 'levels': 8, 'rounds': 31, 'comparisons': 29121278785, 'tested': 30, 'leaves': 0}
+PASS v126a_62_131072.log {'files': 1, 'cuts': 1709, 'levels': 17, 'rounds': 34, 'comparisons': 12686935525, 'tested': 12, 'leaves': 0}
+PASS v126a_62_16384.log {'files': 1, 'cuts': 3087, 'levels': 19, 'rounds': 24, 'comparisons': 7939794440, 'tested': 6, 'leaves': 0}
+PASS v126a_62_16777216.log {'files': 1, 'cuts': 323, 'levels': 3, 'rounds': 6, 'comparisons': 158163215, 'tested': 0, 'leaves': 0}
+PASS v126a_62_2048.log {'files': 1, 'cuts': 1243, 'levels': 16, 'rounds': 20, 'comparisons': 85788129, 'tested': 1, 'leaves': 0}
+PASS v126a_62_2097152.log {'files': 1, 'cuts': 733, 'levels': 6, 'rounds': 27, 'comparisons': 30714444340, 'tested': 39, 'leaves': 0}
+PASS v126a_62_262144.log {'files': 1, 'cuts': 1393, 'levels': 14, 'rounds': 34, 'comparisons': 19477956752, 'tested': 17, 'leaves': 0}
+PASS v126a_62_32768.log {'files': 1, 'cuts': 2692, 'levels': 19, 'rounds': 25, 'comparisons': 3739406822, 'tested': 5, 'leaves': 0}
+PASS v126a_62_33554432.log {'files': 1, 'cuts': 202, 'levels': 2, 'rounds': 3, 'comparisons': 56200732, 'tested': 0, 'leaves': 0}
+PASS v126a_62_4096.log {'files': 1, 'cuts': 1670, 'levels': 17, 'rounds': 21, 'comparisons': 206255275, 'tested': 1, 'leaves': 0}
+PASS v126a_62_4194304.log {'files': 1, 'cuts': 593, 'levels': 5, 'rounds': 24, 'comparisons': 24482787881, 'tested': 27, 'leaves': 0}
+PASS v126a_62_524288.log {'files': 1, 'cuts': 1110, 'levels': 11, 'rounds': 33, 'comparisons': 25081156895, 'tested': 24, 'leaves': 0}
+PASS v126a_62_617.log {'files': 1, 'cuts': 634, 'levels': 16, 'rounds': 18, 'comparisons': 50260756, 'tested': 0, 'leaves': 0}
+PASS v126a_62_65536.log {'files': 1, 'cuts': 2128, 'levels': 19, 'rounds': 29, 'comparisons': 6753712169, 'tested': 5, 'leaves': 0}
+PASS v126a_62_67108864.log {'files': 1, 'cuts': 98, 'levels': 1, 'rounds': 1, 'comparisons': 33528633, 'tested': 0, 'leaves': 0}
+PASS v126a_62_8192.log {'files': 1, 'cuts': 2487, 'levels': 18, 'rounds': 23, 'comparisons': 1223564514, 'tested': 3, 'leaves': 0}
+PASS v126a_62_8388608.log {'files': 1, 'cuts': 456, 'levels': 5, 'rounds': 14, 'comparisons': 2930889956, 'tested': 3, 'leaves': 0}
+PASS v126a_63_1024.log {'files': 1, 'cuts': 1072, 'levels': 19, 'rounds': 42, 'comparisons': 22247719293, 'tested': 33, 'leaves': 0}
+PASS v126a_63_16384.log {'files': 1, 'cuts': 613, 'levels': 13, 'rounds': 16, 'comparisons': 218525440, 'tested': 3, 'leaves': 0}
+PASS v126a_63_2048.log {'files': 1, 'cuts': 1176, 'levels': 19, 'rounds': 66, 'comparisons': 41959470875, 'tested': 39, 'leaves': 0}
+PASS v126a_63_32768.log {'files': 1, 'cuts': 443, 'levels': 10, 'rounds': 14, 'comparisons': 27688287, 'tested': 1, 'leaves': 0}
+PASS v126a_63_4096.log {'files': 1, 'cuts': 1021, 'levels': 17, 'rounds': 52, 'comparisons': 23615709004, 'tested': 28, 'leaves': 0}
+PASS v126a_63_617.log {'files': 1, 'cuts': 815, 'levels': 16, 'rounds': 26, 'comparisons': 3833397405, 'tested': 11, 'leaves': 0}
+PASS v126a_63_65536.log {'files': 1, 'cuts': 300, 'levels': 7, 'rounds': 11, 'comparisons': 4599043, 'tested': 0, 'leaves': 0}
+PASS v126a_63_8192.log {'files': 1, 'cuts': 804, 'levels': 16, 'rounds': 30, 'comparisons': 3126915581, 'tested': 3, 'leaves': 0}
+PASS v126a_64_617.log {'files': 1, 'cuts': 134, 'levels': 11, 'rounds': 11, 'comparisons': 9834, 'tested': 0, 'leaves': 0}
+PASS 61 2000000001 40571397028 {'files': 2, 'segments': 65, 'primes': 1637133382, 'cores': 3432450818, 'comparisons': 1380693820}
+PASS 62 617 143361826 {'files': 18, 'cuts': 22329, 'levels': 213, 'rounds': 388, 'comparisons': 164817031928, 'tested': 173}
+PASS 63 617 489289 {'files': 8, 'cuts': 6244, 'levels': 117, 'rounds': 257, 'comparisons': 95034024928, 'tested': 118}
+PASS 64 617 1593 {'files': 1, 'cuts': 134, 'levels': 11, 'rounds': 11, 'comparisons': 9834}
+PASS min(A,B)>9.35 * 10^62
+PASS H=126, applying the two stated largest-prime lower bounds.
+k >= 62 totals {'files': 27, 'cuts': 28707, 'levels': 341, 'rounds': 656, 'comparisons': 259851066690, 'tested': 291}

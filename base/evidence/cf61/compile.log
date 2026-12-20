@@ -1,0 +1,29 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+{'nodes': 789, 'certificates': 49961, 'blocks': 395}
+Checking Erdos307...
+'E307.three_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.four_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1471' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1087' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.necessary61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.second_bound_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.huge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bound213_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height263_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height259_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.identify' depends on axioms: [propext]
+'E307.Index41.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.no_reciprocal_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.exclude_index41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.via_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Approx...
+Checking Quadratic...
+Checking Connector...
+'E307.CF.height_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tests...
+'E307.CF.branch0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Height346...
+'E307.height346' depends on axioms: [propext, Classical.choice, Quot.sound]
+Height346 checks completed.

@@ -1,0 +1,23 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling high11/PrimeMass
+Compiling high11/Reference
+Compiling high11/Bounds11
+Compiling high11/Split11
+Compiling high11/Ten11
+Compiling high11/Gap11
+Compiling high11/High11
+Compiling high11/Far11
+Compiling high11/Witness11
+'E307.Level11.no_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling high11/Reduce11
+'E307.Level11.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Level11.not11_50_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling high11/Check11
+'E307.Level11.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Check11 with --fresh
+Compiling joint/PrimeMass
+Compiling joint/Recurrence
+Compiling joint/Residues
+Compiling joint/Obstructions
+'E307.Joint.restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Obstructions with --fresh

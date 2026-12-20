@@ -1,0 +1,22 @@
+verified all 268435456 indexed masks
+planted=20002 OK
+100 rows, 3538 hits, 2.22371 seconds
+2500 rows, 132657 hits, 65.4726 seconds
+5000 rows, 290067 hits, 139.618 seconds
+7500 rows, 457008 hits, 211.104 seconds
+10000 rows, 614404 hits, 272.046 seconds
+12500 rows, 784973 hits, 341.21 seconds
+15000 rows, 960858 hits, 430.56 seconds
+17500 rows, 1131040 hits, 508.815 seconds
+20000 rows, 1314709 hits, 582.721 seconds
+22500 rows, 1502667 hits, 663.336 seconds
+25000 rows, 1677048 hits, 743.264 seconds
+27500 rows, 1872565 hits, 835.164 seconds
+30000 rows, 2052251 hits, 924.209 seconds
+32500 rows, 2252313 hits, 1016.98 seconds
+35000 rows, 2449610 hits, 1093.51 seconds
+37500 rows, 2643192 hits, 1168.06 seconds
+40000 rows, 2843197 hits, 1243.06 seconds
+42500 rows, 3056201 hits, 1319.72 seconds
+45000 rows, 3254541 hits, 1392.41 seconds
+47500 rows, 3463318 hits, 1469.58 seconds

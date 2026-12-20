@@ -1,0 +1,10 @@
+sum of 1/p over first 58 primes = 1.9987400431470443
+sum of 1/p over first 59 primes = 2.0023501514502935 ; delta = 0.0023501514502934553
+m=1 f(m)=0.0000514 < delta
+m=2 f(m)=0.0002079 < delta
+m=3 f(m)=0.0005124 < delta
+m=4 f(m)=0.0010573 < delta
+m=5 f(m)=0.0017329 < delta
+m=6 f(m)=0.0025221 >= delta
+m=7 f(m)=0.0035169 >= delta
+added primes satisfy a < 1/(1/277-delta) = 793.6779721100545 ; largest prime below that: 787

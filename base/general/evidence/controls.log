@@ -1,0 +1,10 @@
+Original build is not modified.
+BadGap rejected
+BadGap.lean:74:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+BadWeight rejected
+BadWeight.lean:131:38: error: unsolved goals
+BadBlock rejected
+BadBlock.lean:30:35: error: Tactic `decide` proved that the proposition
+BadWindow rejected
+BadWindow.lean:37:39: error: Application type mismatch: The argument
+Four negative controls passed.

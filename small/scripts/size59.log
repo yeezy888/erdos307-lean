@@ -1,0 +1,7 @@
+m=1: 701 sets with h>2
+m=2: 11902 sets with h>2
+m=3: 27071 sets with h>2
+m=4: 9915 sets with h>2
+m=5: 371 sets with h>2
+m=6: 0 sets with h>2
+TOTAL 59-prime sets with h>2: 49961 | criterion hits: [] | 6.3s

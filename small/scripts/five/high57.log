@@ -1,0 +1,4 @@
+q=5 n=57 prefixes=2331004 window=6082588 cfs=6082588 fallback=0 seconds=58.1989
+q=5 n=58 prefixes=1871167490 window=4936126 cfs=0 fallback=0 seconds=26.8329
+q=7 n=57 prefixes=6228591 window=19800431 cfs=19800431 fallback=0 seconds=223.669
+q=7 n=58 prefixes=4362134008 window=7154408 cfs=0 fallback=0 seconds=51.5001

@@ -1,0 +1,5 @@
+q 5 {'W': 719, 'direct': 0, 'direct_sets': 0}
+q 7 {'W': 3533, 'direct': 86, 'direct_sets': 6}
+rows=4252 odd_x=637008936 windows=1517 pairs=2825291
+Remainder {'windows': 1517, 'pairs': 2825291, 'residues': 689}
+Passed

@@ -1,0 +1,14 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking Weights9
+replaying Weights9 with --fresh
+PASS Weights9
+Checking Slices9
+replaying Slices9 with --fresh
+PASS Slices9
+Checking Margins9
+replaying Margins9 with --fresh
+PASS Margins9
+Checking Select9
+'E307.Tail9.tail_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Select9 with --fresh
+PASS Select9

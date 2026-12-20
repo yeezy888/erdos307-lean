@@ -1,0 +1,18 @@
+large t stops at h=8
+large t pairs=937097 possible=0
+h=0 H=1 X=1021 possible=0
+h=1 H=98 X=101855 possible=0
+h=2 H=3312 X=2364754 possible=0
+h=3 H=55896 X=26098926 possible=0
+h=4 H=538894 X=158653975 possible=0
+h=5 H=3197731 X=595431537 possible=0
+h=6 H=11855648 X=1375688617 possible=0
+h=7 H=28721188 X=2004982413 possible=0
+h=8 H=44810127 X=1861208254 possible=0
+h=9 H=36308402 X=1009743271 possible=0
+h=10 H=16062696 X=292665123 possible=0
+h=11 H=3423443 X=40489373 possible=0
+h=12 H=269751 X=1707711 possible=0
+h=13 H=3462 X=11025 possible=0
+bounded t stops at h=14
+bounded t H=145250649 X=7369147855 possible=0

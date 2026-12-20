@@ -1,0 +1,41 @@
+Verification directory .check/run-hihKwe
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling PrimeMass
+Compiling Count8
+'E307.Splice.count8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Signs
+'E307.Splice.mark_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Block8
+'E307.Splice.countA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Splice.countB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Blocks
+'E307.Splice.split8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Growth
+'E307.Splice.case_two_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Weighted
+'E307.Shift.weight_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Window
+'E307.Shift.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Packing
+'E307.Shift.same_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling LineBound
+'E307.Shift.line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Cycles
+'E307.Shift.sqrt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Shift.fixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling UnionCover
+'E307.Shift.flex_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling PairTags
+'E307.Shift.pair_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Shift.tag_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Hyperbola
+'E307.Shift.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Slices
+'E307.Shift.uniform_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Results
+'E307.Splice.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Shift.sqrt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Shift.uniform_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Results
+replaying Results with --fresh
+All checks passed.

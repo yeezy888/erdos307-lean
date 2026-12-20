@@ -1,0 +1,24 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling Weights19
+Compiling Select19
+'E307.Dec19.two_sided_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Core19
+Compiling Terminal19
+'E307.Dec19.Leaves.certified_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Leaves601
+'E307.Dec19.Leaves.excluded601' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Leaves613
+'E307.Dec19.Leaves.excluded613' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay
+replaying Weights19 with --fresh
+PASS Weights19
+replaying Select19 with --fresh
+PASS Select19
+replaying Core19 with --fresh
+PASS Core19
+replaying Terminal19 with --fresh
+PASS Terminal19
+replaying Leaves601 with --fresh
+PASS Leaves601
+replaying Leaves613 with --fresh
+PASS Leaves613

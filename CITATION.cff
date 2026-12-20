@@ -1,0 +1,43 @@
+cff-version: "1.2.0"
+message: "Cite this release for software and computational records and the Zenodo preprint for mathematical results."
+type: software
+title: "Erdős problem 307 and two-cycles of the arithmetic derivative — Lean proofs and computations"
+version: "1.0.0"
+date-released: 2026-12-20
+license: MIT
+repository-code: "https://github.com/yeezy888/erdos307-lean"
+url: "https://github.com/yeezy888/erdos307-lean/releases/tag/v1.0.0"
+authors:
+  - family-names: Ye
+    given-names: Zi
+    orcid: "https://orcid.org/0009-0005-2698-2932"
+    affiliation: "Shanghai Advanced Institute of Finance, Shanghai Jiao Tong University"
+  - family-names: Tao
+    given-names: Weiqi
+    orcid: "https://orcid.org/0009-0002-1121-4015"
+    affiliation: "Shanghai Center for Mathematical Sciences, Fudan University"
+abstract: >-
+  Lean 4 proofs, finite search programs, numerical certificates, data checks
+  and a bilingual preprint on prime reciprocal sums and two-cycles of the
+  arithmetic derivative. The existence question in Erdős problem 307 remains open.
+keywords:
+  - arithmetic derivative
+  - prime reciprocals
+  - square sieve
+  - squarefree integers
+  - Lean 4
+  - computer-assisted proof
+references:
+  - type: article
+    status: preprint
+    title: "Erdős problem 307 and two-cycles of the arithmetic derivative"
+    authors:
+      - family-names: Ye
+        given-names: Zi
+        orcid: "https://orcid.org/0009-0005-2698-2932"
+      - family-names: Tao
+        given-names: Weiqi
+        orcid: "https://orcid.org/0009-0002-1121-4015"
+    year: 2026
+    doi: "10.5281/zenodo.25437792"
+    url: "https://doi.org/10.5281/zenodo.25437792"

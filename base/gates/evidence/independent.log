@@ -1,0 +1,5 @@
+X 1000000 L 21 squarefree 607926 shifts up to L 47 short roots 111 both signs 0
+First and last shifted examples (root,shift) [(1, [(0, 0), (1, 1), (2, 4), (3, 9), (4, 16)]), (2, [(1, 0), (3, 4), (5, 12)]), (3, [(1, 0), (2, 1), (4, 5), (5, 8), (7, 16), (8, 21)]), (5, [(1, 0), (4, 3), (6, 7), (9, 16)]), (672195, [(1933, 5), (3532, 18)]), (767595, [(2242, 6), (4067, 21)]), (955155, [(1564, 2), (3599, 13)])]
+Root and line tests {'centers': 1167, 'frames': 486, 'g=4': 174, 'zero root': 6, 'direct root scan': 5473, 'g=1': 69, 'nonunit_multiplier': 65, 'both sides nonempty': 123}
+Additional affine tests {'centers': 9223, 'frames': 3447, 'integral gaps': 14356, 'nonunit_multiplier': 690}
+All exact tests passed.

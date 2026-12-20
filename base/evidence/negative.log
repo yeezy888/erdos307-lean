@@ -1,0 +1,5 @@
+Unmodified certificate batch accepted.
+BadLeaf.lean:9:7692: error: Tactic `decide` proved that the proposition
+BadLeaf rejected.
+BadWitness.lean:382:4: error: Tactic `decide` proved that the proposition
+BadWitness rejected.

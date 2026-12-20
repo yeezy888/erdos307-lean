@@ -1,0 +1,16 @@
+[2] m = 1412 {'tests': 110, 'closed': 110}
+[3, 5, 7] m = 138 {'tests': 39941, 'closed': 25247}
+[2, 3] m = 205 {'tests': 10279, 'closed': 6003}
+[2, 3, 7] m = 62 {'tests': 30, 'closed': 23}
+[2, 3, 11] m = 62 {'tests': 3810, 'closed': 2661}
+[2, 3, 13] m = 62 {'tests': 1803, 'closed': 1223}
+[2, 3, 19] m = 62 {'tests': 62, 'closed': 43}
+[2, 3, 29] m = 63 {'tests': 14, 'closed': 14}
+[2, 3, 37] m = 63 {'tests': 11, 'closed': 11}
+[2, 3, 41] m = 63 {'tests': 9, 'closed': 9}
+[2, 3, 47] m = 64 {'tests': 6, 'closed': 6}
+[2, 3, 53] m = 64 {'tests': 6, 'closed': 6}
+[2, 3, 61] m = 64 {'tests': 5, 'closed': 5}
+[2, 3, 79] m = 64 {'tests': 3, 'closed': 3}
+[2, 3, 83] m = 64 {'tests': 2, 'closed': 2}
+All checks passed. {'tests': 56091, 'closed': 35366}

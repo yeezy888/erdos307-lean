@@ -1,0 +1,12 @@
+Squarefree integers tested by two derivative formulae 607926
+c=-2 count=     0 first []
+c=-1 count=    58 first [30, 570, 714, 858, 1722, 4170, 9930, 14970]
+c=+0 count=  1377 first [14, 39, 46, 55, 94, 138, 155, 158]
+c=+1 count=    57 first [1, 3, 2405, 15170, 16405, 18530, 30770, 38545]
+c=+2 count=   251 first [130, 145, 305, 689, 1745, 1870, 1970, 2353]
+c=+3 count=   230 first [5, 30, 34, 82, 178, 274, 318, 802]
+c=+7 count=   233 first [5, 39, 174, 255, 327, 559, 687, 793]
+Factor split 327503 large prime removals 280423 actual positive-square recoveries 502
+Rectangular character estimates 845 nonvacuous square-symbol tests 2964
+Positive primorial values, character comparisons 488 not assumed to be squares
+All exact checks passed.

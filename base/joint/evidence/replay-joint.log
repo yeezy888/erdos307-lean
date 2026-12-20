@@ -1,0 +1,43 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling joint/PrimeMass
+Compiling joint/Jump
+'E307.SumCase.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/Sum
+'E307.SumCase.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/SumDelete
+'E307.SumCase.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.SumCase.topTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.SumCase.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/Recurrence
+Compiling joint/Residues
+Compiling joint/Obstructions
+'E307.Joint.restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffJump
+'E307.Diff.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffCore
+'E307.Diff.two_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffWalk
+'E307.Diff.make_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffDelete
+'E307.Diff.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffJacobi
+'E307.Diff.impossible_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffX
+'E307.Diff.no_odd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/DiffRule
+'E307.Diff.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Diff.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Diff.more_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/Cuts
+'E307.Cuts.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.belowBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/TwoSide
+'E307.Cuts.noSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling joint/Two
+'E307.Cuts.casesPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.classifyPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.uniquePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Cuts.noEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Two with --fresh

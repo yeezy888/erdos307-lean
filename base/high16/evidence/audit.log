@@ -1,0 +1,8 @@
+six-prime prefixes 561 maximum product 8700405
+seven-prime anchors 639 maximum product 95704455
+price ceiling 1200736475 sum of bits <= 9133
+short progressions vs direct test 4354
+59-element unions 1533005 by extras [(0, 1579), (1, 150038), (2, 676750), (3, 616442), (4, 87278), (5, 918)]
+59-element unions 50108 by extras [(0, 1), (1, 701), (2, 11926), (3, 27146), (4, 9959), (5, 375)]
+high16 iall recovered nonpositive terminal denominators 65
+OK

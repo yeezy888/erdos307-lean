@@ -1,0 +1,24 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking high13/PrimeMass
+Checking high13/Reference
+Checking high13/Bounds13
+Checking high13/Split13
+Checking high13/Front
+Checking high13/Dyadic
+Checking high13/Block
+Checking high13/Gap13
+Checking high13/Far13
+Checking high13/Witness13
+'E307.Level13.no_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking high16/Odd16
+Checking high16/Split16
+Checking high16/Price16
+'E307.Level16.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking high16/Reduce16
+'E307.Level16.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Level16.not16_45_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking high16/Check16
+'E307.Level16.no_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Level16.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Check16 with --fresh
+Check16 reduction completed.

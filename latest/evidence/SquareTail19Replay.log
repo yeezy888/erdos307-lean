@@ -1,0 +1,8 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking SquareTail19
+'E307.SquareTail19.tail_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.SquareTail19.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.SquareTail19.large_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.SquareTail19.square_sieve_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SquareTail19 with --fresh
+PASS SquareTail19

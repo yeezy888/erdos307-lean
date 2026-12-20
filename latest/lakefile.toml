@@ -1,0 +1,13 @@
+name = "erdos307night"
+version = "0.1.0"
+defaultTargets = ["Night307"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.31.0"
+
+[[lean_lib]]
+name = "Night307"
+srcDir = "lean"
+roots = ["Weights19", "Select19", "Weights13", "Numeric13", "Select13", "Core19", "Terminal19", "Leaves601", "Leaves613", "Leaves2000000000", "Range12", "SquareTail19", "Frontier19", "Half19", "Kloosterman19", "Range10", "Triple19", "Mark19", "Gap19", "Weights9", "Slices9", "Margins9", "Select9", "Graph19", "Witness19"]

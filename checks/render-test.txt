@@ -1,0 +1,15 @@
+Independent offline build of each manuscript from the archived LaTeX sources.
+Tectonic 0.17.0
+Ye_Tao_Erdos307_EN 184 distinct TeX labels and bibliography keys for 351 references
+Ye_Tao_Erdos307_EN.pdf SHA256 d664b01927cfa4664ead31fdf785b31ca70a9c13c8361e2d335c6d435351b35d
+Title: Erdős problem 307 and two-cycles of the arithmetic derivative 
+Author: Zi Ye and Weiqi Tao
+PDFium text and rendering match on all 61 pages at 90 dpi. Combined pixel SHA256 140a0af664fe74c6180a820a90c917ce239985dfc47fc1d4e7f5545d38214fe8
+62 external destinations including 20 linked code files with matching release paths.
+Ye_Tao_Erdos307_ZH 184 distinct TeX labels and bibliography keys for 351 references
+Ye_Tao_Erdos307_ZH.pdf SHA256 583d94f9a560f9b647e7267b1e6c3a03609f8ba0a15c3c41cac7c75eaa432677
+Title: Erdős 第 307 题中的素数倒数和与算术导数二周期 
+Author: 叶梓，陶纬奇
+PDFium text and rendering match on all 54 pages at 90 dpi. Combined pixel SHA256 3426c26a7de05032110accb348a2a5bacf61bb2b5dc095fc500e10ab6bb57938
+62 external destinations including 20 linked code files with matching release paths.
+PASS. Shared TeX keys and external destinations match across languages.

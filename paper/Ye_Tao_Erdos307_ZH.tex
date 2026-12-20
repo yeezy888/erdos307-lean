@@ -1,0 +1,2588 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Zi Ye and Weiqi Tao. Version 1.0.0. CC BY 4.0.
+\documentclass[a4paper,11pt,twoside]{article}
+\usepackage[width=155mm,top=25mm,bottom=25mm,headheight=16pt,headsep=14pt,hcentering]{geometry}
+\usepackage{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{unicode-math}
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmathfont{STIXTwoMath-Regular.otf}
+\setmonofont{lmmono10-regular.otf}[Scale=.89]
+\usepackage{tikz,booktabs,array,enumitem,needspace,fancyhdr,caption,titlesec}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{182F47}
+\definecolor{sea}{HTML}{006964}
+\definecolor{copper}{HTML}{9A4524}
+\definecolor{mist}{HTML}{EDF3F4}
+\usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Erdős 第 307 题中的素数倒数和与算术导数二周期},pdfauthor={叶梓，陶纬奇},pdfsubject={Erdős 307},pdfkeywords={arithmetic derivative, square sieve, unit fractions, squarefree integers, Lean 4}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[CE]{\small\color{ink}叶梓\qquad 陶纬奇}
+\fancyhead[CO]{\small\color{ink}Erdős 第 307 题中的素数倒数和}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\emergencystretch}{2em}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{.55em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{7pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{5pt plus 1pt}
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,margin=.025\linewidth}
+\newtheoremstyle{statement}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{statement}
+\newtheorem{mainthm}{定理}\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{引理}[section]
+\newtheorem{theorem}[lemma]{定理}
+\newtheorem{proposition}[lemma]{命题}
+\newtheorem{corollary}[lemma]{推论}
+\newtheorem{computation}[lemma]{计算命题}
+\newtheorem{example}[lemma]{例}
+\newtheorem{claim}[lemma]{研究命题}
+\newtheorem{conjecture}[lemma]{问题}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\numberwithin{equation}{section}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=8500
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\lgb}{\log_2}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\src}[1]{\mbox{\texttt{#1}}}
+\newcommand{\sqf}{\mathrm{sf}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\pmax}{P^{+}}
+\newcommand{\pmin}{P^{-}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\repo}{https://github.com/yeezy888/erdos307-lean}
+\newcommand{\archive}[2]{\href{https://github.com/yeezy888/erdos307-lean/blob/v1.0.0/#1}{#2}}
+\newcommand{\srcfile}[2]{\archive{#1}{\src{#2}}}
+\newcommand{\release}{\href{https://github.com/yeezy888/erdos307-lean/releases/tag/v1.0.0}{\texttt{erdos307-lean} v1.0.0}}
+\newcommand{\parthead}[2]{\par\bigskip\noindent{\small\color{sea}\bfseries #1\enspace\textperiodcentered\enspace #2}\par\nobreak}
+\newcommand{\itemhead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newenvironment{synopsis}{\list{}{\leftmargin=1.15em\rightmargin=\leftmargin\topsep=0pt}\item\relax\small\noindent\textbf{摘要}\enspace\ignorespaces}{\endlist}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt plus .55pt}
+\begin{document}
+\raggedbottom\thispagestyle{plain}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\begin{center}
+{\small\color{sea}数论\enspace\textperiodcentered\enspace 预印本\qquad v1.0.0\qquad 2026 年 12 月 20 日\qquad \href{https://doi.org/10.5281/zenodo.25437792}{doi:10.5281/zenodo.25437792}\par}
+\vspace{12pt}
+{\fontsize{18.5}{25}\selectfont\bfseries\color{ink}
+Erdős 第 307 题中的素数倒数和\\与算术导数二周期\par}
+\vspace{13pt}
+\begin{minipage}[t]{.49\linewidth}\centering
+{\large\href{https://orcid.org/0009-0005-2698-2932}{叶梓}\par}\vspace{3pt}
+{\small 上海交通大学上海高级金融学院\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+{\large\href{https://orcid.org/0009-0002-1121-4015}{陶纬奇}\par}\vspace{3pt}
+{\small 复旦大学上海数学中心\par}
+\end{minipage}
+\end{center}
+\vspace{6pt}
+\begin{synopsis}
+Erdős 问能否找到两个有限素数集 $P,Q$，使两组素数的倒数和互为倒数。记两侧素数的乘积为 $A,B$。我们证明，当 $A,B\le X$ 时，有序解数为 $O_\eps(X^{8/9+\eps})$。证明在平方筛中保留一个整除条件，并依情形选取另一侧的整个前缀或其中一部分，因而不必限制素数个数。我们还刻画了删去两枚素数后仍能保留带符号同余的情形。计算机辅助搜索给出 $\max(P\cup Q)\ge617$ 和 $AB>10^{126}$。若恰有 61 枚素数，最大者须超过 20 亿。文中另研究几种逼近等号的构造。原题的存在性仍未解决。配套 Lean 证明包括独立的 $47/48$ 显式上界、$8/9$ 证明中的有限选取引理及末端名单的核验。解析估计和大规模枚举的覆盖性另需论证。
+\end{synopsis}
+\medskip
+\noindent{\small\textbf{关键词}\enspace 算术导数，素数倒数和，平方筛，无平方因子整数，Lean 4。}\par
+
+\section{问题与主要结果}\label{s:intro}
+对有限素数集 $P$，记 $D(P)=\prod_{p\in P}p$，$S(P)=\sum_{p\in P}1/p$。约定空积为 1，空和为 0。Erdős 第 307 题~\cite{EP} 问能否找到两个这样的集合，使
+\begin{equation}\label{eq:question}
+                       S(P) S(Q)=1 .
+\end{equation}
+记 $A=D(P), B=D(Q), F=AB$，并令 $k=|P\cup Q|$。正整数的算术导数为 $n'=n\sum_{p\mid n}v_p(n)/p$，另定 $0'=0$。记 $s(n)=n'/n$，其中 $n\ge1$~\cite{UA}。若 $n$ 无平方因子，则对每个 $p\mid n$ 有 $n'\equiv n/p\not\equiv0\pmod p$，所以 $s(n)$ 为既约分数。比较 $A'/A=B/B'$ 两端的分子、分母，得到
+\begin{equation}\label{eq:cycle}
+                A'=B,\qquad B'=A,\qquad (A,B)=1.
+\end{equation}
+特别地，$P,Q$ 不交，且 $A\ne B$。由乘积法则得
+\begin{equation}\label{eq:twosquares}
+           F'=A^2+B^2,\qquad F'\pm2F=(A\pm B)^2,\qquad s(F)>2.
+\end{equation}
+Israel 指出了不交性，Rosen 给出最初的项数限制~\cite{MO}，因为前 58 枚素数的倒数和还不到 2。算术导数表述及平方条件见~\cite{B,PC}。对计数而言，更有用的是任一侧都唯一确定另一侧。
+
+\subsection{不限制项数的计数}
+记 $C(X)$ 为 $A,B\le X$ 时方程~\eqref{eq:question} 的有序解数，互换两侧计为另一组解。下文 $\log$ 表示自然对数，$\lgb$ 表示以 2 为底的对数。
+\begin{mainthm}\label{thm:count}
+对每个 $\eps>0$，
+\begin{equation}\label{eq:eight}
+         C(X)\ll_\eps X^{8/9+\eps},\qquad
+         \#\{n\le X:n''=n\ne n'\}\ll_\eps X^{8/9+\eps}.
+\end{equation}
+若改限 $AB\le Z$，则有序解数为 $O_\eps(Z^{4/9+\eps})$。
+\end{mainthm}
+从第一式到第二式，只需回顾真二周期为何必无平方因子~\cite{B}。若 $p^p\mid n$，则 $n'\ge n$ 且 $p^p\mid n'$，故 $n''\ge n'$，矛盾。若 $2\le v_p(n)=j<p$，则由 $(p^j u)'=p^{j-1}(ju+pu')$ 知该指数依次变为 $j-1,j-2$，仍矛盾。对 $n'$ 作相同推理。此时 $n'\le n\log_2 n$，且二者来自~\eqref{eq:question}。最后一条用 $A/B,B/A\le\log_2 Z$ 即可。先取更小的 $\eps$ 可以吸收对数因子。
+
+对同一单侧计数，Phillips~\cite{P80} 给出 $X\exp(-(c+o(1))\sqrt{\log X\log\log X})$，其中 $c<2$ 任意固定。此式在 $X$ 的指数上节省的量趋于零。定理~\ref{thm:count} 可以节省任意小于 $1/9$ 的固定正数，证明见第~\ref{s:energy} 至~\ref{s:select} 节。另有一条经过完整形式化的显式上界，对每个整数 $X\ge1$ 成立，
+\begin{equation}\label{eq:explicit}
+          C(X)\le 2^{80}(\fl{\lgb X}+52)^8 X^{47/48}.
+\end{equation}
+式~\eqref{eq:explicit} 的常数较大，主要意义在于理论核验。Lean 定理 \src{E307.PS.all\_solutions} 在自然数上证明了该式的 48 次方，其证明不使用~\eqref{eq:eight}。
+
+\subsection{删项与有限搜索}
+\begin{mainthm}\label{thm:del}
+从解中任删两枚素数 $p<q$，其余项保持原分组，记两侧余积为 $a,b$。则 $(ab)'\ne a^2+b^2$。若
+\begin{equation}\label{eq:signed}
+                      (ab)'\equiv\pm(a^2+b^2)\pmod{ab},
+\end{equation}
+则所删两项是并集中最大的两枚，一侧一枚，且 $ab-a'b'=1$。因而合计两种符号也至多有一对无序素数满足条件。
+\end{mainthm}
+这是一个限制很强的前提。特别地，若 $k=61$，两种符号对所有删法都可排除。对 59 枚互异素数分组的整数差估计还给出 61 项时 $F<10^{300}$，见第~\ref{s:delete}、\ref{s:height} 节。
+
+\begin{mainthm}[计算机辅助]\label{thm:search}
+任何解都满足
+\[
+   \max(P\cup Q)\ge617,\qquad F>10^{126},\qquad
+   \min(A,B)>9.35\cdot10^{62}.
+\]
+若 $k=61$，则 $\max(P\cup Q)>2\cdot10^9$。
+\end{mainthm}
+定理~\ref{thm:search} 的第一条不依赖 61 项下界。乘积下界要用 Bonfioli~\cite{B} 的 61 项结论，Qiao~\cite{Q} 给出了其形式化证明。下表按所引公开版本比较。最大素数和两侧大小这三项结论依赖外部搜索程序。末端证书能排除所列并集上的所有分组，程序是否列全则另需核验。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.34\linewidth}p{.365\linewidth}p{.24\linewidth}@{}}
+\toprule
+比较对象 & 已有结果 & 本文\\
+\midrule
+$\max(P\cup Q)$ & $\ge577$ \cite[C57]{PC} & $\ge617$\\
+$\max(P\cup Q)$, $k=61$ & $>10^8$ \cite{B} & $>2\cdot10^9$\\
+$\min(A,B)$ & $>5.89\cdot10^{58}$ \cite{B} & $>9.35\cdot10^{62}$\\
+$k$, $\min(|P|,|Q|)=3$ & $\ge211$ \cite{B} & $\ge211$ (Lean), $\ge213^*$\\
+\bottomrule
+\end{tabular}\par
+\smallskip
+\parbox{.96\linewidth}{\footnotesize $^{*}$ 从 211 到 213 另用子集枚举。Bonfioli 第 1.78.4 版已有 211 的界。}
+\end{center}
+最后一部分讨论近似解能告诉我们什么。可以容许一个较小的整数差，也可以严格要求 $A'=B$ 而在 $B$ 的各个素因子处检验回返，还可以从 $\sum_{p\in P,q\in Q}1/(pq)$ 中删去部分配对。即使只剩一枚例外素数，误差仍可能非零。哪怕只删一条边，要求的等式也已改变。下文分别讨论这三种放宽。
+
+\subsection{几类逼近分别说明什么}
+定理~\ref{thm:gap} 把非零整数差 $|ab-a'b'|$ 的指数从 Phillips~\cite{P95} 的无条件结果 $0.4221175\ldots$ 降到 $0.394$，两者均允许任意小的 $\eps$ 损失。我们可预先固定 $b$，并指定差的符号。定理~\ref{thm:first} 则严格要求 $A'=B$，给出无穷多对数，使 $B$ 的素因子中至多两枚不整除 $B'-A$。在这些构造中，$B'\ne A$ 是明确保证的条件。
+
+另一条路线从 $n,n'$ 均无平方因子的整数入手。定理~\ref{thm:dens} 证明了 Phillips 预测的密度，并给出量级为 $X/\sqrt{\log X}$ 的正次项。定理~\ref{thm:three} 证明还可在正下密度的集合上要求第三项也无平方因子。在前两项均无平方因子的样本中，$n''/n$ 靠近 1 的频率能够检测有限精确解的存在。定理~\ref{thm:spike} 和~\ref{thm:finite} 给出了定量形式。最后，定理~\ref{thm:graph} 在 $n$ 个顶点上只略去比例为 $(4+o(1))/n$ 的配对，仍使保留项的和严格等于 1。
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{.61\linewidth}lr@{}}
+\toprule
+阅读索引 & 章节 & 起始页\\
+\midrule
+计数与因子的选取&\ref{s:energy}--\ref{s:select}&\pageref{s:energy}\\
+删项与 61 项的高度&\ref{s:delete}--\ref{s:height}&\pageref{s:delete}\\
+有限排除与搜索覆盖性&\ref{s:small}--\ref{s:search}&\pageref{s:small}\\
+整数差与例外素数&\ref{s:gap}--\ref{s:first}&\pageref{s:gap}\\
+密度及 1 附近的分布&\ref{s:density}--\ref{s:moving}&\pageref{s:density}\\
+精确边权和及三个实例&\ref{s:graph}&\pageref{s:graph}\\
+平方条件、区间及构造&\ref{s:aff}--\ref{s:construct}&\pageref{s:aff}\\
+核验范围与未决问题&\ref{s:verify}&\pageref{s:verify}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{保留整除条件的平方筛}\label{s:energy}
+计数的出发点是一个模平方的局部条件。若 $p\mid B$，则由 $B'=A$ 得 $A\equiv B/p\pmod p$，从而 $s(A)=B/A\equiv p\pmod{p^2}$。由中国剩余定理，对每个无平方因子数 $d$，存在只依赖于 $d$ 的剩余类 $c_d$，使
+\begin{equation}\label{eq:local}
+  d\mid B\quad\Longrightarrow\quad s(A)\equiv c_d\pmod{d^2},
+  \qquad c_d\equiv p\pmod{p^2}\quad(p\mid d).
+\end{equation}
+分数同余的分母都要求可逆。固定 $f$，把 $A$ 写成 $fuv$ 后，柯西不等式将问题化为估计 $s(u),s(w)$ 落在同一剩余类的次数。再附加一个实数区间标签，后面还可多省一个因子。
+
+\begin{lemma}[碰撞估计]\label{lem:energy}
+设 $\mathcal U$ 由 $[1,Y]$ 内的无平方因子整数组成，$Y\ge2$。将其划分为若干类，同类的 $u,w$ 满足 $|s(u)-s(w)|\le H$。记 $E_d$ 为同类且满足 $(uw,d)=1$、$s(u)\equiv s(w)\pmod{d^2}$ 的有序对数。对 $D\ge1$，一致地有
+\begin{equation}\label{eq:energy}
+        \sum_{D\le d<2D} E_d
+      \ll_\eps Y^\eps\left(DY+\frac{Y^{5/2}\sqrt H}{D}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+可把 $H$ 换成 $\min(H,2\lgb Y)$。对角项贡献 $O(DY)$。非对角项的既约分母不同，所以 $\Delta(u,w)=u'w-uw'$ 非零。由对称性只需计数
+\[
+          \Delta(u,w)=m d^2,\qquad 1\le m\le M:=Y^2H/D^2 .
+\]
+若 $M<1$，则没有这样的项。每个非零行列式只有 $Y^{o(1)}$ 个因子，所以当 $M\ge Y/\log^6(2Y)$ 时，直接用 $Y^{2+o(1)}$ 即可。其余情形取 $R=(Y/M)^{1/2}$，令 $\mathcal L$ 为不超过 $R$ 的奇素数集，$L=|\mathcal L|\gg R/\log(2R)$。有界的 $Y$ 可以并入常数。
+
+应用平方筛~\cite{HB} 时，待检测的平方为 $m\Delta$。这里同时保留 $m\mid\Delta$。即使 $(uw,m)>1$，这个条件也只需把原有划分细化一次。事实上，行列式模 $m$ 为零在本原向量上给出等价关系。对中间向量 $(c,d)$，取 $ic+jd=1$，使用恒等式
+\[
+       af-be=(ia+jb)(cf-de)+(ie+jf)(ad-bc).
+\]
+这就证明了向量 $(u',u)$ 所需的传递性。对 $\ell\in\mathcal L$，记 $\chi_\ell(t)=\leg{t}{\ell}$，包括零值。若 $\ell\nmid u$，令 $s_\ell(u)=s(u)\bmod\ell$，否则置零。定义
+\[
+     K_\ell(u,w)=\chi_\ell(u)\chi_\ell(w)
+                         \chi_\ell\big(s_\ell(u)-s_\ell(w)\big).
+\]
+每个所求三元组 $(u,w,m)$ 唯一确定 $d$。当 $Y$ 充分大时，$\sum_\ell\chi_\ell(m)K_\ell(u,w)\ge L/2$，因为除 $muw\Delta$ 的 $O(\log Y)$ 个素因子处取零外，每项都等于一。以 $\sim_m$ 表示细化后的分类，三元组数至多为
+\begin{equation}\label{eq:sieve}
+  \frac4{L^2}\sum_{m\le M}\ \sum_{u\sim_m w}
+       \left|\sum_{\ell\in\mathcal L}\chi_\ell(m)K_\ell(u,w)\right|^2.
+\end{equation}
+令 $N_{m,\ell,r}$ 计满足 $u\sim_m w$、$u\ne w$，且 $s_\ell,s_r$ 两个标签均相等的有序对。我们有
+\begin{equation}\label{eq:matrix}
+ \left|\sum_{u\sim_m w} K_\ell(u,w)K_r(u,w)\right|
+       \le R\big(Y+N_{m,\ell,r}\big).
+\end{equation}
+在每个类内构造向量，其 $(i,j)$ 分量为标签等于 $(i,j)$ 的各个 $u$ 所贡献的 $\chi_\ell(u)\chi_r(u)$ 之和。二次型的矩阵为 $M_\ell\otimes M_r$，其中 $M_\ell=(\chi_\ell(i-j))_{i,j\in\F_\ell}$。列的内积为 $\ell\mathbf 1_{i=j}-1$。两列不同时，只需令 $(t-i)/(t-j)$ 遍历 $\F_\ell\setminus\{1\}$。故算子范数至多为 $\sqrt{\ell r}$，$\ell=r$ 时也成立。将向量各分量的平方以对应格子中元素数的平方放大，求和即得~\eqref{eq:matrix}。
+
+固定一个非对角有序对，则 $m\mid\Delta$ 且 $\ell,r$ 均整除 $uw\Delta$。故 $\sum_{m,\ell,r}N_{m,\ell,r}\le Y^{2+o(1)}$。展开~\eqref{eq:sieve}，代入~\eqref{eq:matrix}，得到
+\[
+       \ll RMY+RL^{-2}Y^{2+o(1)}
+       \ll Y^{3/2+o(1)}\sqrt M .
+\]
+这就是~\eqref{eq:energy} 的第二项。若在平方之前舍弃 $m\mid\Delta$，末次求和中的每个非对角有序对可能被重复计算 $M$ 次。
+\end{proof}
+
+\subsection{两个因子块与实数约束}
+在 $X/2<\max(A,B)\le X$ 上，置 $T=X^{1/9}$，以 $w(u)=\log_T u$ 衡量整数 $u$ 的大小，称为权重。两侧总重各为 $9+o(1)$。下文把固定个数的变量按二进区间分档。每档内的权重相差 $O(1/\log T)$，总档数为 $T^{o(1)}$。每档只需得到 $T^{8+o(1)}$ 的上界。取
+\[
+ A=fuv,\qquad d\mid B,\qquad
+ a=w(u),\quad b=w(v),\quad z=w(d),\quad S=a+b .
+\]
+下式中的参数 $m,n$ 可由两种方式给出。其一，$u,v$ 内的各素因子权重分别至少为 $m,n$。其二，$m=n=q$，且 $B/d$ 内的各素因子权重均至少为 $q$。平凡下界可取零。两种方式给出的计数指数均至多为
+\begin{align}
+  &9-S+\tfrac12\big(\mathcal E(a,z,m)+\mathcal E(b,z,n)\big)+o(1),
+       \label{eq:block}\\
+  &\mathcal E(a,z,m)=\max\{a+z,\ 5a/2-z-m/2\}.\notag
+\end{align}
+事实上，固定 $f,d$ 后，式~\eqref{eq:local} 把 $s(u)$ 的剩余类与 $s(v)$ 应在的 $c_d-s(f)-s(u)$ 一一配对。第一种情形对所有 $(d,\text{剩余类})$ 用柯西不等式，再对两个平方和分别用引理~\ref{lem:energy}。先取 $Y=T^{a+o(1)},H=T^{-m+o(1)}$，再把 $a,m$ 换成 $b,n$。直径的估计只需将至多 $\lgb X$ 个倒数相加。
+
+第二种情形可设 $q$ 与零有固定距离，因为 $q=o(1)$ 时可改用零。由 $s(B)=s(d)+O(T^{-q+o(1)})$ 和 $s(B)\gg1/\log X$ 得
+\[
+ \left|s(u)+s(v)-\big(1/s(d)-s(f)\big)\right|\le T^{-q+o(1)} .
+\]
+把实轴划成上述统一宽度的半开区间，给每个剩余类再附上区间编号。每个标签在另一侧至多对应常数个标签，反向亦然。在这些标签对上用柯西不等式只多一个常数因子，引理~\ref{lem:energy} 也不引入区间个数。最后乘上 $f$ 的 $T^{9-S+o(1)}$ 种选择。因为 $A$ 确定 $B$，这就证明了~\eqref{eq:block}。权重为 $o(1)$ 的块直接用 $T^{z+o(1)}$ 的平凡碰撞界即可。
+
+\section{一枚或两枚素因子较大时的计数}\label{s:reduce}
+现在缩小需要使用~\eqref{eq:block} 的权重范围。本节与下一节的权重不等式允许一致的 $o(1)$ 误差。例如，条件 $1\le z\le\alpha-1$ 在 $1-o(1)\le z\le\alpha-1+o(1)$ 时仍可使用。第~\ref{s:select} 节末给出这一约定的严格解释。
+
+\itemhead{前缀的限制。}
+将 $AB$ 的素因子递增排列。设下一枚素数为 $p$，此前两边的乘积为 $a_0,b_0$。由于倒数和乘积中至少还缺一项正数，清去分母可得
+\begin{equation}\label{eq:prefix}
+       \frac1{a_0b_0}\le 1-s(a_0)s(b_0)\ll\frac{(\log X)^2}{p}.
+\end{equation}
+因此 $w(p)$ 至多比两侧此前的总权重多 $o(1)$。
+
+\itemhead{一枚大素数。}
+设 $p\mid A$ 重 $\alpha$，$d\mid B$ 重 $z$。固定 $A/p$ 和 $d$ 后，式~\eqref{eq:local} 确定 $1/p\bmod d^2$。若该剩余类可逆，则唯一确定 $p\bmod d^2$，否则无解。对 $d$ 求和，得到上界
+\begin{equation}\label{eq:one}
+        T^{9-\alpha+z+o(1)}(1+T^{\alpha-2z})\le T^{8+o(1)}
+        \quad\text{当}\quad 1\le z\le\alpha-1 .
+\end{equation}
+两个方向均作此估计。余下的解中各项权重至多为 $4+o(1)$。否则对某个固定的 $\eta>0$ 有 $\alpha>4+\eta$。对侧小于 1 的权重之和不足 1，否则首次达到 1 时的部分和小于 2。对侧其余权重均超过 $3+\eta$。取其中一项反向使用同一论证，第一侧小于 1 的权重之和也不足 1，其余每项均超过 $2+\eta$。于是两侧合并后第一枚权重至少为 1 的素数违反~\eqref{eq:prefix}。
+
+\itemhead{同侧两枚大素数。}
+设 $p,r\mid A$，权重为 $\alpha\ge\beta\ge2$。可选取相应的一侧及两枚素数，使 $B$ 中至多一项权重超过 $\alpha$。将这一项暂去掉，并去掉 $B$ 中所有整除 $p+r$ 的素数。去掉的总重至多为 $4+\alpha+o(1)\le8+o(1)$。其余项相乘至权重首次达到 1，若不足 1 则全部取用，所得乘积 $d$ 满足
+\[
+                1-o(1)\le z\le1+\alpha,\qquad (d,p+r)=1.
+\]
+令 $k_0=A/(pr)$，$C=c_d-s(k_0)\bmod d^2$。则 $Cpr\equiv p+r\pmod{d^2}$ 且 $(C,d)=1$。为适应合数模数和长方形区域，下面直接给出模双曲线论证。相关方法见 Cilleruelo 与 Garaev~\cite{CG} 和 Phillips~\cite[C74--C75]{PC}。
+
+置 $p\asymp U$，$r\asymp V$，$U\ge V$。若 $d\le2\sqrt V$，则因 $\beta/2\le\alpha-1$ 可用~\eqref{eq:one}。否则取 $H=\fl{d\sqrt V}<d^2$。对 $C$ 的倍数用抽屉原理，得 $1\le t\le H$ 和 $0<|j|\le d^2/H$，使 $j\equiv Ct\pmod{d^2}$。于是
+\[
+   jpr-t(p+r)=h d^2,\quad |h|\ll U\sqrt V/d,\qquad
+   (jp-t)(jr-t)=t^2+jh d^2 .
+\]
+末式右侧非零。例如 $jp=t$ 将推出 $tp\equiv0\pmod{d^2}$，矛盾。由除数界，每个 $h$ 至多允许 $T^{o(1)}$ 对。再计入 $k_0,d$ 的选择，得到
+\[
+       T^{9-\alpha-\beta+z+o(1)}(1+T^{\alpha+\beta/2-z})\le T^{8+o(1)} .
+\]
+故可设每侧至多一项权重超过 2。此时大于 $3+o(1)$ 的权重也可用~\eqref{eq:one} 处理。因为对侧去掉最大项后仍有至少 $5-o(1)$ 的总重，每项至多为 2。若无一项落在 $[1,2]$，将较小项累加至首次达到 1 即可。这样最大权重已压至 $3+o(1)$。
+
+\itemhead{一枚素数与短实区间。}
+还可以用另一种方式处理一枚大素数。设 $b\mid B$ 重 $Y$，$B/b$ 的各素因子权重至少为 $q$，且 $p\mid A$ 重 $\alpha$，满足
+\begin{equation}\label{eq:gate}
+               Y\ge\tfrac12,\qquad \min(\alpha,q)\ge Y+\tfrac12.
+\end{equation}
+固定 $k_0=A/p$。因为 $s(k_0),s(b)\gg1/\log X$，所以 $|s(b)-1/s(k_0)|\le T^{-\min(\alpha,q)+o(1)}$。不同的 $b$ 给出不同的既约分数，相距至少 $T^{-2Y+o(1)}$。给定 $b$ 后再用 $p$ 模 $b^2$ 的唯一剩余类。计数指数至多为
+\[
+       9-\alpha+\max(0,2Y-\min(\alpha,q))+\max(0,\alpha-2Y)+o(1)
+       \le 8+o(1).
+\]
+末步将第一个最大值以 $Y-1/2$ 放大，再按 $\alpha$ 与 $2Y$ 的大小分两种情形即可。
+
+\section{两个因子块与模数的选取}\label{s:select}
+式~\eqref{eq:block} 的难处在于 $d$ 必须是对侧的约数。约数权重若有大间距，就不易取到理想的模数。然而同一个间距也能提供一段有用的素因子下界。下面给出选取过程，重点是何时保留全部前缀，何时只取其中的一部分。
+
+\subsection{可用区间}
+令 $\delta=a-b$。展开~\eqref{eq:block} 中的两个最大值，节省一个单位权重的四个条件为
+\begin{align}
+ L:=\frac{S+4-m-n}4\le z\le\frac S2-1=:U,\qquad
+ &8+3\delta\le S+2m,\notag\\[-2pt]
+ &8-3\delta\le S+2n. \label{eq:win}
+\end{align}
+若可选 $z$ 的范围从 $v$ 到 $v+t$，包含两端，相邻间距至多为 $J$，则除右边两个混合条件外，只需
+\begin{equation}\label{eq:bridge}
+                  v\le U,\qquad v+t\ge L,\qquad 8+4J\le S+m+n .
+\end{equation}
+这是因为 $U-L\ge J$，取第一个不小于 $L$ 的值即可。对递增的正权重 $w_i$，子集和的相邻间距不超过 $\max_i(w_i-\sum_{j<i}w_j)$。逐项加入时，新列表是原表与其平移 $w_i$ 后的并集。只有两段取值范围不交时，才可能在两段之间出现更大的间距。
+
+先将两侧总重取为 9，略去误差，节末说明如何应用到实际权重。上述间距表达式在两侧的最大值分别为 $h,g$，达到处的素数权重为 $r,q$。严格在它们之前的同侧前缀重为 $P_0=r-h$、$Y=q-g$。有 $r,q\le2$，因为超过 2 的例外必为末项，此前已有至少 6 的总重。若 $h>1/4$，从 $r$ 起的尾段至少四项，因为总重 $9-P_0>7$，而三项至多重 $3+2+2=7$。因此
+\begin{equation}\label{eq:four}
+                  h>1/4\quad\Longrightarrow\quad 5r\le9+h .
+\end{equation}
+对侧同理。先对第一侧整体作最平衡划分。取一个最接近总重一半的子集和，可知重量差 $u_0\le h$。再单独将尾段作最平衡划分，差记为 $\delta\ge0$，较重块的最小项记为 $x$。去掉前缀至多使各跳跃量增加 $P_0$，故尾段的间距至多为 $r$。于是
+\begin{equation}\label{eq:swap}
+       0\le\delta\le r,\quad r\le x\le2,\qquad x=r\ \ \text{或}\ \ x\ge r+\delta.
+\end{equation}
+重块至少两项。若 $x>r$，将 $x$ 与轻块的 $r$ 交换不能使差的绝对值减小。下表五种取法都给出实际的不交子集。末列是块内下界，也可改用来自 $B/d$ 的共同下界。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+ & 分组 & $S$ & $a-b$ & $(m,n)$\\\midrule
+I & 整体最平衡划分 & $9$ & $u_0$ & $(0,0)$\\
+II & 只取尾段 & $9-P_0$ & $\delta$ & $(x,r)$\\
+III & 尾段去掉 $x$，轻块在前 & $9-P_0-x$ & $x-\delta$ & $(r,r)$\\
+IV & 前缀放入轻块 & $9$ & $\delta-P_0$ & $(x,0)$\\
+V & 以 $x$ 换入前缀，轻块在前 & $9-x$ & $x-\delta-P_0$ & $(r,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{两侧均无法选取的必要条件}
+反设两个方向都无法满足~\eqref{eq:gate}，也都无法满足~\eqref{eq:win}。先证
+\begin{equation}\label{eq:gbig}
+                        4g>1+h,\qquad 4h>1+g .
+\end{equation}
+若 $4g\le1+h$，则 $h>1/4$。否则 $g\le5/16<1/3$，在第二侧用第 I 行，模数取自间距为 $h$ 的第一侧即可。现在让模数遍历第二侧全部约数，即 $(v,t,J)=(0,9,g)$。第 II 行失败只能因为 $3\delta>1-P_0+2x$，由~\eqref{eq:swap} 得 $x=r$。第 III 行失败给出 $3(r-\delta)>1+h$。两式相加可得 $r>1+h$。此时第 IV 行失败只能因为 $3(P_0-\delta)>1$。与第 II 行合用得 $r>1+2h$。结合~\eqref{eq:four}，这些不等式推出
+\[
+                       13/4-r/2\le P_0+r\le7/2 .
+\]
+将截至 $r$ 的前缀作为模数，在第二侧用第 I 行并取 $m=n=r$。此时区间和混合条件均满足，矛盾。由对称性得~\eqref{eq:gbig}，因而 $h,g>1/3$。
+
+交换两侧，使权重为 $r$ 的素数在先。由~\eqref{eq:prefix} 得 $r\le q$ 且 $h\le Y$。在第二侧用~\eqref{eq:four} 还得 $Y+q\le7/2$。取截至 $q$ 的前缀作模数，在第一侧用第 I 行和 $m=n=q$。因为 $3h\le3(q-g)\le1+2q$，只可能在下端点失败。因此
+\begin{equation}\label{eq:sharp}
+           3q+2Y<13/2,\qquad Y<13/10-3g/5,\qquad h\le1,
+\end{equation}
+其中末式由 $h\le Y$ 和 $4g>1+h$ 得到。
+
+再证 $4h>1+q$。否则在第二侧取第 II 行，记对应的 $x,\delta$ 为 $y,\Delta$。区间足够宽，故 $3\Delta>1-Y+2y$。但此时第 IV 行的宽度也足够，且
+\[
+  3(Y-\Delta)<4Y-1-2y\le 2q-4g-1<1,\qquad
+  3(\Delta-Y)\le 3g\le 1+2y .
+\]
+这里用到 $q\le2$ 和 $Y>1/3$。因此第 IV 行可用，矛盾。由 $4h>1+q$ 和 $q=Y+g\ge h+g$ 得 $h>4/9$。若 $P_0\ge1/2$，则 $4h>1+r=1+h+P_0$ 给出 $h>1/2$，此时可对该前缀用~\eqref{eq:gate}。故 $P_0<1/2$。还有 $3P_0\le1+h$。当 $h\ge1/2$ 时这是直接的，否则用 $P_0\le q-h<3h-1$ 即可。
+
+关键是只看权重为 $Y$ 的前缀内部。其子集和的间距不超过
+\begin{equation}\label{eq:tiny}
+                 J=\max(P_0,Y-2h)\le (1+r)/4 .
+\end{equation}
+对在 $r$ 之前的素数，式~\eqref{eq:prefix} 将它在第二侧的跳跃量限制在 $P_0$ 以内。对在 $r$ 之后的前缀项，此前同侧总重已经至少为 $h$，且与该项之和至多为 $Y$。数值不等式使用 $3P_0\le1+h$、$Y<11/10$ 和 $h>4/9$。
+
+\subsection{保留整个前缀或其中一部分}
+置 $L_0=13/4-q/2-Y$。从 $q$ 开始的尾段子集和间距至多为 $q$，且 $0<L_0<9-Y$。由 $4Y\ge4h>1+q$ 和~\eqref{eq:sharp} 得
+\[
+ q-2Y < \min(2Y-1,\ 13/6-8Y/3)\le 5/14,\qquad L_0+q<7/2.
+\]
+选取这个尾段中第一个不小于 $L_0$ 的子集和 $v$，有 $v\le L_0+q$。事实上，对任意落在 $[L_0,7/2]$ 的尾段子集和，均可作如下处理。
+\begin{enumerate}
+\item
+若 $Y+v\le7/2$，保留整个前缀。取第 I 行，$z=Y+v$，$m=n=q$。由 $L_0$ 的选取，式~\eqref{eq:win} 的下端点条件成立。
+\item
+若 $Y+v>7/2$ 且 $P_0-\delta\le1/3$，只取部分前缀。用第 IV 行，在~\eqref{eq:bridge} 中取 $t=Y$，间距用~\eqref{eq:tiny}。此时 $U=7/2$，且 $3(\delta-P_0)\le3h\le1+2x$。
+\item
+若 $Y+v>7/2$ 且 $P_0-\delta>1/3$，只要 $v\le13/4$，可对第 II 行使用部分前缀。因为 $U=7/2-P_0/2\ge13/4$。宽度和混合条件由~\eqref{eq:tiny}、$0\le\delta<P_0-1/3$ 及 $P_0<1/2$ 推出。
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=9cm,y=1cm,font=\small]
+\foreach \y/\a/\captionA in {1/0/全部前缀,0/.475/部分前缀}{
+ \fill[mist] (\a,\y-.12) rectangle (1,\y+.12);
+ \draw[ink!60] (-.04,\y)--(1.12,\y);
+ \draw[sea,thick] (\a,\y-.14)--(\a,\y+.14) (1,\y-.14)--(1,\y+.14);
+ \node[anchor=east,ink] at (-.055,\y) {\captionA};
+}
+\draw[-{Stealth},copper,thick] (.1,1.22)--(1.05,1.22);
+\node[above,copper] at (.575,1.22) {$+Y$};
+\fill[ink] (.1,1) circle (1.7pt);
+\draw[copper,thick] (1.05,1) circle (2.4pt);
+\node[below,ink] at (.1,.90) {$v$};
+\node[below,copper] at (1.054,.90) {$v+Y$};
+\foreach \x in {.10,.30,.32,.52,.63,.83,.85,1.05}{\fill[ink] (\x,0) circle (1.6pt);}
+\fill[sea] (.52,0) circle (2.9pt);
+\node[below,sea] at (.52,-.09) {$v+0.42$};
+\node[below,ink] at (1,-.09) {$7/2$};
+\end{tikzpicture}
+\caption{区间检验的数值示意。取 $v=2.60$，$q=1.50$，$x=1.10$，前缀权重为 $0.20,0.22,0.53$。全取时得到 $3.55$，超出第 I 行。只取前两项得到 $3.02$，落在第 IV 行的 $[2.975,3.5]$ 内。底色标示可用区间。}
+\end{figure}
+
+因为 $L_0+q=13/4+(q-2Y)/2$，对最初选取的子集和，只剩 $P_0-\delta>1/3$ 且 $q>2Y$ 的情形。此时 $Y>1/2$ 且 $g=q-Y>1/2$。式~\eqref{eq:gate} 失败迫使 $x<Y+1/2$，另有 $x\ge P_0+h>5/6$。故 $q-2Y<5/14<x/2$。将目标左移至 $L_0-x/4>0$。尾段中首次达到此目标的子集和 $v$ 至多为 $L_0-x/4+q<13/4$。若 $v\ge L_0$，已由上面三种情形处理。否则保留全部前缀，使用第 V 行并取 $m=n=q$。事实上
+\[
+             \frac{13-x-2q}{4}\le Y+v<\frac{13-2q}{4}
+                             \le\frac{9-x}2-1 .
+\]
+又有 $x-\delta-P_0\ge h-\delta>0$，且 $4x-3(\delta+P_0)<4Y+1<2q+1$，足以保证两个混合条件。这就得到了矛盾。
+
+\subsection{误差处理与证明的完成}
+\begin{lemma}[有限选取]\label{lem:select}
+设两个不交的有限正整数集按自然次序排列。赋予各项正权重，每侧总重为 9，同侧严格递增。令 $0\le e\le10^{-4}$。设单项权重至多为 $3+e$，每侧至多一项超过 $2+e$，每项权重至多为两侧此前总重加 $e$。另设 $i\le j$ 时 $w_i\le w_j+e$。适当交换两侧后，或者~\eqref{eq:gate} 中两处下界各放宽 $2e$ 后成立，或者存在第~\ref{s:energy} 节所述的不交因子块及约数子集，满足
+\[
+        \mathcal E(a,z,m)+\mathcal E(b,z,n)\le2(a+b)-2+4e .
+\]
+\end{lemma}
+完整证明见 \srcfile{latest/lean/Select9.lean}{Select9.lean} 中的定理 \src{E307.Tail9.tail\_selection}。该证明逐步控制上述误差。\src{Weights9} 证明子集和间距及交换性质，\src{Slices9} 实现五种分组，\src{Margins9} 推导失败时必须满足的不等式。最后一步代码以 $q-2Y<3/8$ 代替 $5/14$。这份证明允许素数个数变化，也允许归一化后跨侧权重相等，无须假定所选子集随参数连续变化。
+
+\begin{proof}[定理~\ref{thm:count} 的证明]
+第~\ref{s:reduce} 节各指数不等式只需精确到 $o(1)$。具体地，可先计去严格符合~\eqref{eq:one} 区间的情形，由固定 $\eta$ 的反证得一致上限 $4+o(1)$。两素数步骤使每侧至多剩一项超过 2。再对超过 3 的项使用~\eqref{eq:one}，便得到所需上限。将两侧权重分别乘 $9/w(A)$ 和 $9/w(B)$。每个子集和的改变量一致为 $O(\log\log X/\log X)$，同侧次序不变。结合~\eqref{eq:prefix}，可选同一个 $e=o(1)$ 满足引理~\ref{lem:select} 的全部前提。
+
+恢复原权重后，负的下界可改为零。若素因子集为空，可将所用下界截在 20，因为对权重至多 $9+o(1)$ 的因子块，此时 $\mathcal E$ 必由对角项控制。故全部参数可按步长 $1/\log T$ 取整，下界向下取整，代价为 $T^{o(1)}$。由~\eqref{eq:gate} 的估计或~\eqref{eq:block} 得 $T^{8+o(1)}$。分二进区间求和即得~\eqref{eq:eight} 的第一式。其余结论由第~\ref{s:intro} 节的说明得出。
+\end{proof}
+
+\section{删去两枚素数以后}\label{s:delete}
+写 $A=am$，$B=bn$，其中 $a,b$ 是保留部分的乘积，$m,n$ 是删去部分的乘积。四个数两两互素。令 $h=(ab)'$，则
+\begin{equation}\label{eq:cut}
+             h\equiv\pm(a^2+b^2)\pmod{ab}
+              \quad\Longleftrightarrow\quad m\equiv\pm n\pmod{ab}.
+\end{equation}
+事实上，$ma'+am'=bn$ 给出 $mh\equiv b^2n\pmod a$，模 $b$ 时由对称性得相同结论。若 $a,b>1$、$mn>1$ 且任一符号成立，则
+\[
+                      m>b,\qquad n>a,\qquad ab<\min(A,B).
+\]
+因为 $m\ne n$，必有 $ab\le m+n$。若 $n\le a$，则由互素性得 $n<a$。当 $m=1$ 时 $m+n\le a$。否则 $m+a\le bn$ 给出 $m+n\le bn+n-a<ab$。由对称性即得所述结论。特别地，两次符合这些前提的删项不能互不相交，因为每次删去部分的乘积都超过 $\sqrt{AB}$。
+
+若两枚素数 $p<q$ 均从第一侧删去，则 $n=1$ 迫使 $a=1$。此时 $B=b=p+q$，由 $b\mid pq\pm1$ 得 $b\mid p^2\mp1$。但 $|Q|/2\ge S(Q)=pq/(p+q)>p/2$，故 $b\ge2^{p+1}>p^2+1$。这也排除了删空一侧的情形。
+
+\subsection{两种递降}
+下设 $A=ap,B=bq$，其中 $p<q$，$a,b>1$。置 $u=a'$、$v=b'$ 和 $K=ab-uv$。基本等式
+\begin{align}
+                  pu+a=bq,\qquad & qv+b=ap,\label{eq:linear}\\
+                 Kp=b^2+av,\qquad & Kq=a^2+bu \label{eq:finish}
+\end{align}
+给出 $K>0$。反之，给定互素且无平方因子的 $a,b>1$，若~\eqref{eq:finish} 给出的两个商为互异素数且均与 $ab$ 互素，代回即得一个解。只要证明~\eqref{eq:cut} 中任一符号都使 $K=1$，就能迫使两个素数都大于 $\max(a,b)$。
+
+\begin{lemma}\label{lem:sum}
+若 $ab\mid p+q$，则 $K=1$，且 $a=u+b$ 或 $b=v+a$。
+\end{lemma}
+\begin{proof}
+令 $p+q=tab$。由~\eqref{eq:linear} 及互素性得正整数 $i,j$，满足
+\[
+       u+b=ia,\quad v+a=jb,\quad ip+1=tb^2,\quad jq+1=ta^2 .
+\]
+所以 $i\mid b$ 蕴含 $i=1$，$j\mid a$ 蕴含 $j=1$。由~\eqref{eq:finish} 得 $Kt=i+j$ 且
+\[
+                  0<K=ia^2+jb^2-ijab\le i+j .
+\]
+若 $2a\le jb$ 且 $2b\le ia$，分别乘以 $ia$ 和 $jb$ 再相加，与正性矛盾。交换两侧后可设 $2a>jb$。若 $a>jb$，则二次式大于 $i+j$。若 $a=jb$，互素性给出 $b=1$，从而 $j=1$，$a=K=1$。余下情形用 $jb-a$ 代替 $a$。这保持二次式、互素性和两条整除限制，并严格减小 $a+b$。递降必终止于等号情形，而参数只可能互换，故 $i,j$ 中至少有一个是 1。
+\end{proof}
+
+\begin{lemma}\label{lem:diff}
+若 $ab\mid q-p$，则 $K=1$。存在正整数 $x$ 使得
+\begin{equation}\label{eq:walk}
+ u=xa+b,\quad v=a-b,\quad b^2=1+xav,\quad
+ p=b^2+av,\quad q=(x+1)a^2+1 .
+\end{equation}
+从 $(1,1)$ 出发，施行下述变换奇数次即得 $(a,b)$，且至少需要三次，
+\[
+                     (a,b)\longmapsto ((x+1)a+b,xa+b).
+\]
+\end{lemma}
+\begin{proof}
+写 $q-p=tab$。由~\eqref{eq:linear} 得
+\[
+ u=xa+b,\quad a=yb+v,\quad xp+1=tb^2,\quad yq=ta^2+1 .
+\]
+这里 $x,y$ 为正整数。另有 $yp=1+tav$，$Kt=x+y$，且 $y\mid a$ 蕴含 $y=1$。代入得
+\[
+            K+xa^2=yb^2+xyab,\qquad 0<K\le x+y .
+\]
+当 $a>yb$ 时，令 $c=a-yb$，$d=b-xc$。由 $K+xac=yb^2$ 得 $xc<b$。数对 $(c,d)$ 仍满足同一恒等式，保持互素性及 $y\mid c\Rightarrow y=1$，而第一坐标严格变小。若止于 $a=yb$，则 $a=b=y=K=1$。若止于 $a<yb$，则有
+\[
+            x+y\ge K=yb^2+xa(yb-a)\ge x+y ,
+\]
+故 $a=b=1$，$y=2$，$K=x+2$。对这个终点，回到原数对。由于 $t=1$，有 $xp+1=b^2$，$2p=1+av$，$a=2b+v$。于是 $p\ge b+1$，而 $p\mid(b-1)(b+1)$ 迫使 $p=b+1$、$v=1$。由 $b'=1$ 知 $b$ 为素数，故 $b=2$。这给出 $a=5,x=1$，竟有 $5'=7$，矛盾。
+
+故 $y=K=1$。反向递推即得所述变换和~\eqref{eq:walk}。每两步后第一坐标模 $x+2$ 变号，故偶数步会使 $x+2\mid q$ 且 $q>x+2$。一步时 $a=x+2,b=x+1$，与 $2a'\le a\omega(a)<a^2<2(xa+b)$ 矛盾。其中 $\omega$ 记不同素因子个数。
+\end{proof}
+
+\subsection{差整除时的参数}
+\begin{lemma}\label{lem:x}
+在引理~\ref{lem:diff} 中，$x=5$ 或 $x\ge11$。此外，$x$ 不能是奇平方。
+\end{lemma}
+\begin{proof}
+记步数为 $2j+1$。有 $x+2\mid a$，故 $x=2,6,7,10$ 都会使 $a$ 有平方因子。当 $x\ge2$ 时 $b$ 为奇数，否则 $v=b'\ge b/2$，与 $b^2=1+xav$ 矛盾。
+
+对 $\ell\mid a$ 检验 $\ell(xa+b)\equiv a\pmod{\ell^2}$，对 $\ell\mid b$ 检验 $\ell a\equiv b\pmod{\ell^2}$。从 $(x+2,x+1)$ 出发，每次将 $j$ 加一即递推两步。下表的复算只需递推一个周期，核对末态回到初态，再代入~\eqref{eq:walk}。仅在所列素数整除对应坐标时才检验该同余。
+\begin{center}\small
+\begin{tabular}{@{}cccll@{}}
+\toprule
+条件 & 模数 & 周期 & 检验位置 & 通过时的结果\\
+\midrule
+$x=1$ & 72 & 6 & $3\mid a$ & $b\equiv5\pmod8$\\
+$x>1,\ x\equiv1\pmod8$ & 8 & 3 & $2\mid a$, $2\nmid b$ & $b\equiv5\pmod8$\\
+$x\equiv3\pmod{2525}$ & 2525 & 10 & $5\mid a$ & $101\mid q$\\
+$x\equiv4\pmod{6975}$ & 6975 & 30 & $3\mid a$, $5\mid b$ & $31\mid p$\\
+$x\equiv8\pmod{28}$ & 28 & 4 & $2\mid a$ & $7\mid p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+因步数至少为三，末三行所得因子都严格小于对应素数。若 $x=t^2$ 且 $t$ 为奇数，由前两行得 $b\equiv5\pmod8$。由于 $b\equiv1\pmod t$，二次互反律给出 $\leg{t}{b}=1$。令 $z=tv$。由~\eqref{eq:walk} 得 $z^2\equiv-1\pmod b$，所以 $b$ 的每个素因子都是 $1\bmod4$。对各 $\ell\mid b$ 有 $v\equiv b/\ell\pmod\ell$。成对相乘，用互反律得 $\leg{v}{b}=1$。于是 $\leg{2z}{b}=-1$，与 $2z\equiv(z+1)^2\pmod b$ 矛盾。这也排除了 $x=1,9$。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:del} 的证明]
+两种递降均推出 $K=1$，由~\eqref{eq:finish} 即得两枚素数的位置和唯一性。若 $(ab)'=a^2+b^2$，则 $ab\mid q-p$，但在此情形下~\eqref{eq:walk} 给出
+\[
+                      (ab)'=a^2+b^2+(x-1)ab,\qquad x\ge5 .
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:500}
+在两侧各删一枚的情形，若 $ab\mid q-p$，则 $k>10^{500}$。
+\end{proposition}
+\begin{proof}
+令 $r=x+2$，$U_0=0,U_1=1,U_{j+2}=rU_{j+1}-U_j$。走 $N-1$ 步后有 $a=U_N,v=U_{N-1},b=a-v$，其中 $N\ge4$ 为偶数。由 $a<rv$ 和 $b<(r-1)v$ 得
+\begin{equation}\label{eq:huge}
+         s(ab)=x+1+\frac{v^2}{ab}>x+1+\frac1{(x+1)(x+2)}.
+\end{equation}
+对 $d\mid N$ 有 $U_d\mid a$，且
+\begin{equation}\label{eq:index}
+                 (N/d)(U_d)'\equiv-U_{d-1}\pmod{U_d}.
+\end{equation}
+事实上，$T=\left(\begin{smallmatrix}r&-1\\1&0\end{smallmatrix}\right)$ 满足 $T^d=U_dT-U_{d-1}I$。令 $z=-U_{d-1}$，$l=N/d$。将 $(zI+U_dT)^l$ 展开至模 $U_d^2$，得 $a/U_d\equiv lz^{l-1}$ 和 $b\equiv z^l\pmod{U_d}$。因为 $z$ 可逆，结合乘积法则与 $a'\equiv b\pmod a$ 即得~\eqref{eq:index}。
+
+当 $x=5$ 时，$r=7$。若 $3\mid N$，则 $48=U_3\mid a$。若 $N\equiv2\pmod3$，则 $b$ 为偶数。两者均不可能。在~\eqref{eq:index} 取 $d=2$ 得 $N/2\equiv-1\pmod7$，故 $N\equiv40\pmod{42}$，于是 $N$ 和 $2N-1$ 都与 21 互素。对素数 $\ell$，记 $U_j$ 模 $\ell$ 首次为零的正下标为 $d_\ell$。这是 $T$ 模去非零标量矩阵后的阶，故 $U_j\equiv0$ 当且仅当 $d_\ell\mid j$。因 $b\mid U_{2N-1}=U_N^2-U_{N-1}^2$，凡 $(d_\ell,21)>1$ 的 $\ell$ 均不整除 $ab$。对 $\ell\le281$ 逐个递推，得到
+\[
+\begin{gathered}
+ 2,3,13,17,19,23,29,31,53,61,71,79,83,97,107,\\
+ 109,137,167,173,181,197,211,223,227,229,239,241,257,271,281 .
+\end{gathered}
+\]
+它们的倒数和超过 $1.30$。取 $Y=10^{504}$。由 Rosser 与 Schoenfeld~\cite[定理 5 及其推论]{RS}，
+\[
+     \sum_{\ell\le Y\,,\ \ell\ \mathrm{prime}}\frac1\ell
+           <\log\log Y+\mathfrak B+\frac1{\log Y}
+           <7.057+0.262+0.001=7.320 .
+\]
+常数的上界由文献~\cite[式 (2.7)]{RS} 得出，只需从 $H_{10000}-\log 10000$ 中减去对素数求和的 $\sum_{\ell\le2000}\sum_{j=2}^{20}1/(j\ell^j)$。阶表及有理数估计可用 \srcfile{base/joint/check.py}{joint/check.py} 复核。若 $k\le10^{500}$，则超过 $Y$ 的部分贡献至多 $10^{-4}$。当 $x=5$ 时得到 $s(ab)<7.3201-1.30<6+1/42$。当 $x\ge11$ 时，甚至 $7.3201$ 也太小。两者都与~\eqref{eq:huge} 矛盾。
+\end{proof}
+
+命题~\ref{prop:500} 中的整除假设是这个论证所必需的，原方程尚不能保证找到这样的删法。对 $M=2N-1$ 的因子 $d$ 还有另一项检验。记 $B_d=U_{(d+1)/2}-U_{(d-1)/2}$ 和 $H_d=U_{(d-1)/2}$，则
+\[
+                    (M/d)(B_d)'\equiv H_d\pmod{B_d}.
+\]
+证明如下。令 $\lambda>1$ 满足 $\lambda^2-r\lambda+1=0$，则 $(\lambda+1)B_d=\lambda^{-(d-1)/2}(\lambda^d+1)$。设 $M/d=2l+1$。在数域中将两式相除，由奇数次幂分解得 $B_M/B_d\in\Z[\lambda]\cap\Q=\Z$。在分解后使用 $\lambda^d\equiv-1\pmod{B_d}$，得 $B_M/B_d\equiv(-1)^l(2l+1)$。比较 $\lambda^{(M-1)/2}=(\lambda^d)^l\lambda^{(d-1)/2}$ 中 $\lambda$ 的系数，得 $H_M\equiv(-1)^lH_d$。再用 $B_M=b$ 与 $b'=H_M$ 即得。
+
+\section{59 项的整数差与 61 项的高度}\label{s:height}
+这里考察清去分母后的整数差。即使某种分组不可能补成一组解，下面的估计依然适用。
+\begin{theorem}\label{thm:height}
+设 $G,H$ 是两组不交素数，$|G|+|H|=59$ 且 $S(G)S(H)\le1$。则
+\begin{equation}\label{eq:gap59}
+                 D(G)D(H)\big(1-S(G)S(H)\big)>10^{41}.
+\end{equation}
+若~\eqref{eq:question} 的解恰含 61 枚素数，则 $F<10^{300}$。任取 $p\in P,q\in Q$，置 $C=F/(pq)$。对整数 $1\le r,t\le13$，
+\[
+        C\nmid rp+tq,\qquad rp\equiv tq\pmod C\ \Longrightarrow\ rp=tq.
+\]
+\end{theorem}
+上界 $10^{300}$ 改进了文献~\cite{B} 的 $10^{567}$。这三条结论都由 \srcfile{base/det61/Height300.lean}{Height300.lean} 核验，不以外部穷举的结论为前提。下面说明证书及其用法。
+
+\subsection{所有分组共用的二次方程}
+写 $W=G\cup H$，$a=D(G),b=D(H),c=a',d=b'$。令 $C=ab$，$U=C'=cb+ad$，$K=C-cd$ 和 $t_0=|cb-ad|$，则
+\begin{equation}\label{eq:square59}
+                t_0^2=\Delta+4CK,\qquad \Delta=U^2-4C^2.
+\end{equation}
+设 $0\le K\le B_0=10^{41}$。则 $U\ge2(C-K)$。至少 51 枚素数不小于 23，所以 $C\ge23^{51}\ge10^{18}B_0$。于是
+\begin{equation}\label{eq:threshold59}
+                       S(W)\ge2-2\cdot10^{-18}.
+\end{equation}
+前 58 枚素数的倒数和小于 $1.998741$，加上 $1/800$ 仍然不够。故各项都小于 800。令 $Z$ 为这些素数的乘积，赋予每个 $p$ 权重 $Z/p$。按递增次序逐个取舍。若用尚可选取的最大权重填满余位仍达不到阈值，就删去整个分支。这样留下 $49\,961$ 个集合，与文献~\cite[C117]{PC} 中阈值为 2 时的个数相同。这里必须重新检查~\eqref{eq:threshold59} 中略低的阈值。
+
+对每个留下的集合，核验程序检查 $0<C\le10^{114}$、$0\le\Delta\le(4C)^2$、$X_0=\fl{\sqrt{\Delta}}>0$，并检查给定的正整数 $T_0$ 满足 $\Delta+4CB_0<(X_0+T_0)^2$。故 $t_0=X_0+z$，其中 $0\le z\le T_0$。置 $M=4C$，$H_0=M^2$，并令
+\[
+  f(z)=X_0^2+H_0-\Delta+2X_0z+z^2,\qquad
+  R(z)=r f(z)^2+M(u+vz)f(z)=\sum_{i=0}^4 c_i z^i .
+\]
+在假定的根处，$f(z)=H_0+MK$，故对所有整数 $r,u,v$ 均有 $H_0\mid R(z)$。记 $\rho(w)$ 为 $w$ 到最近的 $H_0$ 倍数的距离。证书为每个集合给出一组三元组，使
+\[
+                         \rho(c_0)>\sum_{i=1}^4 \rho(c_i)T_0^i .
+\]
+由三角不等式，这与整除性矛盾，故~\eqref{eq:gap59} 成立。寻找系数所用的方法不影响证明。
+
+\subsection{加入因子约束}
+对同一批满足~\eqref{eq:threshold59} 的集合，还有第二项检验。令
+\[
+ L=\fl{11C^2/10^{151}}+1,\qquad G_0=\fl{L/B_0},\qquad
+ E=G_0+\fl{2CL/X_0}+1 .
+\]
+对 $K\ge0$ 且 $g\in\{a,b\}$，有
+\begin{equation}\label{eq:gK}
+                               gK>L .
+\end{equation}
+若 $gK\le L$，由~\eqref{eq:gap59} 得 $g\le G_0$。写 $t_0=X_0+z$，从 $\Delta<(X_0+1)^2$ 得 $X_0z\le X_0+2CK$，故 $gz\le E$。由于 $U\pm t_0$ 分别为 $2cb,2ad$，对某个 $V=U\pm X_0$ 存在整数 $y$ 满足 $|gV-2Cy|\le E$，且 $g\mid C$。对每一符号，证书给出 $w>1$、$b_0=\fl{(Vw+C)/(2C)}$ 和 $v$，使 $b_0v\equiv1\pmod w$。于是
+\[
+              |gb_0-wy|\le J_0=\fl{\frac{G_0|wV-2Cb_0|+Ew}{2C}} .
+\]
+对 $0\le j\le J_0$，逐一检验满足 $g\equiv\pm jv\pmod w$ 且 $0<g\le G_0$ 的整数能否整除 $C$。两种符号均未产生可用因子。共检验 $1\,137\,542$ 个位置，其中有重复或越界的位置。Lean 同时核验归约过程和整数检验。
+
+\subsection{放回最大的两枚素数}
+设 $p_0<q_0$ 为 61 枚素数中最大的两枚，记余积为 $C$。前 66 枚素数的倒数和小于 $2.0259$，故 $0.84<S(P),S(Q)<6/5$。每侧至少有五项~\cite{Q}，第~\ref{s:small} 节也独立证明了这一点。删去 $q_0$ 后，同侧还剩至少四枚素数，故另一侧乘积至多为 $Cp_0/210$。因此
+\begin{equation}\label{eq:directheight}
+                         F\le(6/5)(Cp_0/210)^2.
+\end{equation}
+
+先证粗界 $C\le10^{124}$。以最小 59 枚素数的集合 $J$ 比较余集 $W$。有 $D(J)<878\cdot10^{110}$，$S(J)<2.002351$，$S(W)\ge2-2/p_0$。若 $p_0>2000$，用
+\[
+                  D(J)/C\ge1-277(S(J)-S(W)).
+\]
+这是因为 $D(J)/C$ 是漏项 $p$ 的 $p/277$ 和新增项 $q$ 的 $277/q$ 之积。乘积相对 1 的损失至多为各项损失之和。若 $277\le p_0\le2000$，对不同的各项赋予代价 $c_i=(2000/64)|1/p_i-1/277|$，则 $\sum c_i\le5/16$。对应的倒数因子至多为 $1+64c_i\le(1+c_i)^{64}$，故 $C(1-\sum c_i)^{64}\le D(J)$。$p_0<277$ 时结论显然。
+
+若 $p_0<10^{18}$，用~\eqref{eq:directheight} 即可。否则~\eqref{eq:threshold59} 成立，且 $C\le10^{114}$。若最大两项在同一侧，则另一侧乘积至多为 $C$。余下情形写 $A=ap,B=bq$，其中 $a\le b$，$\{p,q\}=\{p_0,q_0\}$。此时 $Kp=b^2+ad$，$Kq=a^2+bc$。因 $a\le10^{57}$、$d\le2b$、$K>10^{41}$，有
+\[
+          AKa=C^2+a^3d,\qquad a^3d\le2Ca^2\le10^{133}aK.
+\]
+由~\eqref{eq:gK}，$11C^2<10^{151}aK$，故 $11A\le10^{151}+11\cdot10^{133}$。从而 $A\le0.91\cdot10^{150}$，$F\le(6/5)A^2<10^{300}$。
+
+\subsection{短带符号同余}
+任取 $p\in P,q\in Q$，由对称性可设 $a\le b$。若 $ab\mid rp+tq$，或 $ab\mid rp-tq$ 且 $rp\ne tq$，其中 $1\le r,t\le13$，则 $ab\le13(p+q)$。故
+\[
+       abK\le13(b^2+a^2+ad+bc)\le13(b^2+5ab),\qquad aK\le13b+65a .
+\]
+由 $K>10^{41}$ 依次得 $65a\le b$、$aK\le14b$ 和 $b\ge7\cdot10^{39}a$。有 $a\ge210$。再由高度及比值上界得 $ap\le2\cdot10^{150}$，$q\le2p$。于是 $a^2b\le39ap\le78\cdot10^{150}$，故 $a\le3\cdot10^{37}$。用 $c\le2a$ 得 $rK+tac\le13K+13ac<b$。由 $pac+Kq=b(aq+c)$ 与 $(p,b)=1$，和的整除给出 $rK\equiv tac\pmod b$，差的整除给出 $rK+tac\equiv0\pmod b$。后者不可能。前者迫使 $rK=tac$，而由~\eqref{eq:finish} 得 $(a,K)=1$，所以 $a\mid r$。这与 $a\ge210$ 矛盾，证明了定理~\ref{thm:height}。当 $p,q$ 都很小时必须保留整数等式 $rp=tq$ 这一例外。
+
+\subsection{借助外部枚举取得更小的高度上界}
+\begin{computation}\label{comp:259}
+当 $k=61$ 时，次大素数小于 $10^{18}$，且 $F<10^{259}$。
+\end{computation}
+若次大素数至少为 $B_1$，删去最大两项后余下 $W=G\cup H$。交换两侧使 $x=S(G)\le y=S(H)$，令 $S=x+y$。删去两项的倒数和至多为 $2/B_1$，展开得
+\[
+              S\ge2-2/B_1,\qquad 0<f(x):=1-x(S-x)\le12/(5B_1).
+\]
+对 $49\,961$ 个集合中的每一个，取整数 $l,r,C_0$ 使 $B_1 f(l/C_0)>12/5$、$f(r/C_0)\le0$、$l\le r\le C_0S/2$。则 $l<C_0 x<r$。令 $A_0$ 为必选的前 $j$ 枚素数之积，取 $C_0=A_0\,2^{64}$。前 $j$ 枚中落在 $G$ 的部分对 $C_0x$ 的贡献为 $J2^{64}$，其中 $J$ 是整数。其余各项须满足
+\[
+   0\le r-1-J2^{64}-\sum_{\substack{p\in G\\p>p_j}}\fl{C_0/p}
+                              \le r-1-l+59-j .
+\]
+这里 $p_j$ 是第 $j$ 枚素数。对 $B_1=10^{20},10^{18}$ 分别取 $j=10,9$，为接下来的 27 位和 28 位建索引，对每个集合遍历最后 22 位。两份清单分别有 $76\,816$ 和 $3\,680\,589$ 次命中。对每条记录按上文重算 $a,b,c,d,K$。若同侧补入两项，须有 $a\mid d$ 或 $b\mid c$。若两侧各补一项，须同时满足~\eqref{eq:finish} 的两条整除。没有命中项通过检验。两份清单及其精确复核程序随文提供。仅用较低门槛的一次就足以推出结论。
+
+当 $p_0\ge10^6$ 时，前述与最初 59 枚素数的比较给出 $C\le253\cdot10^{111}$，这里用到 $277(0.002351+2\cdot10^{-6})<0.652$。当 $p_0<10^6$ 时用 $C\le10^{124}$。所以 $Cp_0\le253\cdot10^{129}$，由~\eqref{eq:directheight} 得所述结论。定理 \src{height259\_of\_complete\_check} 明确以该有限排除为前提。仅仅核对两份清单不能证明枚举完备。
+
+\section{小集合与 61 项时的剩余分组}\label{s:small}
+令 $z=\max P$，$G=P\setminus\{z\}$，$d=D(G)$，$c=d'$。消去 $z$ 得
+\begin{equation}\label{eq:oneclose}
+ B=cz+d,\quad B'=dz,\quad (d-cS(Q))B=d^2,\quad
+ S(Q)+\frac{d^2}{cB}=\frac dc .
+\end{equation}
+这使我们能把文献~\cite{B} 收录的 Wang 对小集合的分析与有理逼近结合起来。取参照集 $R$ 和待估计集合 $W$，置 $h=D(R\setminus W)$，$t=hD(W\setminus R)$。以下两式很有用，
+\begin{equation}\label{eq:ref}
+                 t(S(R)-S(W))\in\Z,\qquad D(R)t=D(W)h^2.
+\end{equation}
+若整数 $l>0,k_0$ 给出 $\theta=l(cS(R)-d)-k_0>0$，且 $d>cS(W)$，则 $t(\theta+l(d-cS(W)))$ 是正整数。所以 $2t\theta\le1$ 迫使 $1\le2lt(d-cS(W))$。下面的数值逼近均由清分母核对。
+
+\begin{proposition}\label{prop:small}
+若一侧恰有三枚素数，则 $k\ge211$。若恰有四枚，则 $k\ge68$。
+\end{proposition}
+\begin{proof}
+先设 $|P|=3$，$k\le212$。前 50 枚素数的倒数和不足 2，故 $|Q|\ge48$，有 $2^{48}\le B\le3z^2$，从而 $z\ge10^6$。前 213 枚的倒数和小于 $2.24$。于是 $S(P)>0.6$，且 $P=\{2,b,z\}$，其中 $b=3,5,7$。若 $b=5,7$，则分别有素数 $7,3$ 整除 $c=b+2$，由~\eqref{eq:oneclose} 知其不能整除 $B$。将该素数补入并集，得 $S(P)+S(Q)<2.24-1/7$，迫使 $S(P)>0.701$，矛盾。故 $b=3$。此时 $Q$ 中各项至少为 7，且
+\[
+                    (6-5S(Q))B=36,\qquad S(Q)>1.19999 .
+\]
+若 $k\le210$，则因 $B'=A$ 为偶数且 $B$ 为奇数，$|Q|$ 为偶数，故 $|Q|\le206$。取 $R$ 为从 7 至 1283 的 205 枚素数，记从 7 起的前 $j$ 项倒数和为 $S_j$。有 $D(R)\ge10^{535}$，且
+\[
+          S_{186}+20/1289<1.19999,\qquad S_{204}+2/4000<1.19999 .
+\]
+所以 $Q$ 至少保留 $R$ 的 187 项，且至多一项大于 4000。去掉 $w=\max Q$，对 $W=Q\setminus\{w\}$ 得 $h\le10^{60},t\le10^{128}$。第一次取 $\theta\le10^{-130},l\le10^{132}$。因 $w(6-5S(W))=5+36/D(W)\le41$，得 $w\le10^{262}$。第二次对 $Q$ 用乘子 $tw$，取 $\theta\le10^{-395},l\le10^{398}$。这给出 $D(W)\le72lt$，故 $D(R)\le72lh^2<10^{535}$，矛盾。
+
+再设 $|P|=4$，$k\le67$。由 $B\le4z^3$ 与 $Q$ 可取的最小素数乘积得 $z\ge10^5$。因为 $S(P)+S(Q)<2.0259+10^{-5}$，故 $S(P)>0.85$，$G=\{2,3,r\}$，其中 $5\le r\le100$。于是 $c=5r+6$、$d=6r$ 均不超过 600，由奇偶性得 $|Q|\le62$。取素数 $f\mid c$，置 $V=Q\cup\{r,f\}$，$s=5/6+1/r$。有 $f\ge5$ 且 $f\notin G\cup Q$。由 $sS(Q)\ge1-0.000012$ 及 $s/f\ge(s-5/6)/6$ 得
+\[
+ s(S(V)-1.18923)\ge s^2-(1.18923+2/3)s+31/36-0.000012>0 .
+\]
+末步用配方。取 $R$ 为从 5 至 317 的 64 枚素数。以 5 为起点，前 63 个倒数之和加 $1/40000$ 及前 55 个倒数之和加 $9/331$ 都小于 $1.18923$。故 $\max V\le40000$，$|V\cap R|\ge56$。取 $W=Q$ 得 $h\le331^{10}<10^{26}$，$t\le331^{10}40000^8<10^{63}$。取 $0<lS(R)-k_0\le10^{-67}$，$l\le10^{68}$，再将该误差乘以 $c$。因为 $2tc\,10^{-67}\le1$，由~\eqref{eq:ref} 得
+\[
+          10^{129}\le D(R)\le2ld^2h^2\le2\cdot10^{68}\cdot600^2
+                                     \cdot10^{52}<10^{129}.
+\]
+两种情形所用的整数证书见 \src{base/lean/Tables.lean}、\src{Barrier.lean} 及 \src{FourData.lean}。
+\end{proof}
+
+当 $k=61$ 时也不可能有两项侧 $\{p,z\}$，其中 $p<z$。因为 $2z\ge p+z=B\ge2^{59}$ 与 $S(P)>0.84$ 矛盾。这补足了上文用到的每侧至少五项的独立证明。文献~\cite{B} 所载 Wang 的两项侧下界更强，达到 $k\ge1418$。
+
+\begin{computation}\label{comp:213}
+若 $|P|=3$，则 $k\ge213$。
+\end{computation}
+当 $k\le212$ 时仅剩 $P=\{2,3,z\}$ 和 $|Q|=208$。用同一参照集的论证，可证明 $Q$ 中至少有两项 $u,v$ 大于 $10^{24}$。具体的证书尺度如下。若 $\max Q\le10^6$，用 $|Q\cap R|\ge175$、$h\le10^{94},t\le10^{292}$ 和误差至多 $10^{-295}$、分母至多 $10^{300}$ 的逼近。移走最大项后，超过 5000 的至多两项。按有零、一或两项，漏项数至多为 $18,15,11$。在反设下这给出 $h\le10^{57}$、$t\le10^{131}$。两次逼近的误差至多为 $10^{-133},10^{-402}$，分母至多为 $10^{136},10^{406}$。与命题~\ref{prop:small} 同理可得矛盾。形式化归约的终点是余下 206 项 $W$ 必须满足的区间，
+\[
+           0<6/5-S(W)=1/u+1/v+36/(5B)<10^{-23}.
+\]
+令 $\alpha=S(R)-6/5$，$H=R\setminus W$，$X=W\setminus R$，$h_0=|H|$。新增素数有 $h_0+1$ 枚。必有
+\[
+   \sum_{p\in H}(1/p-1/1289)+\sum_{q\in X}(1/1289-1/q)
+        \in\alpha+1/1289+(0,10^{-23}).
+\]
+两类代价均非负。\src{base/plus213} 中的两套程序以 $2^{73}$ 和 $10^{22}$ 为尺度向外放宽取整区间，再配对子集和。若最大项分别超过 $10000$ 和 $8000$，则先分离该项，用除法反求可能的整数分母。在有界分支分别作 $7\,369\,147\,855$ 和 $5\,679\,540\,448$ 次查询，在分离分支分别考察 $937\,097$ 和 $2\,410\,109$ 种组合。两套程序均返回零。此处仅最后的区间排除依赖外部计算。
+
+\subsection{四项侧和五项侧的补充计算}
+合作笔记~\cite{Notes} 还给出以下计算机辅助下界。详细分支、整数检验和日志见 \release{} 的 \src{small} 目录。定理~\ref{thm:count} 至~\ref{thm:search} 不依赖这些补充计算。
+\[
+    \begin{array}{c|ccc}
+       & |P|=4 & |P|=4,\ 2\notin P & |P|=5\\\hline
+       k\text{ 的下界}&70&146&65
+    \end{array}
+\]
+四项侧若无 2，假设 $k\le145$，由去掉 $z$ 后的倒数和可知 $G=\{3,5,7\}$。若有 2，$k\le69$ 依奇偶性推出 $k\le68$，且 $G=\{2,3,p\}$，其中 $3<p<317$。取与 $cd$ 互素的最小若干素数作参照集，使用~\eqref{eq:oneclose}。每当~\eqref{eq:ref} 中的分母界不足，就按缺项和新增项细分。
+
+五项侧设 $|Q|\le59$。由前 58 枚素数的倒数和知 $|Q|\ge54$，故 $5z^4\ge B\ge55!$ 且 $z>10^{12}$。若 $2\notin P$，则 $S(P)<u=1/3+1/5+1/7+1/11+10^{-12}$，但 $u+1/u-10^{-12}$ 超过前 63 枚素数的倒数和。因此 $2\in P$、$|Q|\in\{54,56,58\}$。用同类倒数和检验限制 $P$ 的前三项，再对固定第四项使用参照集方法。当第四项较大时，对剩余分支按 $Q$ 中不超过两万的素数个数分类，以同余和有理逼近检验余下因子。最后的 56 项分支用两种枚举得到完全相同的 $4\,252$ 个候选集。上述阈值只用于分段，没有给 $z$ 设置截断点。
+
+\subsection{14 对 47 与 16 对 45}\label{s:splits}
+\begin{computation}
+若 $k=61$，则 $j=|P|$ 不能等于 $11,13,14,16$ 中的任何一个。
+\end{computation}
+Bonfioli~\cite{B} 的计算给出两侧各有 14 至 47 枚素数。因此 11 和 13 两种情形是独立复核，14 和 16 则进一步排除两种大小。合并上游与本文的计算，较小侧仍可能取
+\[
+                            \boxed{15\quad \text{或}\quad 17,18,\ldots,30.}
+\]
+以下说明计算的三个分支。大素数的分离和模平方检验沿用 Qiao~\cite{Q11} 的思路。完整整数检验、取整界和日志见 \src{base/high11}、\src{high13}、\src{high14} 和 \src{high16}。Lean 定理将三个分支的外部检验明确列为前提。
+
+在~\eqref{eq:oneclose} 中记 $x=\max G$，$t=\max Q$，$s=c/d$，$\delta=d^2/(cB)$。当 $k=61$ 时，并集由倒数和的下界必含 2。由奇数一侧的导数的奇偶性，$j$ 为奇数时 $2\in P$，否则 $2\in Q$。下表为各分支所用的界，末两列限于 $x<797$。
+\begin{center}\small
+\begin{tabular}{@{}rccrcc@{}}
+\toprule
+$j$ & $z\ge z_0$ & $s\in$ & $T_0$ & $\max(c,d)<$ & $\delta<$\\
+\midrule
+11 & $10^9$ & $(0.92,1.081)$ & $300\,000$ & $2^{76}$ & $2^{-234}$\\
+13 & $10^7$ & $(0.925,1.081)$ & $10^6$ & $2^{85}$ & $2^{-217}$\\
+14 & $10^7$ & $(0.925,1.081)$ & $10^6$ & $2^{85}$ & $2^{-217}$\\
+16 & $10^7$ & $(0.925,1.081)$ & $10^6$ & $2^{92}$ & $2^{-200}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+先用 $Q$ 的最小可能乘积与 $B\le jz^{j-1}$ 比较，再以前 60 枚素数的倒数和加 $1/z$ 估计 $S(P)+1/S(P)$。当 $j=14,16$ 时，前缀检验将 $G$ 中最小六项的乘积分别限制在 $17\,000\,000$ 和 $10\,000\,000$ 以内，使 $z$ 的初步下界从 $10^6,10^5$ 提高到 $10^7$。前缀检验使用上权 $\fl{10^6/p}+1$，将下一项的权重乘以剩余位置数作为尾段上界。
+
+\itemhead{第一种情形，$x\ge797$。}
+删去 $x,z$，记 $J=G\setminus\{x\}$，$W=J\cup Q$。必要条件为
+\[
+ S(W)\ge2-1/797-1/z_0,\quad 0.94<S(J)<1.062,\quad
+ S(Q)\equiv p\pmod{p^2}\quad(p\in J).
+\]
+前两条由 59 项总和上界和~\eqref{eq:question} 推出，末条来自~\eqref{eq:local}。前 58 枚的倒数和加 $1/250000$ 不足，前 53 枚加第 63 至 68 枚也不足。故 $\max W<250000$，且在前 62 枚以外至多五项。枚举缺项及新增项，按 $2^{50}$ 放大后向下取整，阈值放宽 59 个单位并计入两处减项的取整误差。分别取 $J$ 的前 $4,5,6,7$ 项，以这些项的乘积平方为模给子集和建索引。相同余数的各条记录全部保留，再检验集合互不相交和所有其余同余。
+
+\itemhead{当 $x<797$ 时的乘积估计。}
+当 $j=11$ 时，前四项的选择给出 $d<2^{75}$。当 $j=13,14$ 时，分别用前四项、前六项乘积不超过 $72000,17000000$ 的界。令 $V$ 包含余下的八项或七项，后一情形另补入仅用于估计的 240。以前 52 枚素数的倒数和及 $S(G\cup Q)\ge2-10^{-7}$ 得
+\[
+ \sum_{p\in V}(1/241-1/p)_+\le8/241-0.024494,\quad
+ p\le241\big[1+(279/5)(1/241-1/p)_+\big]^8 .
+\]
+第二式逐一代入允许的 $p$ 检验。对八个括号用算术几何平均不等式，得 $d<0.92\cdot2^{85}$。再结合前缀和乘积检验给出的 $B>2^{302}$ 即得所述界。
+
+当 $j=16$ 时，设 $W=G\cup Q$，$w(p)=\fl{10^6/p}+1$，$e(p)=\fl{\lgb(p^{100})}+1$。对 $3\le p<797$ 令 $u(p)=(10000e(p)+75w(p)-8220000)_+$，其余置零。前 60 枚素数给出 $u+580w$ 最大的 60 个值，总和为 $1200736475$。于是
+\[
+            10^4\sum_G e+75\sum_G w+580\sum_W w\le1324036475 .
+\]
+因 $655 S(P)+580 S(Q)\ge2\sqrt{655\cdot580}>1232.7$，扣除 $655/z$ 得 $\sum_G e\le9133$。比较 100 次幂可知 $3d<2\cdot2^{92}$。末列再用 $dB>2^{383}$。
+
+\itemhead{第二种情形，$x<797$ 且 $t\le T_0$。}
+令 $m=\min(c,d),n=\max(c,d)$。有 $m<n$，且 $S(W)+\delta=n/m+m/n=2+(n-m)^2/(mn)$。故 $S(W)>2$，只需检查 60 元集。置
+\[
+ L=2^{246},\quad R=2L,\quad V_0=\sum_W\fl{L/p},\quad
+ Y=\fl{\sqrt{V_0^2-R^2}},\quad X_0=V_0+Y-R.
+\]
+以下说明最紧的 $j=16$ 情形。逐集核对 $V_0\ge R+2^{178}$，取 $W_0=2^{\max(48,296-\operatorname{bitlength}(Y))}$，则 $YW_0\ge2^{295}$。令 $\lambda=L(n/m+m/n)$，$\mu=L(n/m-m/n)$。有 $0\le\lambda-V_0<2^{47}$、$\lambda^2-\mu^2=R^2$。用平方差估计 $\mu-Y$ 得
+\[
+  0\le E=(n-m)R-mX_0=m(\lambda+\mu-V_0-Y)<2^{93}W_0 .
+\]
+用欧几里得算法找互素的 $(e,f)$，使 $r=eR+fX_0$ 满足 $2^{94}W_0\le r<2^{154}$ 和 $|f|W_0\le2^{153}$。记 $i=me+(n-m)f$。有 $iR=mr+fE$，其绝对值小于 $R$，故 $i=0$。于是 $(m,n-m)$ 为 $(f,-e)$ 的非零整数倍，迫使 $|E|\ge r$，矛盾。
+
+若没有这样的行，仍保留 $r\ge0$ 的一行，使用
+\[
+ |i|\le\fl{(2^{92}r+|f|2^{93}W_0)/R},\quad
+ i\equiv me\pmod f,\qquad i\equiv ne\pmod{f-e}.
+\]
+因 $m,n$ 之一等于 $d$，它必须整除 $D(W)$。在两个等差数列中逐个检查小于 $2^{92}$ 的正整数能否整除 $D(W)$。补充检验共用 $175\,752\,937$ 次，其中 $171\,245$ 次允许 $i\ne0$。输入清单以 $\ceil{2^{56}/p}$ 生成，共有 $4\,409\,318\,834$ 个集合。补充检验另有小规模独立测试。较小的 $j$ 只用第一类行，参数详见相应程序。
+
+\itemhead{第三种情形，$x<797$ 且 $t>T_0$。}
+令 $H=G\cup(Q\setminus\{t\})$，$C=D(H)$，$U=C'$。用~\eqref{eq:oneclose} 消元得
+\begin{equation}\label{eq:far}
+\begin{aligned}
+            s+1/s&=S(H)+1/t+\delta,\\
+            t\big((c^2+d^2)C-cdU\big)&=d^4+cdC .
+\end{aligned}
+\end{equation}
+第一式迫使 $H$ 的各项小于 797，且在前 59 枚以外的至多五项。取 $L=2^{61}$，$v=\sum_G\fl{L/p}$，$u=\sum_H\fl{L/p}$，$M=\ceil{L/(T_0+1)}$。则
+\[
+                     u-128\le v+L^2/v\le u+M+128 .
+\]
+用整数二分找出至多两个允许区间，再按排好序的和补齐最后五项。取 $r$ 使 $|(v-L)^2-rv|\le16v$，则 $g=2L-u+r$ 满足 $|g-L/t|<96$。这是因为 $y+1/y$ 在所用区间内的导数绝对值不超过 1，总误差小于 $59+15+16+1$。若 $g>192$，令 $l=\fl{L/g}$，按 $t\le l$ 与 $t\ge l+1$ 分类，均有 $\min(L-lg,(l+1)g-L)\le96(l+1)$。对 $j=13,14,16$ 再以尺度 $2^{90}$ 检验，随后检查~\eqref{eq:far} 的分母正性和精确整除。这里没有人为截断 $t$。
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{第一种情形}&\multicolumn{3}{c}{第三种情形}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+$j$ & $|W|=59$ & 前缀数 & $|H|=59$ & 精确检验次数 & 整除\\
+\midrule
+11 & $1\,532\,310$ & 315 & $50\,481$ & $558\,212\,921$ & 0\\
+13 & $1\,533\,005$ & $8\,073$ & $50\,108$ & $880\,051$ & 0\\
+14 & $1\,533\,005$ & 59 & $50\,108$ & $12\,474$ & 0\\
+16 & $1\,533\,005$ & 639 & $50\,108$ & $758\,551$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+第一种情形无一通过全部同余，第二种情形在行证书与因子检验后也无一剩余。表中各数是搜索计数，同一集合若在另一分支出现会再次计入。
+
+\itemhead{下一种分组的困难。}
+在 15 对 46 的分组中，奇偶性迫使 $2\in P$。由于前 58 枚素数的倒数和加 $3/2400$ 仍小于 2，至多两项达到 2400。从 $P$ 中去掉 2 及最大两项后，其余 12 项均小于 2400。故
+\[
+ 15\cdot2400^{12}\cdot10^{42}<3\cdot5\cdots211
+       \le B=A'\le15\cdot2400^{12}z^2 ,
+\]
+中间的乘积取遍不超过 211 的 46 枚奇素数。故 $z>10^{21}$，见 \src{Start15.lean}。16 项时的乘积界不能照搬。取 $G=\{2,3,23,97,233,239,241,251,257,263,269,271,277,281\}$，$Q$ 为其在前 60 枚素数中的补集。则 $0.925<S(G)<1.081$、$S(G)+S(Q)>2$、$S(G)S(Q)<1$，但 $D(G)>2^{93}$。由于 $c\nmid B-d$，这组数据并不能完成精确补项。可见粗界丢失了关键的整除信息。
+
+\section{先搜并集，再考虑分组}\label{s:search}
+本节证明计算机辅助的定理~\ref{thm:search}。各步的先后关系很重要。先不限制项数，给出最大素数的下界。另独立排除 61 项且 $F\le10^{123}$ 的情形，由此处理 20 亿检验中最大项较小的分支。最后才检验 $F\le10^{126}$。记 $p_i$ 为第 $i$ 枚素数，从 $p_1=2$ 起，$\Pi_j=\prod_{i\le j}p_i$，$T_j=\sum_{i\le j}1/p_i$。
+
+\subsection{并集上的局部检验}
+对任意奇素数 $\ell\mid F$，由~\eqref{eq:twosquares} 得 $\leg{F/\ell}{\ell}=1$。当 $2\mid F$ 时还有一个条件~\cite[C57, C82, C100]{PC}。设所选奇素数中模 4 余 3 和余 1 的个数分别为 $a,b$。将局部符号相乘，由二次互反律得 $\leg{2}{F/2}=(-1)^{a(a-1)/2}$。当 $a$ 模 4 依次为 $0,1,2,3$ 时，$v=F/2$ 模 8 依次为 $1,7,5,3$。又 $F'\equiv5\pmod8$，$F'=v+2v'\equiv v+2v(b-a)\pmod8$。四种情形都给出
+\begin{equation}\label{eq:modfour}
+                                b\equiv2\pmod4.
+\end{equation}
+配对时，以 63 位记录一枚素数在前 63 枚奇素数处是否为二次非剩余，自身位置记零，再用一位表示它是否模 4 余 1。在 $\F_2$ 上将列相加，只检验已选素数对应的位置和奇偶位。尚未指定是否选入的位置必须容许两种取值。配对后重新计算全部符号与~\eqref{eq:modfour}，最后检验 $F'-2F$ 是否为平方。
+
+\subsection{不超过 613 的三状态枚举}
+不超过 613 的奇素数倒数和小于 2，故 2 必选。对不超过 $Y\le613$ 的奇素数列，令 $x_i=1$ 表示删去第 $i$ 项。$M_{ij}$ 表示第 $j$ 项在第 $i$ 项处是否为二次非剩余，对角元为零。将行和加上 2 对应的非剩余位记为 $r_i$。局部条件为
+\[
+       x_i=0\Longrightarrow (Mx)_i=r_i,\qquad
+       (x_i,(Mx)_i+r_i)\in\{(0,0),(1,0),(1,1)\}
+            \quad\text{于 }\F_2 .
+\]
+取 $w(p)=\ceil{10^{16}/p}$。删去的权重和至多为含 2 在内的全部可用权重之和减 $2\cdot10^{16}$。把位置分成前、中、后三段。枚举前段允许的删法，保留前段未删行、由~\eqref{eq:modfour} 得到的奇偶行以及中段全部行。中段以三状态的第二个分量吸收未知违例。对后段删法向量 $y$ 作消元，枚举每个自由列的两种取值。相容性向量 $s_0$、$y$ 的主元和后段违例 $w_0$ 都是中段状态及自由位的仿射函数。余下的精确条件为 $s_0=0$ 和 $\operatorname{supp}(w_0)\subseteq\operatorname{supp}(y)$。
+
+中段再分为两组，把常数项分给其中一组，按对 $s_0$ 的贡献相等配对，其余分量按位异或。加速程序以 $10^7$ 为单位作较粗的预算检验并先查部分位。它将下界代价向下取整，对剩余预算使用 $\fl{u}-\fl{v}\ge\fl{u-v}$，再把候选交回 CPU 精确重建。下表包括在 Phillips 原有截点~\cite[C57]{PC} 的复核。
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$Y$ & 外层分支 & 进入消元的前段 & 末端并集 & 双平方通过\\
+\midrule
+499 & $6\,552$ & $276\,727$ & 0 & 0\\
+571 & $68\,192$ & $11\,095\,762$ & 2 & 0\\
+593 & $86\,185$ & $25\,688\,757$ & 12 & 0\\
+601 & $165\,725$ & $53\,474\,005$ & 42 & 0\\
+613 & $1\,555\,390$ & $65\,031\,885$ & 120 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+在 613 这一档，前 32 枚奇素数上允许的掩码先按代价、再按掩码值排序。按从零起的序号的奇偶性分成两片，各有 $777\,695$ 项。第一片内的切分点为 $0,131164,210000,420000,777695$，第二片为 $0,164760,250000,420000,777695$。区间左闭右开。首段只采用顺序程序清空队列后的同步检查点，后续多线程分段必须有完成记录。\src{certificate.py} 独立重建该次序。把 120 个末端并集限制到最大项不超过 601，恰好得到此前的 42 个。
+
+对每个末端并集，\src{Leaves613.lean} 将 $F'-2F$ 严格夹在两个相邻平方之间。另一份证书给出使 $F'-2F$ 成为二次非剩余的小素数。从 $(1,0)$ 起，每加入 $p$ 就将 $(F,F')$ 换为 $(pF,pF'+F)$，故复核这份证书只需小整数。因 613 后的首枚素数是 617，在搜索覆盖的前提下即得第一项结论。
+
+\subsection{乘积预算与预备排除}
+在 $F\le10^H$ 时，再引入整数代价 $c(p)\le2^{20}\lgb p$。两条必要不等式为
+\begin{equation}\label{eq:budgets}
+             \sum_{p\mid F}w(p)\ge2\cdot10^{16},\qquad
+             \sum_{p\mid F} c(p)\le3483295 H.
+\end{equation}
+右侧系数是 $10^{2^{20}}$ 的二进制长度。求 $c(p)$ 时，从二进指数和取值于 $[1,2)$ 的尾数出发，保留 60 位二进小数。每次平方后向下截断，必要时除以二归一化，将比较位接到指数末尾，共做 20 次。首个不同位之前，尾数至多等于精确值，故第一次出错只可能减小代价。由同一首差位论证所得整数函数非降。定点平方用无符号 128 位。
+
+若 $k=61,H=123$，最大素数在 $[283,40571397]$ 内。下端点只可能对应最小的 61 枚素数，未通过平方检验。对其上的区间 $[l,u]$，令素数序号从零开始，选取介于 $k-1$ 与 $\pi(l-1)$ 之间的非降整数列 $b_0,\ldots,b_{k-1}$。素数 2 必选。取最小的 $r\ge1$，使所选序号中至少为 $b_r$ 的个数不超过 $r$。因为在零处不满足，在 $k-1$ 处满足，故此 $r$ 存在。前 $k-r$ 项序号小于 $b_r$，后 $r$ 项序号均不小于 $b_{r-1}$。按~\eqref{eq:budgets} 枚举两段，分别用另一端最有利的补法来放宽限制。区间允许重叠，合并时检验严格次序。这给出 \src{adjoin.cpp} 和 \src{flex.cpp} 的切分依据。若整段无法存表，就按一项整数代价切开，在另一段使用互补的必要界。
+
+61 项这一档共用 19 个区间，作 $12\,371\,909\,295$ 次比较，没有剩余候选。完整的 $H=123$ 计算还检查了 62 和 63 项。其余两种项数和另外的 $H=124,125$ 计算都保留作交叉核对。
+
+\subsection{61 项中超过五万的至多两枚}
+置 $L=50000$。因为 $T_{58}+3/L<2$，超过 $L$ 的素数至多两枚。若没有一枚超过 $L$，置 $x=2-T_{58}-2/L$，则
+\[
+            1/L<x<1/p_{59},\qquad F\le\Pi_{58}L^2/x<10^{123}.
+\]
+证明中间的不等式时，将 61 个倒数降序排列。各项上界为 $1/p_i$，下界为 $1/L$。先从末端减至总和为 2。只要第一个未达上限的项在最后一个未达下限的项之前，就由后者向前者转移质量，直至触及边界。因为 $u\ge v$、$t\ge0$ 时 $(u+t)(v-t)\le uv$，倒数乘积不会增加。终态是前 58 个上界和 $x,1/L,1/L$。取倒数得所述估计，上一小节已将其排除。
+
+设有 $j=1,2$ 枚素数在 $(L,2\cdot10^9]$ 内。其余 $61-j$ 枚组成的核心权重至少为 $2\cdot10^{16}-jw(L+1)$。逐个试删小素数，以余项最大可能和作比较。在 $j=1$ 时可强制选入 2 和前 26 枚奇素数，$j=2$ 时可强制选入 2 和前 34 枚奇素数。一枚大素数时将其前 26 位与核心配对。两枚时要求二者的异或和在指定位置与核心相同。先按前 12 位分桶，右桶及核心唯一确定左桶。每对桶只检验一种次序，相同桶内要求严格递增。随后 16 位作第二层索引，再后六位用一个 64 位字记录各值是否出现。所用 $12+16+6=34$ 行都是强制入选的。
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$j$ & 核心数 & 索引查询 & 位检验 & 直接检验 & 平方\\
+\midrule
+1 & $743\,394\,592$ & $743\,394\,592$ & 0 & 0 & 0\\
+2 & $56\,210$ & $2\,760\,989\,148\,860$ & $1\,350$ & 48 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+两次运行均计得 $98\,217\,154$ 枚大素数。另一套递归从最大的较小素数开始，在所有补法均可行时用二项式系数整批计数，独立得到了相同的核心数。48 个并集均有小模数证书和 Lean 证书。至此得到 61 项时最大素数超过 20 亿的结论。
+
+\subsection{任意项数的乘积下界}
+假设 $F\le10^{126}$。由文献~\cite{B,Q} 及 $\Pi_{65}>10^{126}$ 得 $61\le k\le64$。又 $T_{65}-1/2<2$，故 2 必选。最大素数至多为 $\fl{10^{126}/\Pi_{k-1}}$。结合前面的下界，得到下表各个完整的闭区间。末列为位检验和次序检验后送入直接检验的次数，均未通过。
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & 下端点 & 上端点 & 分片 & 表内比较 & 直接检验\\
+\midrule
+61 & $2\,000\,000\,001$ & $40\,571\,397\,028$ & 2 & $1\,380\,693\,820$ & 0\\
+62 & 617 & $143\,361\,826$ & 18 & $164\,817\,031\,928$ & 173\\
+63 & 617 & $489\,289$ & 8 & $95\,034\,024\,928$ & 118\\
+64 & 617 & $1\,593$ & 1 & $9\,834$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\itemhead{61 项。}
+写 $F=pC$，其中 $p$ 最大。$C$ 的素因子均至多为 $\fl{10^{126}/(2000000001\Pi_{59})}=5700$。由 $\sum_{i\le61}w(p_i)-w(p_{27})+w(2000000001)<2\cdot10^{16}$ 知前 27 枚素数全部必选。在 $17\,600\,000\,000$ 处分段，再分成 65 个长度不超过 $6\cdot10^8$ 的区间。枚举核心时，以各区间的左端点代替~\eqref{eq:budgets} 中的 $p$。由单调性，这两个条件均被放宽。对区间内的素数作分段筛，先配对强制的 26 个奇素数位置，再检验其余已选位置。素数以无符号 64 位存储，模乘使用 128 位。共计 $1\,637\,133\,382$ 枚素数，核心出现 $3\,432\,450\,818$ 次，允许跨区间重复。独立程序 \src{check\_large61.cpp} 在不同整数商上计素数，用多个门槛同时递归计核心，逐一复现了 65 个区间的两项计数与整数门槛。
+
+\itemhead{其余三行。}
+为控制两表大小，可任取非负整数乘子 $u,v$。分值 $f(p)=vc(p)-uw(p)$ 非降，且~\eqref{eq:budgets} 给出 $\sum f(p)\le T=v\cdot126\cdot3483295-u\cdot2\cdot10^{16}$。设内部位置 $i$ 处为素数 $p_j$，记严格在该位置之前和之后的分值和为 $l_i,r_i$。任取阈值 $t_{ij}$。若 $l_i\le t_{ij}$ 则作标记，生成截至该位置的前缀。否则生成始于该位置的后缀，此时使用
+\[
+                              r_i\le T-f(p_j)-t_{ij}-1 .
+\]
+规定首项有标记、末项无标记。每个集合必有相邻的两个位置，前者有标记，后者无标记。把终止于前者的前缀与始于后者的后缀合并，就能恢复该集合。标记无须单调，允许同一集合被多次表示。程序按启发式选取并记录阈值，排除步骤均在整数上完成。若一侧分批存表，每一批都要完整扫描另一侧。这 27 个分片共用 $28\,707$ 个中间阈值、341 个非空层和 656 批。\src{Frontier19.lean} 形式化了相邻位置论证、分值界与部分索引逻辑。
+
+\itemhead{由总乘积推回两侧。}
+上述排除给出 $F>10^{126}$。置 $c=935/1000$，$x=\min(A,B)/\sqrt F\le1$。当 $k\le64$ 时，
+\[
+             x^2+x^{-2}=s(F)\le T_{63}+1/617<c^2+c^{-2},
+\]
+所以 $x>c$。当 $k\ge65$ 时，$\min(A,B)^2\ge F/s(F)\ge\Pi_k/T_k\ge\Pi_{65}/T_{65}>c^2\,10^{126}$。这些比较均在有理数上检验。定理~\ref{thm:search} 证毕。表内比较次数是程序操作次数，可能重复访问同一并集。检查区间端点及末端清单并未独立重做所有内部比较。
+
+\section{从两个方向逼近等号}\label{s:gap}
+使 $1-s(a)s(b)$ 很小与使整数 $D=ab-a'b'$ 很小有实质区别。后者还要控制逼近实数所用分母的大小。我们沿用 Phillips~\cite{P95} 的递推构造，在估计碰撞时利用两次素数选择之间精确的分式线性对应及其曲率。
+
+\begin{theorem}\label{thm:gap}
+给定 $\sigma>0$。可以预先指定素因子的固定下限及其个数的奇偶性。对每种符号，分别存在无穷多个无平方因子整数 $a$ 使
+\begin{equation}\label{eq:approx}
+                        s(a)-\sigma=\pm a^{-0.606+o(1)} .
+\end{equation}
+特别地，固定任意无平方因子整数 $b>1$。对每种符号和任意 $\eps>0$，均有无穷多个与 $b$ 互素的无平方因子整数 $a$ 满足
+\begin{equation}\label{eq:near}
+                  0<\pm(ab-a'b')\le(ab)^{0.394+\eps}.
+\end{equation}
+\end{theorem}
+式~\eqref{eq:approx} 的含义是 $\log|s(a)-\sigma|/\log a$ 趋于 $-0.606$。取 $\sigma=1/s(b)$ 并避开 $b$ 的有限个素因子，即得~\eqref{eq:near}。文献~\cite{P95} 的无条件正缺口指数为 $(3225-\sqrt{4313265})/2720=0.42211759\ldots$。一旦固定 $b$，严格等号由既约性迫使 $a=b'$，所以定理~\ref{thm:gap} 中无界的序列无法直接给出等号。
+
+\subsection{从下一代目标中抽取间距}
+从下方逼近时令 $u=1/(\sigma-s(a))$。加入素数 $x>u$ 后，$u$ 变为
+\[
+                 C(u,x)=\frac{ux}{x-u}=u+\frac{u^2}{x-u}.
+\]
+下文用作参数的有限小数均为精确值。置
+\[
+\begin{gathered}
+ h=0.394,\quad r=0.4422,\quad R=0.4425,\quad \xi=R-r,\quad
+ e_0=1-2h,\\ B=(2-h)R-h=0.316655,\quad
+        G=U^h,\quad K=\ceil{U^r},\qquad \Delta=U^{(2-h)(1-R)} .
+\end{gathered}
+\]
+设已有 $K$ 个目标在 $[U,2U]$ 内，间距至少为 $U^{1-R}/100$。对每个目标，考察左右两侧距离在 $G/2$ 与 $G$ 之间的窗口。除去 $O_\eps(U^{1.23-2h+\eps})$ 个目标，每个目标的两窗都含 $\gg G/\log U$ 枚素数。事实上，取 $X\asymp U$、$\tau=100X/G$，以有界个区间 $[X,3X]$ 覆盖可能的起点，使用 Stadlmann~\cite[式 (2.10)]{Stad}。除 $O_\eps(\tau X^{0.23+\eps})$ 个整数 $y$ 外，区间 $[y,y+y/\tau]$ 含有 $\gg y/(\tau\log X)$ 枚素数。每个素数不足的窗口对应 $\gg G$ 个例外起点，且因 $1-R>h$ 各窗口不交。最后 $1.23-2h=0.442<r$。
+
+\begin{lemma}\label{lem:curve}
+即使将 $u,v$ 右窗中的全部整数 $x,y$ 都纳入，满足 $|C(u,x)-C(v,y)|\le\Delta$ 的有序选择对数，包括相同选择在内，也满足
+\[
+                 \mathcal C\ll_\eps K^2G\, U^{-B+\xi+\eps}.
+\]
+\end{lemma}
+暂设引理成立。可用的右窗中有 $N\gg KG/\log U$ 种素数选择。将新目标相距不超过 $\Delta$ 的选择连边，随机排列各顶点，选取排在所有邻点之前的顶点。由柯西不等式可得大小至少为 $N^2/\mathcal C$ 的独立集。新目标都在 $U^{2-h}$ 到 $9U^{2-h}$ 之间。取其中一个含至少四分之一所选目标的二进区间 $[U_1,2U_1]$。因 $U_1\le8U^{2-h}$，有 $\Delta\ge U_1^{1-R}/100$。又
+\[
+                       h+B-\xi=(2-h)r+(1-h)\xi>(2-h)r .
+\]
+取充分小的 $\eps$，至少可选出 $\ceil{U_1^r}$ 个满足间距要求的目标，足以进行下一步。
+
+\subsection{曲率与约分后的频率}
+\begin{proof}[引理~\ref{lem:curve} 的证明]
+同一父目标下，不同选择的间距为 $\gg U^2/G^2$，且 $\Delta G^2/U^2=U^{-B}$。这部分合计贡献 $O(KG)$，由 $B<r$ 知已足够。若 $u\ne v$，写
+\[
+   t=1/v-1/u,\qquad f(x)=x/(1+tx),\qquad \alpha=(v/u)^2 .
+\]
+有精确恒等式 $C(u,x)=C(v,f(x))$。按 $|u-v|/U\asymp U^{-w}$ 分二进区间，其中 $0\le w\le R$。每个 $u$ 有 $O(U^{R-w})$ 个这样的配对。在右窗内 $1+tx\asymp1$，且
+\[
+                 |f'(x)-\alpha|\ll U^{-w}G/U,\qquad
+                 |f''(x)|\asymp U^{-1-w}.
+\]
+反函数 $z\mapsto vz/(z-v)$ 在 $z\asymp U^2/G$ 处的导数绝对值为 $O(G^2/U^2)$。故碰撞要求 $|y-f(x)|\ll U^{-B}$，至多有一个这样的 $y$。取充分小的固定 $c>0$，用阶数为 $\fl{cU^B}$ 且在零点归一化的 Fejér 核放大这个条件，仅损失常数因子。于是固定 $u,v$ 的计数为
+\[
+       \ll U^{-B}\left(G+\sum_{q\le cU^B}|S_q|\right),\qquad
+       S_q=\sum_{u+G/2<x\le u+G}\exp(2\pi i q f(x)).
+\]
+取 $q\asymp U^j$，其中 $0\le j\le B$。记 $q\alpha$ 的最近整数为 $a_0$，置
+\[
+ d_0=\max(0,(j-e_0-w)/2),\qquad \kappa=j-d_0,\qquad
+ T_0=\min(1-h+w,h+\kappa).
+\]
+由标准一阶、二阶导数估计得
+\begin{equation}\label{eq:curvefreq}
+           |S_q|\ll G U^{-d_0}
+              (1+U^{T_0}|\alpha-a_0/q|)^{-1}.
+\end{equation}
+事实上，二阶导数界为 $O(GU^{(j-1-w)/2}+U^{(1+w-j)/2})$。由 $B+h<1$ 知前项较小，再与平凡界取小得因子 $GU^{-d_0}$。当 $|\alpha-a_0/q|$ 超过 $U^{-T_0}$ 的充分大常数倍时，导数 $qf'$ 与任一整数的距离至少为 $\|q\alpha\|/2$。由其单调性得 $O(1/\|q\alpha\|)$，而 $T_0\le h+j-d_0$，故已足够。
+
+约分 $a_0/q=a/d$，取 $d\asymp U^\lambda$，其中 $0\le\lambda\le j$。同一分数至多来自 $O(U^{j-\lambda})$ 个频率。对二进尺度 $1\le L\ll U^{T_0}$，记 $E(L)$ 为上述范围内满足 $(a,d)=1$ 且 $|\alpha-a/d|\ll LU^{-T_0}$ 的四元组 $(u,v,a,d)$ 的个数。由~\eqref{eq:curvefreq}，只需证明
+\begin{equation}\label{eq:mellgoal}
+               U^{\kappa-\lambda} E(L)\ll_\eps L K^2 U^{\xi+\eps}.
+\end{equation}
+
+\itemhead{两种间距估计。}
+若 $\lambda\ge\kappa-w$，由分数间距得 $E(L)\ll K^2U^{\xi-w}(1+LU^{2\lambda-T_0})$。这已足够，因为
+\[
+       \kappa+\lambda-w\le T_0 .
+\]
+事实上 $\lambda\le B<h$，且 $2\kappa\le j+e_0+w$、$3B<1$ 给出 $\kappa+\lambda-w\le(3j+e_0-w)/2<1-h+w$。
+
+设 $\lambda<\kappa-w$。单独的既约分数 1 要求 $L\gg U^{T_0-w}$，由 $T_0\ge\kappa$ 足以控制。按非零整数 $a-d$ 计数，其余分数至多有 $O(U^{2\lambda}(U^{-w}+LU^{-T_0}))$ 个。给定 $u$ 和一个分数，$v$ 有 $O(1+U^R\min(U^{-w},LU^{-T_0}))$ 种选择。当 $2(\kappa-w)\le R$ 时，~\eqref{eq:mellgoal} 左侧除以 $K^2$ 后至多为
+\[
+          \ll L\left(U^{\kappa+\lambda-r-w}
+                    +U^{\kappa+\lambda+\xi-w-T_0}\right)\ll L U^\xi
+\]
+因为 $\kappa+\lambda-w\le R$，且前面已证其不超过 $T_0$。
+
+\itemhead{Mellin 平均。}
+剩下 $\lambda<\kappa-w$ 且 $T=2(\kappa-w)>R$ 的情形。由 $T\le B+e_0-w<1-h+w$ 和 $\kappa<h$ 得 $T\le T_0$。区间 $[1/8,8]$ 以外的分数只在 $L\gg U^{T_0}$ 时出现，故用第一种间距估计中含 $LU^{2\lambda-T_0}$ 的一项即可。对其余分数放弃互素性。在对数坐标下用 $O(L)$ 个长为 $1/Y$ 的区间覆盖比较区间，其中 $Y=U^T$。把父目标按长度 $U^{1-w}$ 分成连续的盒，记
+\[
+          P_i(t)=\sum_{u\ \text{在盒 } i} u^{2it},
+            \qquad W(t)=\sum_i|P_i(t)|^2 .
+\]
+在 $[-CY,CY]$ 上有
+\[
+                \|W\|_\infty\ll KU^{R-w},\qquad
+                \|W\|_1\ll_C KY\log(2U).
+\]
+
+前者用每盒最多能容纳的点数。后者展开平方，每点的第 $l$ 个邻点与之对数距离 $\gg lU^{-R}$，故非对角贡献共 $O(KU^R\log(2U))$。
+记 $D_1=U^\lambda$，取非负光滑函数 $\psi$，紧支撑于 $(0,\infty)$，在 $a/D_1,d/D_1$ 所需范围内至少为 1。令 $F(t)=\sum_{n\ge1}\psi(n/D_1)n^{it}$。在 $2\log(v/u)-\log(a/d)$ 上用平移伸缩后的 $(\sin z/z)^2$ 控制每个区间的示性函数。其 Fourier 变换的模为 $O(1/Y)$，支撑在 $[-CY,CY]$。因每盒仅与有界个盒配对，由 $2|P_iP_j|\le |P_i|^2+|P_j|^2$ 得剩余部分满足
+\[
+      E(L)\ll \frac L Y \int_{-CY}^{CY}|F(t)|^2 W(t)\,\dd t .
+\]
+沿用~\cite[引理 5.2]{P95} 的做法，把 $\zeta(s-it)D_1^s\widehat\psi(s)$ 的 Mellin 积分从 $\Re s=2$ 移到 $1/2$。留数与新积分分别给出
+\[
+       F(t)=D_1^{1+it}\widehat\psi(1+it)+F_1(t),\qquad
+       \|F_1\|_{12}\ll_\eps D_1^{1/2}Y^{1/6+\eps}.
+\]
+后一界由 Minkowski 不等式、$\widehat\psi$ 的快速衰减及 Heath-Brown 的十二次矩估计~\cite{H12} 得到。取 $Z=CY+|\Im s|+2$，在 $[-Z,Z]$ 上相应矩为 $O_\eps(Z^{2+\eps})$。分别平方，留数对 $U^{\kappa-\lambda}E(L)/(LK^2)$ 的贡献至多为常数乘 $U^{\kappa+\lambda-T+\xi-w}\le U^\xi$。另一项满足
+\[
+ \frac1Y\int_{-CY}^{CY}|F_1|^2 W\,\dd t
+ \le Y^{-1}\|F_1\|_{12}^2\|W\|_\infty^{1/6}\|W\|_1^{5/6}
+ \ll_\eps D_1 K U^{(T+R-w)/6+\eps}.
+\]
+由 $R<T\le B+e_0-w$ 得
+\[
+ 6\kappa+T+R-w=8\kappa+R-3w
+ \le4(B+e_0)+R+w<5(B+e_0)=2.643275<6r .
+\]
+用 $\eps$ 吸收对数损失后即得~\eqref{eq:mellgoal}，引理得证。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:gap} 的证明]
+从任意充分大的素数起，依次累加素数的倒数。在首次将达到或越过 $\sigma$ 的前一步停下，倒数和发散保证这一步存在。首目标 $u_0$ 不小于下一枚素数。对 $3u_0/2<x\le2u_0$ 内的素数，新目标落在 $[2u_0,3u_0)$，且 $|\partial C/\partial x|\ge1$。由素数定理及贪心抽取，能选出 $\gg u_0^R/\log u_0$ 个目标，间距至少为 $(2u_0)^{1-R}/100$，足以开始归纳。
+
+以 $L_i=\log U_i$ 记第 $i$ 代的对数尺度。对任一分支，记第 $n$ 代的乘积为 $a_n$，则
+\[
+ L_{i+1}=(2-h)L_i+O(1),\qquad
+ \log(a_n/a_0)=\sum_{i<n}L_i+O(n)=\frac{L_n-L_0}{1-h}+O(n).
+\]
+末一等式由相邻两项之差求和得到，且 $L_n$ 指数增长。故从下方逼近的误差为 $a_n^{-(1-h)+o(1)}$。若要越过目标，最后一步取良好父目标的左窗素数。此时 $1/x-1/u\asymp U^{h-2}$ 为正。它仍大于此前全部素数，因为此前最大者为 $O(U^{1/(2-h)})$。每代加一枚素数，可任选奇偶。两种构造的末枚素数均为 $a_n^{(1-h)/(2-h)+o(1)}$。
+\end{proof}
+\srcfile{latest/lean/Gap19.lean}{Gap19.lean} 核对了有限恒等式与指数比较。素数分布、指数和、矩估计及存在性论证均属解析部分。
+
+
+\section{精确的第一步与例外素数}\label{s:first}
+设 $A'=B$ 且两数均无平方因子，写 $E=B'-A$。对素数 $q\mid B$，称 $B/q\equiv A\pmod q$ 为回返同余，它等价于 $q\mid E$。称 $B$ 中未满足同余的素数为例外素数。若全部回返同余成立且 $|E|<B$，便有 $E=0$。下述结果同时控制例外的个数和误差的幂次。
+
+\begin{theorem}\label{thm:first}
+固定无平方因子整数 $b>1$ 和 $L_0>0$。下列两种情形各自对正、负两个方向均有无穷多组互素且无平方因子的整数 $A,B$，满足
+\begin{equation}\label{eq:marked}
+ \begin{gathered}
+ A'=B=b\ell m,\qquad E=B'-A,\qquad \gcd(B,E)=b\ell,\\
+ 1\le\omega(m)\le2,\qquad \pmin(A)>L_0,\qquad \pmin(m)>A^{1/12}.
+ \end{gathered}
+\end{equation}
+\[
+ \begin{array}{cll}
+ \textup{I}&\ell=1                            &0<\pm E<A^{1-1/50},\\[2pt]
+ \textup{II}&\ell>A^{1/155}\ \text{为素数} &0<\pm E<A^{1-1/155}.
+ \end{array}
+\]
+\end{theorem}
+
+这里 $\pmin(n)$ 是最小素因子。例外恰为 $m$ 的素因子。情形 II 除 $b$ 的所有素因子以外，还让一枚趋于无穷的素数满足同余。例外的数目和它们的乘积需要区分。即使只缺一个同余，其模数也可能大于 $A^{1/12}$。我们的构造使 $E$ 严格非零。单靠已有整除性迫使误差归零，还需 $|E|<b\ell$。
+
+\subsection{末枚素数的两重用途}
+用定理~\ref{thm:gap} 从下方逼近 $\sigma=1/s(b)$，选奇数 $a_0$，其全部素因子超过 $\max(L_0,2b)$，且 $\omega(a_0)\equiv b\pmod2$。此时
+\[
+ U=\frac1{\sigma-s(a_0)}=a_0^{0.606+o(1)},\qquad \pmax(a_0)=o(U).
+\]
+令 $N=(a_0U)^{1/t}$、$K=N^t$、$H=N^\lambda$、$P=N^\tau$ 及 $R_0=U^{0.59}=N^{y+o(1)}$，其中
+\[
+ \tau=1+\lambda-t,\quad y=0.59\,t\,\frac{0.606}{1.606},\quad
+ \delta=1.41\,t\,\frac{0.606}{1.606},\quad \alpha=0.09.
+\]
+\begin{center}\begin{tabular}{crrrrrr}\toprule
+情形&$t$&$\lambda$&$d_f$&$d_s$&$j_0$&$d_*$\\\midrule
+I&0.0377&0&0.48110&0.43280&0.030&50\\
+II&0.0123&0.0066&0.47725&0.47140&0.011&155\\\bottomrule
+\end{tabular}\end{center}
+在 $U$ 指定一侧距离介于 $R_0/2$ 与 $R_0$ 之间选素数 $r$。记 $a=a_0r$、$c=a'=a_0'r+a_0$，有
+\[
+          a,c\asymp_b K,\qquad s(a)-\sigma=\frac{U-r}{Ur}=\pm N^{-\delta+o(1)} .
+\]
+可选定模 $2b$ 的可逆类，使 $(c,b)=1$，且在 $b$ 奇时 $c$ 偶。每个整除 $b$ 的奇素数至多禁掉一个可逆类，又有 $c\equiv\omega(a_0)+1\pmod 2$。因 $0.59>7/12$，由 Timofeev 估计的固定模数情形~\cite[(1.1)]{Kouk}，这样的素数有 $\asymp_b R_0/\log N$ 个。情形 I 取 $\ell=1$。情形 II 取与 $2abc$ 互素的素数 $H<\ell\le2H$，只排除有界多个。
+
+令 $b_*=b\ell$，当 $b$ 偶时取 $J=b_*^2$，否则取 $J=2b_*^2$。对每个素数 $q\mid b_*$ 规定
+\[
+                  c/a+1/p\equiv q\pmod {q^2},\qquad p\equiv1\pmod2 .
+\]
+因 $ac$ 在模 $b_*$ 下可逆，所求为模 $J$ 的一个可逆类 $p_0$。于是
+\begin{equation}\label{eq:progress}
+        p=p_0+Ji,\qquad m=(cp+a)/b_*=m_0+Ci,\qquad C=cJ/b_* .
+\end{equation}
+在 $q\mid b_*$ 处用规定的指数，其余处用 $(a,c)=1$，并注意 $b$ 奇时 $c$ 偶，得 $(m_0,C)=1$。限 $N<m\le2N$，则 $p$ 所在区间长 $P_a=b_*N/c\asymp_b P$ 且 $p\asymp_b P$。若 $p$ 为素数，则 $A=ap$ 有 $A'=cp+a=B$，且对 $q\mid b_*$ 均有 $B/q\equiv A\pmod q$。
+
+
+\subsection{两套筛的层次}
+取 $z=N^\alpha$、$w=(2N)^{1/3}$。固定 $(r,\ell)$，对满足~\eqref{eq:progress} 且 $N<m\le2N$ 的素数 $p$ 作三种计数。$S_1$ 计 $\pmin(m)\ge z$ 者，$S_2$ 对它们按 $[z,w]$ 内的不同素因子数计重。$S_3$ 计 $m=uv_1v_2$，其中 $z\le u\le w<v_1\le v_2$ 均为素数。陈氏转换法~\cite{Chen,FI} 从下界
+\begin{equation}\label{eq:switch}
+           S_1-\tfrac12 S_2-\tfrac12 S_3-O_b(P/z+\sqrt N)
+\end{equation}
+出发，计数至多含两个素因子且无平方因子的 $m$。事实上，其余无平方因子的 $m$ 或有两个因子不超过 $w$，或有一个这样的因子且被计入 $S_3$。因 $c<z$，对每个素数 $v\ge z$，$v^2\mid m$ 的损失为 $O(P/v^2+1)$。
+
+用一维线性筛~\cite[定理 11.12]{FI}，正向筛层次为 $D_f=N^{d_f}$，转换后为 $D_s=N^{d_s}$，各层次乘 $(\log N)^{-10}$ 不影响极限。正向以指定类内的素数 $p$ 为基础序列，筛 $m$。基准权为区间的对数积分除以 $\phi(J)$。转筛从 $(N,2N]$ 中所有满足 $S_3$ 分解形式的乘积集 $\mathcal T$ 出发，暂不要求 $p$ 的同余与素性。先令 $m\equiv m_0\bmod C$，再将 $p$ 筛至 $D_s^{1/2}$。基准权为 $|\mathcal T|/\phi(C)$。局部密度分别为
+\[
+ g_1(q)=\begin{cases}0&q\mid Jac,\\1/(q-1)&\text{其余},\end{cases}
+ \qquad
+ g_2(q)=\begin{cases}0&q\mid Ja,\\1/q&q\mid c,\ q\nmid J,\\
+ 1/(q-1)&\text{其余}.\end{cases}
+\]
+转筛在 $q\mid c,\ q\nmid J$ 时，模 $C$ 的类有 $q$ 个可逆提升，恰有一个使 $p$ 被 $q$ 整除。在 $q\mid a$ 处若有这种整除，则 $q\mid m$，与 $q<z$ 矛盾。其余非零密度来自 $q-1$ 个可逆类中选一个。用中国剩余定理可将规则相乘至无平方因子模数。置 $H_i=\prod_q(1-g_i(q))/(1-1/q)$，两乘积均有绝对正常数下界，且
+\[
+             \frac{H_2}{H_1}=\prod_{q\mid c,\ q\nmid J}(1-1/q),
+ \qquad       \frac{N H_2}{\phi(C)}=\frac{P_a H_1}{\phi(J)} .
+\]
+由 $g_i(2)=0$ 及奇素数处的 $g_i(q)\le1/(q-1)$，维数条件一致成立。因 $t+\lambda<\min(\alpha,d_s/2)$，在 $x=z,D_s^{1/2}$ 两处由 Mertens 定理得相应筛积为 $(1+o(1))H_i e^{-\gamma}/\log x$。由素数定理，
+\[
+        |\mathcal T|\sim\frac{N}{\log N}J_*,\qquad
+        J_*=\int_\alpha^{1/3}\frac{\log(2-3v)}{v(1-v)}\,\dd v .
+\]
+事实上，先按有序 $v_1,v_2$ 计数再除以 2，对角项为 $O(\sqrt{Nw})$。当 $N/w<uv_1\le2N/w$ 时有 $v_2\le2w$，此段只贡献 $O(N/\log^2 N)$。其余先对 $v_2$ 求和。用对数坐标 $v=\log u/\log N$、$y_1=\log v_1/\log N$，内部积分为 $\tfrac12\int_{1/3}^{2/3-v}\dd y_1/(y_1(1-v-y_1))=\log(2-3v)/(1-v)$。
+
+\subsection{一致余项估计}
+两套筛各自需要的，是对 $r,\ell$ 及层次以内的无平方因子 $d$，余项的绝对值之和对每个固定 $L>0$ 满足
+\begin{equation}\label{eq:err}
+             \ll_{b,L} R_0 P H^{-1}(\log N)^{-L}=R_0(N/K)(\log N)^{-L}.
+\end{equation}
+对 $S_2$ 中标记出的 $q\in[z,w]$ 用层次 $D_f/q$。合并成 $qd$ 后重数有界。下文用 $\mathcal L$ 泛指 $\log N$ 的固定次幂。
+
+
+\itemhead{正向筛。}
+固定 $r$ 后模数为 $Jd$。情形 I 由 $2d_f<\tau$ 可直接用 Bombieri--Vinogradov 定理~\cite{BV}。情形 II 写 $J=J_b\ell^2$，其中 $J_b$ 固定，平均余项还需额外节省 $H$。对 von Mangoldt 权使用特征正交性，导子为 $j$ 的本原特征的权重不超过
+\[
+ W_j=\sum_{\ell,d\le D_f\,:\, j\mid Jd}\frac1{\phi(Jd)}
+ \ll_b \frac{\mathcal L}{H^2j}\sum_\ell(j,\ell^2)
+ \ll_b\frac{\mathcal L}{Hj}\qquad(1\le j\le H^{3/2}).
+\]
+这里和下文的 $\ell$ 限于指定范围。事实上 $j/(j,J)\mid d$，且 $\ell^2>j$，只有有界多个 $\ell$ 整除 $j$。对更大导子，由同一模数重数有界得权重 $\ll_b\mathcal L/j$。主特征由素数定理得贡献 $\ll_{b,L}P H^{-1}(\log N)^{-L}$。换成本原特征每个至多损失 $\mathcal L$。去掉高次素数幂损失共 $O_b(H D_f\sqrt P\,\mathcal L)$，由 $d_f+2\lambda<\tau/2$ 可吸收。
+
+当 $1<j\le(\log N)^M$ 时用 Siegel--Walfisz 定理。以上各段 $j\asymp V$ 用 Sedunova 形式的 Vaughan 不等式~\cite[命题 1]{Sed}，
+\[
+ \sum_{j\asymp V}\frac1j\sum_{\chi\bmod j}^{*}
+ \max_{x\ll_b P}\left|\sum_{n\le x}\Lambda(n)\chi(n)\right|
+ \ll_{b,\eps}(P/V+V\sqrt P+P^{13/14+\eps})\mathcal L .
+\]
+在 $H^{3/2}$ 以下用 $W_j$ 中的额外因子 $H^{-1}$ 并取充分大的 $M$。在此以上用 $V\ll_b H^2D_f$、$d_f+3\lambda<\tau/2$ 及 $(13/14+0.01)\tau<\tau-\lambda$。三项相对 $P/H$ 均有幂次节省。分部求和后再对 $r$ 求和得~\eqref{eq:err}。
+
+\itemhead{转换后的筛。}
+写 $Cd=js$，其中 $j>1$ 为导子。正交性给每条附有 $(m,s)=1$ 限制的本原特征和以权 $1/\phi(Cd)$。固定 $s$ 后有
+\begin{equation}\label{eq:bilin}
+ \sum_{j\asymp V}\frac1j\sum_{\chi\bmod j}^{*}
+ \left|\sum_{\substack{m\in\mathcal T\\(m,s)=1}}\chi(m)\right|
+ \ll (N/V+N^{1-\alpha/2}+V\sqrt N)\mathcal L .
+\end{equation}
+将 $u$ 和 $v_1v_2$ 分入二进区间 $U_1,U_2\gg z$，其中 $U_1U_2\asymp N$。两列系数均至多为 1。对乘积区间用半整数端点的 Perron 公式分离，实部取 $1/\log N$，高度取 $N^8$。每对误差 $O(N^{-7})$，积分权总量 $O(\log N)$。由柯西不等式及乘性大筛~\cite{BV}，除去对数得到 $\sqrt{U_1(U_1+V^2)U_2(U_2+V^2)}/V$，即~\eqref{eq:bilin}。
+
+当 $j>N^{j_0}$ 时，每个模数的重数为 $N^{o(1)}$。因为 $\ell,C$ 均整除模数，且由 $c=a_0'r+a_0$ 确定 $r$。放宽模数族后用~\eqref{eq:bilin}，再按 $\mathcal L/s$ 求和。由
+\[
+ t-y<\min(j_0,\alpha/2),\qquad t+\lambda+d_s<1/2-t+y
+\]
+得相对于 $R_0N/K$ 的幂次节省。当 $1<j\le N^{j_0}$ 时，去掉 $(m,s)=1$ 的相对损失为 $O_b(N^{2j_0-\alpha}\mathcal L)$，因为 $s$ 只有有界多枚不小于 $z$ 的素因子，且每个模数至多有 $O(N^{2j_0})$ 个相关特征。主项中去掉互素限制同理只损失 $O_b(N^{-\alpha}\mathcal L)$。现在
+\[
+ \sum_{r,\ell}\sum_{\substack{d\le D_s\\j\mid Cd}}\frac1{\phi(Cd)}
+ \ll_b\frac{\mathcal L}{KHj}\sum_{r,\ell}(j,c)(j,\ell)
+ \ll_b\frac{R_0\mathcal L}{Kj}\tau_0(j)^2(1+j/R_0),
+\]
+其中 $\tau_0$ 为因子个数。对 $g\mid j$，因 $(a_0,a_0')=1$，$g\mid c$ 只允许至多一个模 $g$ 的类，故有 $O(R_0/g+1)$ 个 $r$。又 $\sum_\ell(j,\ell)\ll H\tau_0(j)$。对 $(\log N)^M<j\le N^{j_0}$，用 $\tau_0(j)^2\ll j^{1/10}$ 及 $s=1$ 的~\eqref{eq:bilin}。相对 $R_0N/K$，每一段至多贡献常数乘
+\[
+         \mathcal L V^{1/10}(1+V/R_0)(1/V+N^{-\alpha/2}+V/\sqrt N) .
+\]
+取充分大的 $M$，并用 $j_0/10<y$、$1.1j_0-y<\alpha/2$、$2.1j_0-y<1/2$。最后当 $1<j\le(\log N)^M$ 时，固定 $v_1v_2$，对余下的素数 $u\ge z$ 用 Siegel--Walfisz，再对 $v_1v_2$ 求和只损失对数因子。至此~\eqref{eq:err} 得证。
+
+
+\subsection{正性与最大公因数的等式}
+\begin{proof}[定理~\ref{thm:first} 证明的最后一步]
+将线性筛的上下界函数归一化为 $f_0(s)=sf(s)/(2e^\gamma)$、$F_0(s)=sF(s)/(2e^\gamma)$。在 $1\le s\le2$ 上二者分别为 0、1。在 $s\ge2$ 时，
+\[
+ f_0(s)=\int_1^{s-1}\frac{F_0(v)}v\,\dd v,\qquad
+ F_0(s)=1+\int_1^{s-1}\frac{f_0(v)}v\,\dd v.
+\]
+置 $W_{r,\ell}=P_aH_1/(\phi(J)\log^2 N)$，其和 $\gg_b R_0P/(H\log^4 N)$。以 $\sum W_{r,\ell}/\tau$ 为单位，~\eqref{eq:switch} 求和后的下界为
+\begin{equation}\label{eq:const}
+ \frac{2 f_0(d_f/\alpha)}{d_f}
+ -\int_\alpha^{1/3}\frac{F_0((d_f-v)/\alpha)}{v(d_f-v)}\,\dd v
+ -\frac{\tau J_*}{d_s}-o(1).
+\end{equation}
+第一项用筛至 $z$ 的下筛。第二项对 $q$ 分部求和，取 $v=\log q/\log N$，注意 $(d_f-1/3)/\alpha>1$。两项都用 $\log p=\tau\log N+O_b(1)$。末项在 $\mathcal T$ 上用 $F(2)=e^\gamma$，所以归一化后多出 $\tau$。
+
+去掉 $o(1)$，前三项合并后在情形 I 严格超过 $1/250$，在 II 超过 $1/100$。有理数核验程序 \srcfile{latest/src/chen50.py}{chen50.py} 在递推中取步长 $1/30000$，利用两个分子非减，对分子分母取相反端点并朝外舍入到 $10^{-13}$ 的倍数。第二项取步长 $1/300000$，将分子的自变量向上取整到网格，分母两因子各取最小值。对 $J_*$ 的递减被积函数取 12000 个左端矩形，用 $(x-1)/(x+1)$ 的级数和几何尾项给出对数上界。
+
+还需排除额外整除。若素数 $v\mid m$ 且 $v\mid E$，则 $cp+a\equiv vap\pmod {v^2}$。因 $v\ge z>c$，这只指定 $p$ 的一个类。对 $v\le N^{3/4}$，每个 $(r,\ell)$ 的损失是 $O_b(P/z+N^{3/4})$。由 $2\lambda<\alpha$ 及 $3/4+2\lambda<\tau$，连同~\eqref{eq:switch} 的平方因子损失求和后仍可忽略。若 $v>N^{3/4}$，再用 $cp\equiv-a\pmod v$ 得 $v\mid a^2+c b_*(m/v)$。右边为正且为 $O_b(N^{2t}+N^{t+\lambda+1/4})=o(N^{3/4})$，矛盾。
+
+于是 $\gcd(B,E)=b_*$。又 $A\asymp_b N^{1+\lambda}$，$z>A^{1/12}$，且
+\[
+     \frac EA=(s(a)+1/p)(s(b)+s(\ell)+s(m))-1=\pm N^{-\delta+o(1)} .
+\]
+这里 $\delta<\min(\alpha,\tau)$，在 II 中还有 $\delta<\lambda$。两种情形均有 $\delta>(1+\lambda)/d_*$，即得全部结论。
+\end{proof}
+
+
+\subsection{以较多例外换取更大的回返素数}
+\begin{proposition}\label{prop:mark}
+沿用上面的 $b,L_0$，正负两侧均有无穷多组互素且无平方因子的 $A,B$ 及素数 $\ell$ 满足
+\[
+\begin{gathered}
+ A'=B=b\ell m,\quad E=B'-A,\qquad b\ell\mid E,\qquad 0<\pm E<A^{0.897},\\
+ \ell>A^{0.103},\qquad \pmin(A)>L_0,\qquad \pmin(m)>A^{0.103},\qquad 1\le\omega(m)\le8.
+\end{gathered}
+\]
+若只要求 $E/A$ 落在任意指定的非空开区间 $I\subset(-1,\infty)$ 内，并放弃对 $m$ 的两项限制，则对任意固定 $\eta<1/4$ 可取 $\ell>A^\eta$。
+\end{proposition}
+
+\begin{proof}
+令 $P=X^\rho$、$H=X^\lambda$、$D=X^\gamma$、$z=X^\beta$，其中
+\[
+ 0\le\delta<\rho,\quad 2\rho+\delta=1,\quad
+ 0<2\beta<\gamma<\min(\rho/2,\rho-2\lambda),\quad
+ \lambda>0,\quad 1+3\lambda<4\rho .
+\]
+选奇的无平方因子数 $a\asymp X^\delta$，使 $c=a'\asymp a$、$\omega(a)\equiv b\pmod2$ 且 $\pmin(a)>\max(2b,L_0)$。取素数 $r\in(P,2P]$、$p\in(2P,4P]$，置 $A=arp$、$B=crp+a(r+p)$。选定模 $b^2$ 的可逆类使
+\begin{equation}\label{eq:qmod}
+              c/a+1/r+1/p\equiv q\pmod {q^2}
+\end{equation}
+对每个素数 $q\mid b$ 成立。先使 $c/a+1/r$ 可逆，在 $q=2$ 处自动成立，再确定 $p$。另对 $(H,2H]$ 中不整除 $2abc$ 的素数 $\ell$ 要求~\eqref{eq:qmod} 在 $q=\ell$ 成立。则 $m=B/(b\ell)$ 为整数，与 $2ab\ell$ 互素。记固定类中 $r,p$ 的个数为 $R_1,P_1$，令 $J=\sum_\ell\ell^{-2}\asymp1/(H\log X)$。
+
+对与 $2ab$ 互素的无平方因子数 $d\le D$，满足 $d\mid m$ 的三元组计数有主项 $JR_1P_1g(d)$，其中 $g$ 乘性，在 $q\mid c$ 处为 $1/(q-1)$，其余为 $(q-2)/(q-1)^2$。在 $q\mid2ab$ 处补定义为 0。以下证明误差绝对值之和对每个固定 $L>0$ 为 $O_L(JP^2/\log^L X)$。
+
+暂去掉 $\ell$ 计 $d\mid B$。固定 $r$ 后需要 $(cr+a,d)=1$，并指定 $p$ 的一个可逆类。对 $p$ 用 Bombieri--Vinogradov，把互素条件作 Möbius 展开后再对 $r$ 用同一定理。因子 $j\mid d$ 的权至多为 $\sum_{d\le D,j\mid d}1/\phi(d)\ll(\log D)/\phi(j)$，而 $D$ 低于 $\sqrt P$ 一个幂次。这样得到等式两侧均去掉 $J$ 时的估计。
+
+对 $x\bmod d$，记 $R_x$ 为 $r\equiv x$ 的个数，$R_{x,t}(\ell)$ 再要求模 $\ell^2$ 余 $t$。对 $\ell\nmid d$，由 Parseval 及 Baier--Zhao 平方模数大筛~\cite{BZ} 得
+\begin{equation}\label{eq:var}
+ \sum_{\ell\nmid d}\sum_{x\bmod d}\sum_{t\bmod\ell^2}
+  |R_{x,t}(\ell)-R_x/\ell^2|^2
+ \ll_\eps X^\eps\left(PH+\frac{P^2}{dH^{3/2}}\right).
+\end{equation}
+写 $r=x+dj$，在长度 $U\ll P/d$ 上，可逆频率的代价为 $X^\eps(H^3+U+U\sqrt H)$ 乘范数平方。其余非零频率由普通大筛得因子 $O(H^2+U)$。再乘 $O(H^{-2})$，用总范数平方 $O(P)$。对 $p$ 同理。
+
+
+同余以部分置换配对 $r,p$ 的类，模 $d$ 为 $x\mapsto-ax/(cx+a)$，模 $\ell^2$ 为 $t\mapsto-at/((c-a\ell)t+a)$。均取可逆输入和分母。后者至多缺 $2\ell$ 个类，将其补齐为置换。对每组配对的 $x,y\bmod d$，从两列分别减去均值，两个交叉项均为零，余下 $R_xP_y/\ell^2$ 以及中心化两列的内积。由柯西不等式其总误差由~\eqref{eq:var} 控制。补上的配对代价为
+\[
+             O\big(d\ell(1+P/(d\ell^2))^2\big)=O(P^2/(d\ell^3))
+\]
+这里 $DH^2=o(P)$。若 $\ell\mid d$，则没有相应的 $m$，每个 $d$ 因此损失 $O(P^2/(dH^2))$，因为这样的 $\ell$ 只有有界个。新增误差合计 $O_\eps(X^\eps(DPH+P^2/H^{3/2}+P^2/H^2))$，由参数假设足够。因 $\gamma/\beta>2$，线性下筛给出 $\gg P^2/(H\log^4 X)$ 个 $\pmin(m)\ge z$ 的三元组。
+
+对素数 $v\ge z$ 排除 $v^2\mid m$，置 $w=\ell v$。若 $v\nmid c$，由两组同余得 $1/r+1/p\equiv C\bmod w^2$，其中 $C$ 可逆。当 $w\le2\sqrt P$ 时，固定 $r$ 计 $p$，得 $O(P^2/w^2)$ 对。当 $w$ 更大时，用~\cite{CG} 的模双曲线方法。由抽屉原理取 $1\le t\le w\sqrt P$，$j\equiv Ct\bmod w^2$，$0<|j|\ll w/\sqrt P$，于是
+\[
+ jrp-t(r+p)=kw^2,\qquad |k|\ll P^{3/2}/w,\qquad
+ (jr-t)(jp-t)=t^2+jkw^2 .
+\]
+右端非零，因为 $jr=t$ 会使 $w^2\mid tr$，与 $0<t<w^2$ 及 $(r,w)=1$ 矛盾。由因子个数界得 $O_\eps(X^\eps(1+P^{3/2}/w))$ 对。对有界多个 $v\mid c$，固定 $r$ 直接得 $O(P^2/w^2+P)$。又 $v\ll\sqrt{X/H}$，故总损失为
+\[
+    \ll_\eps X^\eps \left(\frac{P^2}{Hz}+\sqrt{XH}+P^{3/2}+PH\right)
+                 =o(P^2/(H\log^4 X)).
+\]
+最后对 $\sigma=1/s(b)$ 用定理~\ref{thm:gap}，取 $X=a^{1/\delta}$ 以及
+\[
+    (\delta,\rho,\lambda,\gamma,\beta)=(0.17,0.415,0.1032,0.2066,0.10315).
+\]
+此时 $9\beta>1-\lambda$ 且 $0.103<0.606\delta=0.10302<\min(\lambda,\beta,\rho)$，于是 $s(B)=s(b)+O(X^{-\lambda}+X^{-\beta})$ 且 $E/A=\pm X^{-0.10302+o(1)}$。因素数区间分离且 $\ell\mid B$ 只有有界多种选择，每个选中尺度上至少有 $\gg X^{0.7268}/\log^4 X$ 个不同的 $A$。这组参数改进了前一计算中的 $0.1$。两组不等式均由 \srcfile{latest/lean/Mark19.lean}{Mark19.lean} 核对。
+
+对最后一条，固定 $a$ 使 $s(a)s(b)-1$ 落在避开 0 的较小开区间内。用素数倒数和发散，必要时再加一枚大素数调整奇偶即可。令 $\delta=0$、$\rho=1/2$、$\max(0,\eta)<\lambda<1/4$，选 $0<2\beta<\gamma<\min(1/4,1/2-2\lambda)$。此时 $s(m)=o(1)$，故 $X$ 充分大时 $E/A\in I$。
+\end{proof}
+
+
+\subsection{导数的素数值与几乎素数值}\label{s:prime}
+Ufnarovski 与 Åhlander~\cite[猜想 9]{UA} 问 $n''=1$ 是否有无穷多解，等价地，$n'$ 是否无穷多次为素数。Phillips~\cite{Ppush} 给出素数值计数的上界 $O(X(\log\log X)^2/\log X)$，及至多两个素因子时 $X/\log^2 X$ 量级的下界。我们在上界中去掉迭代对数，在后一项下界中增加一个对数因子。下界仍允许两个素数之积。
+
+\begin{theorem}\label{thm:almost}
+\[
+                       \#\{n\le X:n'\ \text{为素数}\}\ll X/\log X .
+\]
+固定无平方因子整数 $b\ge1$ 及任意非空开区间 $I\subset(0,\infty)$，同时满足
+\[
+ \begin{gathered}
+     n,n'\ \text{均无平方因子},\qquad s(n)\in I,\qquad n'=bm,\qquad
+     \gcd(n',n''-n)=b,\\
+     1\le\omega(m)\le2,\qquad \pmin(m)>X^{1/9}
+ \end{gathered}
+\]
+的 $2\le n\le X$ 的个数为 $\asymp_{b,I}X/\log X$。
+\end{theorem}
+
+\begin{proof}
+\itemhead{筛因子的平均。}
+对素数取积，记 $H(m)=\prod_{q\mid m,\ q>2}(1+1/(q-2))$。对每个固定正整数 $j$，
+\begin{equation}\label{eq:meanH}
+        \sum_{\substack{2\le k\le Y\\\mu^2(k)=1}}H(k')^j\ll_j Y .
+\end{equation}
+令 $L=\log Y$、$z=\exp(\sqrt L)$。用到
+\begin{equation}\label{eq:rankin}
+  \sum_{\pmax(k)\le v}\frac{\mu^2(k)}{k^{1-1/\log v}}
+   =\prod_{q\le v}(1+q^{-1+1/\log v})\ll\log v\qquad(v\ge2)
+\end{equation}
+因为 $q\le v$ 时 $q^{1/\log v}-1\ll\log q/\log v$，再用 Mertens 估计。因 $k'\le Y^2$ 且 $H(k')\ll L$，由~\eqref{eq:rankin}，$z$-光滑的 $k$ 可忽略。展开 $H(m)^j=\sum_{d\mid m}h_j(d)$，其中 $h_j$ 为支撑在奇的无平方因子整数上的乘性函数，$h_j(q)\ll_j1/q$。取 $D=\exp(L^{1/4})$，每个 $m\le Y^2$ 上 $d>D$ 的项至多为
+\[
+ D^{-1/8}\prod_{q\mid m}(1+q^{1/8}h_j(q))
+ \le\exp(-L^{1/4}/8+O_j(L^{1/8}))=o(1)\quad(m\le Y^2),
+\]
+这里用了 $\omega(m)\ll L$。写 $k=lt$，$t=\pmax(k)>z$。当 $d\le D$ 时，$d\mid l't+l$ 若可解，则只给 $t$ 一个可逆类。记 $V=Y/l\ge z$，有 $\pmax(l)\le V$，由 Brun--Titchmarsh 得 $O(V/(\phi(d)\log V))$ 种选择。对这些 $l$ 求和，$V/\log V$ 的总和为 $O(Y)$，因为每个 $l$ 可配上 $\gg V/\log V$ 枚素数 $t_1\in(V,2V]$，而乘积 $lt_1\le2Y$ 唯一确定两因子。由 $\sum h_j(d)/\phi(d)<\infty$ 得~\eqref{eq:meanH}。$H(k)^j$ 的同类估计直接展开即可，故柯西不等式给出 $\sum_{2\le k\le Y}\mu^2(k)H(kk')^2\ll Y$。
+
+\itemhead{上界。}
+对固定 $\lambda\in(0,1)$，计无平方因子的 $n$，使 $n'=bm$ 且 $m$ 的所有素因子大于 $X^\lambda$。现在 $L=\log X$。先略去素数 $n$ 及 $\pmax(n)\le\exp(\sqrt L)$ 者，代价满足上界。写 $n=kp$、$p=\pmax(n)$、$T=X/k$。对 $p\le T$ 的素数按 $k'p+k$ 作上筛，每个 $q\le T^\delta$、$q\nmid2bkk'$ 排除一个可逆类，其中 $\delta=\min(\lambda/2,1/10)$。在层次 $T^{5\delta/2}$ 用 Bombieri--Vinogradov 得
+\[
+    \#\{p\ \text{对应此 }k\}\ll_{b,\lambda}
+               \frac{X H(kk')}{k\log^2 T}.
+\]
+在 $U\le\log T<2U$ 这一段，以 $1/k$ 加权的二次矩由分部求和得 $O(U)$。在~\eqref{eq:rankin} 取 $v=e^{2U}$，保留 $\pmax(k)\le v$ 及 $k>Xe^{-2U}$，得 $1/k$ 之和为 $O(Ue^{-L/(2U)})$。用柯西不等式，每段贡献 $O_{b,\lambda}((X/U)e^{-L/(4U)})$，按二进段求和得 $O_{b,\lambda}(X/L)$。最后若 $n'$ 为素数，则 $n$ 必无平方因子，因为 $q^2\mid n$ 将导致 $q\mid n'$ 且 $n'>q$。当 $n>\sqrt X$ 时，$n'=k'p+k\ge p+k\ge2\sqrt n>X^{1/4}$。取 $b=1,\lambda=1/4$ 即可。
+
+
+\itemhead{下界。}
+取 $[\sigma_1,\sigma_2]\subset I$，$0<\sigma_1<\sigma_2$，令 $N=P^{1.002}=\sigma_1X/(4b)$。取与 $b$ 互素的奇的无平方因子数 $h\le P^{0.0005}$，满足
+\[
+ \sigma_1<s(h)<(\sigma_1+\sigma_2)/2,\qquad \omega(h)\equiv b\pmod2,\qquad
+                  \sum_h1/h\gg_{b,I}\log P .
+\]
+事实上，置 $\epsilon_0=(\sigma_2-\sigma_1)/10$，先固定一个与 $2b$ 互素的无平方因子数 $h_0$，使 $\epsilon_0<s(h_0)-\sigma_1<2\epsilon_0$。取充分大的固定素数 $q_0>\pmax(2bh_0)$，令 $u\le P^{0.0004}$ 无平方因子，素因子均大于 $q_0$。由带有限局部条件的无平方因子数的密度，其调和和 $\gg\log P/\log q_0$，又由逐素数求和得 $\sum s(u)/u\ll(\log P)/q_0$。保留 $s(u)<\epsilon_0$ 者，取 $h=h_0u$ 或 $h_0q_0u$ 调整奇偶即可。
+
+对每个这样的 $h$ 及每个二次幂 $P^{0.0012}\le R\le P^{0.0014}/2$，取 $a=hr$，其中 $R<r\le2R$ 为情形 I 所选类中的素数。用~\eqref{eq:progress}，其中 $c=h'r+h$、$K=hR$、$P_*=N/K$、$\ell=1$，对 $b=1$ 取 $J=2,p_0=1$。有 $P_a\asymp_{b,I} P_*$ 且 $1\le\tau=\log P_*/\log P\le1.0008$。置 $z=P^{1/8}$，两层次均取 $P^{0.498}$，以 $P^{0.001}$ 划分导子。以下说明此处的一致性。
+
+正向模数低于 $\sqrt{P_*}$ 一个幂次。转换后模数为 $O(P^{0.4999})$。在~\eqref{eq:bilin} 中将 $N^{-\alpha/2}$ 换为 $P^{-1/16}$。大导子贡献 $NP^{-0.001+o(1)}$，目标尺度为 $RP_*=N/h\ge NP^{-0.0005}$。对较小导子有 $j<R$，用 $(h,h')=1$ 作相同权重估计，去掉互素条件的相对代价为 $O(P^{0.002}\mathcal L/z)$。故两个估计均一致成立。在~\eqref{eq:const} 中取以 $N$ 为底的指数 $d_f=d_s=0.498/1.002$、$\alpha=0.125/1.002$ 和 $\log P_*/\log N=\tau/1.002$。换回以 $\sum P_aH_1/(\phi(J)\log^2 P)$ 为单位，前三项合计至少
+\[
+               (4.39062-3.62358)/1.0008-0.73076>1/32
+\]
+见 \srcfile{latest/src/chen_constants.py}{chen\_constants.py} 的有理数界。如前，对 $v\mid m$ 且 $v\mid n''-n$，在 $v=P^{3/4}$ 以下每个 $r$ 剔除 $O(P_*/z+P^{3/4})$ 对。在此以上，$v\mid a^2+cb(m/v)\ll P^{0.254}$ 不可能。故每对 $h,R$ 给出 $\gg_{b,I}N/(h\log^3 P)$ 个 $n=hrp$，有 $s(n)\in I$、$n\le X/2$ 且 $z>X^{1/9}$。由最大两枚素数可恢复 $p,r$ 以及 $h,R$。对 $\gg\log P$ 个尺度求和，再利用调和和即得下界。
+\end{proof}
+
+
+\section{相邻两项无平方因子的密度与次项}\label{s:density}
+有多少整数能通过真二周期所需的两道无平方因子检验？令
+\[
+ \mathcal S(X)=\#\{2\le n\le X:n,n'\ \text{均无平方因子}\},\qquad
+ e(t)=\exp(2\pi i t).
+\]
+Phillips~\cite[C33, C35, C36, C42]{PC} 求出固定层密度，给出上密度至多为 $c$、下密度至少为 $c\log 2$。他的猜想 D~\cite{Pext} 提出主项为 $cX$，修正项量级为 $X/\log X$。将 2 和 3 处的条件合起来会产生一个阶更大的修正项。下面给出大平方估计并算出这一次项。
+
+\begin{theorem}\label{thm:dens}
+对任意 $\eps>0$，按素数递增次序取乘积，有
+\begin{equation}\label{eq:dens}
+     \mathcal S(X)=cX+\kappa\frac X{\sqrt{\log X}}
+                        +O_\eps\big(X(\log X)^{-3/4+\eps}\big),
+\end{equation}
+\[
+\begin{aligned}
+ c&=\prod_p c_p,\qquad c_p=1-2/p^2+1/p^3,\\
+ \kappa&=\frac{\prod_{p>3}(1-1/p^2)}{18\sqrt\pi}\Re G>0,\qquad
+ G=\prod_p (1-1/p)^{1/2}
+ \left(1+\mathbf1_{p>3}\frac{p\,e(p/6)}{p^2-1}\right).
+\end{aligned}
+\]
+\end{theorem}
+数值上 $c\approx0.42824951$、$\kappa\approx0.01640573$。符号的证明不依赖这些近似值。特别地，$(\mathcal S(X)/X-c)\log X$ 趋于正无穷。这里不声称误差常数有效。
+
+\subsection{两边长度可变的平方筛}
+\begin{lemma}\label{lem:rect}
+令 $u\le U,v\le V$ 分别在独立选定的无平方因子数集合中，$1\le m\le M$。记 $\mathcal N$ 为使 $m(u'v\pm uv')$ 是正平方数的三元组数，置 $Z=UV$。对 $R\ge\log^3(2X)$，各参数均不超过 $X$ 的固定幂时，
+\begin{equation}\label{eq:rect}
+ \mathcal N\ll\log^{O(1)}(2X)\left\{
+   \frac{MZ}{R}+
+   \left(\sqrt M+\frac{M^{3/2}}R\right)
+   \big(R\sqrt Z+\sqrt U V+U\sqrt V\big)\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+使用与引理~\ref{lem:energy} 相同的、至多为 $R$ 的奇素数与二次特征，在 $K_p$ 中取本引理的符号。以 $\mathbb E$ 表示对有序 $p,q$ 取平均。此处直接展开平方，得 $\mathcal N\le4\mathbb E(F_{pq}H_{pq})$，其中
+\[
+ F_{pq}=\sum_{m\le M}\chi_p(m)\chi_q(m),\qquad
+ H_{pq}=\sum_{u,v}K_p(u,v)K_q(u,v).
+\]
+同前，若 $E_{pq}(U)$ 计在 $p,q$ 两处标签相同的不同元素有序对，则 $\mathbb E E_{pq}(U)\ll (U/R)^2\log^{O(1)}(2X)$。沿两个坐标应用矩阵范数估计，加号时置换列，得
+\[
+     |H_{pq}|\le R\sqrt{(U+E_{pq}(U))(V+E_{pq}(V))}.
+\]
+对 $p=q$ 也成立，此时向量支撑在对角标签上。由 Jacobi 符号，
+\[
+ \sum_{p,q}|F_{pq}|^2\le
+ 2\sum_{\substack{n\le R^2\\n\ \mathrm{odd}}}
+         \left|\sum_{m\le M}\leg mn\right|^2
+      \ll (R^2M+M^3)\log(2M).
+\]
+按无平方因子部分分组，乘积为平方的 $m_1,m_2$ 至多有 $O(M\log(2M))$ 对。其余各对给出模 $4m_1m_2$ 的非主特征，在偶数处补 0。由 Pólya--Vinogradov 不等式~\cite[定理 9.18]{MV}，其和为 $O(M\log(2M))$。把 $H$ 界中的根式拆为四项。含两个碰撞数的一项用 $|F|\le M$ 及柯西不等式，除去对数得 $MZ/R$。另三项用 $F$ 的二次矩及柯西不等式。
+\end{proof}
+
+
+\subsection{整除导数的大平方}
+\begin{lemma}\label{lem:tail}
+对 $D\ge2$，在 $X<n\le2X$ 内无平方因子，且对某枚素数 $D\le q<2D$ 有 $q^2\mid n'$ 的整数个数满足
+\begin{equation}\label{eq:large}
+                  \ll XD^{-1/500}\log^{O(1)}(2X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+可设 $D\le(2X\lgb(2X))^{1/2}$。令 $p=\pmax(n)$。若 $p>D^{1.02}$，固定 $k=n/p$ 及 $q$。由 $(k,k')=1$，条件 $q^2\mid k'p+k$ 若可解便指定 $p$ 的一个模 $q^2$ 的类。按整数计得
+\[
+  \sum_{q\asymp D}\sum_{k\le2X/D^{1.02}}O\left(\frac X{kq^2}+1\right)
+         \ll X\log(2X)/D+XD^{-0.02}.
+\]
+以下设 $p\le D^{1.02}$。
+
+\itemhead{大模数。}
+当 $D\ge X^{0.34}$ 时，全部素因子均不超过 $X^{0.51+o(1)}$。可分 $n=uv$，两因子都 $\gg X^{1/3}$ 且 $\ll X^{2/3}$。若有至少 $X^{1/3}$ 的素因子则直接取它，否则逐个乘至首次达到 $X^{1/3}$。对 $u\asymp U,v\asymp V$，$UV\asymp X$，有 $n'=mq^2$ 且 $m\le M=2X^{0.32}\lgb(2X)$。用引理~\ref{lem:rect} 的加号，取 $R=X^{0.33}$。除以 $X$，略去对数因子后得
+\[
+     \ll M/R+\sqrt M(R/\sqrt X+U^{-1/2}+V^{-1/2})
+                     \ll X^{-1/150}\log(2X).
+\]
+\itemhead{有一对大素数。}
+现在 $D<X^{0.34}$。若次大素数 $r$ 满足 $pr>D^{1.10}$，则 $r>D^{0.08}$。固定 $k=n/(pr)>1$ 及二进区间 $p\asymp P$、$r\asymp Q$、$P\ge Q$。有 $(q,n)=1$ 及
+\[
+                 Cpr\equiv p+r\pmod{q^2},\qquad C\equiv-s(k)\pmod{q^2}.
+\]
+若 $q\mid k'$，则 $q\mid p+r$ 且每个 $k$ 只有 $O(\log X)$ 种 $q$，共得 $O(X(Q^{-1}+D^{-1})\log X)$ 种选择。否则当 $D$ 充分大时 $q>2\sqrt Q$，可用第~\ref{s:reduce} 节矩形范围的模双曲线论证。待分解的整数大小为 $D^{O(1)}$，得界
+\[
+       \ll_\eps \frac X{PQ}D^{1+\eps}(1+P\sqrt Q/D)
+                  \ll_\eps XD^\eps(D^{-0.10}+D^{-0.04}).
+\]
+
+\itemhead{两个较小因子块。}
+余下情形按 $\log_D p_i$ 递减排序。每项至多为 $1.02$，除第一项外至多为 $0.55$。总权超过 $1/0.34$。乘至首次达到权重 $1.10$，再从余下素因子中重复一次。因第一块权重至多为 $1.65$，两次均能成功。写 $n=fuv$。对任一块，记其二进范围上端为 $Y$，最小素因子所在二进区间下端为 $W$。则
+\[
+           D^{1.10}\ll Y\ll D^{1.10}W,\qquad W\ll D^{0.55}.
+\]
+最后加入块的素数正是该块最小的素数。在引理~\ref{lem:energy} 中取单个类、$H=\lgb(2Y)/W$。碰撞界除以 $Y^2$ 为
+\[
+     \ll_\eps Y^\eps\left(D/Y+\sqrt{Y\lgb(2Y)/W}/D\right)\ll D^{-0.09}
+\]
+其中 $\eps$ 取充分小的固定值。固定 $f$，有 $s(u)+s(v)\equiv-s(f)\pmod{q^2}$。对 $q$ 和剩余类用柯西不等式，以两组碰撞数的几何平均作上界。当块上端分别为 $U,V$ 时得到 $O(UV D^{-0.09})$，而 $f$ 只有 $O(X/(UV))$ 种选择。每个二进参数只损失对数因子。式~\eqref{eq:large} 得证。
+\end{proof}
+
+
+\subsection{保留下来的频率}
+\begin{proof}[定理~\ref{thm:dens} 的证明]
+写 $L=\log X$。给定任意 $A>1$，取充分大的 $B$，令 $Y=L^B$。先证
+\begin{equation}\label{eq:mob}
+ \mathcal S(X)=\sum_{d\le Y}\mu(d)
+       \sum_{\substack{2\le n\le X\\d^2\mid n'}}\mu^2(n)+O_A(X L^{-A}).
+\end{equation}
+对每个 $n$ 令 $m=\prod_{q^2\mid n'}q$。若 $m>1$ 且其最小素因子 $q$ 超过 $Y$，则误差为 1，由引理~\ref{lem:tail} 按二进段求和控制。若 $m>1$ 且 $q\le Y$，则将 $d\mid m$、$q\nmid d$ 的因子与 $qd$ 配对。截断后未抵消的项给出不同的 $Y<qd\le Y^2$，其平方整除 $n'$。当 $\pmax(n)>Y^4$ 时，引理~\ref{lem:tail} 的第一种论证也适用于复合模数，给出总上界
+\[
+          \ll\sum_{Y<l\le Y^2}\left(XL/l^2+X/Y^4\right)\ll XL/Y .
+\]
+由~\eqref{eq:rankin}，$\pmax(n)\le Z=\exp(\sqrt L)$ 的无平方因子数即使乘 $Y^2$ 也可忽略。故~\eqref{eq:mob} 成立。
+
+对无平方因子数 $n$，条件 $d^2\mid n'$ 要求 $(n,d)=1$。在此前提下，示性函数为
+\[
+          \frac1{d^2}\sum_{h\mid d^2}\ \sum_{j\bmod h}^{*} e(j s(n)/h).
+\]
+相位中的 $s(n)$ 是模意义下的逆元和。星号表示既约剩余类，$h=1$ 时取一项 1。为去掉含平方因子的 $h$，写 $n=kp$，其中 $p=\pmax(n)>\max(Z,\pmax(k))$，约定 $\pmax(1)=1$。固定 $k$ 后素数取值范围为一个区间，且 $\sum_{a\bmod h}^{*}e(j\bar a/h)=\mu(h)=0$。因 $h\le L^{2B}\le(\log Z)^{4B}$，由 Siegel--Walfisz 定理~\cite[推论 11.21]{MV}，其素数和对任意 $A'$ 为 $O_{A',B}((X/k)L^{-A'})$，可吸收求和中的对数损失。只留下 $h\mid d$。添回 $n=1$ 的误差亦可忽略。
+
+对 $h\mid d$ 定义
+\[
+      f(n)=\mu^2(n)\mathbf1_{(n,d)=1}e(j s(n)/h),\qquad
+      z=\mu(h)/\phi(h),\qquad F(x)=\sum_{n\le x}f(n).
+\]
+相位只在 $(n,d)=1$ 时使用。函数 $f$ 乘性，素数上的平均为 $z$。除 $h=1,6$ 外均有 $z\le1/4$。以下给出一致估计。置 $U=L^\eta$，$0<\eta<\eps$。对 $t\ge\exp U$，由 Siegel--Walfisz 有 $\sum_{p\le t}f(p)\log p=zt+O_{\eta,B}(t/\log^2 t)$，这里已计入 $p\mid d$ 的影响。更小的 $t$ 用误差 $O(t)$。故
+\begin{equation}\label{eq:meanf}
+\begin{aligned}
+ F(x)\log x
+  &=\sum_{m\le x} f(m)\sum_{p\le x/m} f(p)\log p+O(x)\\
+  &=zx\sum_{m\le x}f(m)/m+O_{\eta,B}(x(1+U)).
+\end{aligned}
+\end{equation}
+把 $\log x$ 换成 $\log n$ 只损失 $O(x)$。因 $\sum_p\log p/p^2$ 收敛，放弃 $p\nmid m$ 的限制也一样。较短素数和的误差由调和和得 $O(x(1+U))$。其余按 $x/m$ 所在的相邻自然指数幂区间分组，误差总计 $O(x)$。
+
+写 $V(y)=e^{-y}F(e^y)$、$T(y)=\int_0^y V(t)\,\dd t$。由分部求和，$\sum_{m\le e^y}f(m)/m=V(y)+T(y)$。故对 $1\le y\le L$，
+\[
+ yV(y)=zT(y)+O(1+U),\qquad
+ (y^{-z}T(y))'=O((1+U)y^{-z-1})\quad\text{几乎处处}
+\]
+在 $z\le1/4$ 时，利用 $(y/t)^z\le(y/t)^{1/4}$ 积分得 $|T(y)|\ll (1+U)y^{1/4}$，故 $F(X)\ll X L^{-3/4+\eta}$。每个 $d$ 上剩余频率至多 $\sum_{h\mid d}\phi(h)=d$ 个。乘 $1/d^2$ 求和只损失 $O(\log(2Y))$。
+
+
+\itemhead{两个特殊分母。}
+当 $h=1$ 时，由初等容斥得
+\[
+ \sum_{\substack{n\le X\\(n,d)=1}}\mu^2(n)
+       =\frac X{\zeta(2)}\prod_{p\mid d}(1+1/p)^{-1}+O(\tau_0(d)\sqrt X).
+\]
+乘 $\mu(d)/d^2$ 求和得 $cX+O(\sqrt X+X/Y)$。对 $h=6$，频率 $j=1,5$ 互为共轭。写 $d=6k$，把 $k$ 的和延至无穷。因 $(k,6)=1$ 时 $\mu(6k)=\mu(k)$，两项合计为
+\[
+  \frac{\prod_{p>3}(1-1/p^2)}{18}\Re\sum_{n\le X}g(n)+O(X/Y),\quad
+  g(n)=\mu^2(n)\mathbf1_{(n,6)=1}e(s(n)/6)\prod_{p\mid n}(1-1/p^2)^{-1}.
+\]
+对 $p>3$ 有 $p^{-1}\equiv p\pmod6$，故 $g(p)=p^2 e(p/6)/(p^2-1)$ 的素数平均为 $1/2$。因 $|g(n)|\le\zeta(2)$ 且模数固定，~\eqref{eq:meanf} 对 $g$ 成立，误差为 $O(x)$。此时 $(y^{-1/2}T(y))'=O(y^{-3/2})$，故存在常数 $a$ 使
+\[
+          T(y)=2a\sqrt y+O(1),\qquad V(y)=a/\sqrt y+O(1/y).
+\]
+令实数 $r\downarrow0$，则
+\[
+    \sqrt r\sum_n \frac{g(n)}{n^{1+r}}
+       =\sqrt r(1+r)\int_0^\infty e^{-ry}V(y)\,\dd y
+       \longrightarrow a\sqrt\pi .
+\]
+级数除以 $\zeta(1+r)^{1/2}$ 的极限相同，由欧拉积即为 $G$。事实上取对数后只有 $\sum_{p>3}\chi_3(p)/p$ 的常数倍是条件收敛的，其中 $\chi_3$ 是模 3 的非主特征。由固定算术级数中的素数定理和分部求和，乘上权 $p^{-r}$ 的尾和对 $r\ge0$ 一致收敛。由此也有 $G\ne0$。
+
+可取 $G$ 的辐角为 $\vartheta=\sum_{p>3}\chi_3(p)\arctan(\sqrt3\,p/(2p^2+p-2))$。由非负 $x$ 上 $0\le x-\arctan x\le x^3/3$，反正切与 $\sqrt3/(2p)$ 相差小于 $1/p^2$。又有
+\[
+      \left|\sum_{p>3}\frac{\chi_3(p)}p-
+             \log\left(\tfrac32 L(1,\chi_3)\right)\right|
+         \le\sum_{p>3}\frac1{2p(p-1)} .
+\]
+因子 $3/2$ 去掉了 2 处的欧拉因子。由成对差的级数有 $1/2<L(1,\chi_3)<1$，故 $|\vartheta|\le(\sqrt3/2)\log(3/2)+2\sum_{n\ge5}n^{-2}<1$。所以 $\Re G>0$，定理得证。
+\end{proof}
+作为有限核对，\srcfile{latest/src/density_check.py}{density\_check.py} 给出 $\mathcal S(10^6)=440434$。在 $10^4$ 处直接枚举与完整 Möbius--Ramanujan 展开均得 $4485$。引理~\ref{lem:tail} 中的有限选取见 \srcfile{latest/lean/SquareTail19.lean}{SquareTail19.lean}。
+
+
+\section{连续三项无平方因子}\label{s:triple}
+相邻无平方因子对的密度针对均匀抽取的输入 $n$。若要把结论再用于 $n'$，必须控制同一个值由多少个输入产生。以下在一个子族上取得这样的控制，从而得到~\cite{Ppush} 的 F3$''$ 所问的正下密度。本文仍未确定~\cite[C47]{PC} 猜测的密度是否存在及其数值。
+
+\begin{theorem}\label{thm:three}
+对每个固定 $\epsilon>0$，
+\[
+ \#\{X/2<n\le X:n,n',n''\ \text{均无平方因子},\
+                            0<n''<\epsilon n\}\gg_\epsilon X.
+\]
+这批整数还给出 $\gg_\epsilon X$ 个不同的 $n'$。
+\end{theorem}
+\begin{proof}
+\itemhead{构造子族。}
+取充分大的固定 $y$，以素数取积 $b=\prod_{l\le y}l$，置 $L=\log X$、$W(v)=v/\phi(v)$。以下隐常数可取为绝对常数，$X$ 的起点可依赖 $y$。选取
+\[
+\begin{gathered}
+ X^{0.001}<k\le X^{0.002},\quad X^{0.010}<q\le X^{0.012},\quad
+ X^{0.050}<r\le X^{0.055},\\
+ h=kq,\quad m=hr,\quad c=m'=h'r+h,\quad n=mp,\qquad X/2<n\le X ,
+\end{gathered}
+\]
+其中 $p,r,q$ 为素数，可以依次从 $n$ 恢复。要求 $k$ 无平方因子并满足
+\[
+     (k,b)=1,\quad \omega(k)\equiv1\pmod 2,\quad
+           1/(2y)\le s(k)\le C_0/y .
+\]
+对充分大的绝对常数 $C_0$，这样的 $k$ 的调和和 $\gg L/(\log y)^2$。事实上，取 $k=lt$，$y<l\le2y$ 为素数，$t$ 无平方因子，素因子个数为偶且都超过 $2y$。这样的 $t$ 密度为
+\[
+       \frac12\prod_{l\le2y}(1-1/l)\prod_{l>2y}(1-1/l^2)\gg 1/\log y .
+\]
+奇偶条件由 $\sum_{t\le T}\mu(t)=o(T)$ 得到，排除有限个素数只需逐个卷积几何级数。对合适的 $t\le T$，$s(t)$ 之和至多 $T\sum_{l>2y}l^{-2}\ll T/(y\log y)$。故剔除 $s(t)>(C_0-1)/y$ 者，在二进尺度上仍有 $\gg T/\log y$ 项。分部求和，再用 $\sum_{y<l\le2y}1/l\gg1/\log y$ 即得所求。
+
+要求 $(c,b)=1$。因 $h$ 为奇数且素因子数为偶数，$c$ 为奇数。每枚整除 $b$ 的奇素数至多排除 $r$ 的一个可逆类。由固定算术级数中的素数定理，$\sum1/r\gg1/\log y$，同时 $\sum1/q\gg1$。最后要求 $z=n'=cp+m$ 恰含 $b$ 的每枚素因子一次。模 $b^2$ 的可逆类中 $p$ 可取的比例恰为 $1/b$，给出 $\gg X/(bmL)$ 种选择。以 $\mathcal A$ 记此族，$R(z)=\#\{n\in\mathcal A:n'=z\}$，则
+\begin{equation}\label{eq:Rfirst}
+       \sum_z R(z)\gg\frac X{b(\log y)^3},\qquad
+       b\mid z,\quad (z/b,b)=1,\qquad \frac X{4y}\le z\le C_1X/y .
+\end{equation}
+
+\itemhead{两个表示的公因子。}
+对两组 $k,q,r$ 各取二进区间，下端分别为 $K_i,Q_i,R_i$，$i=1,2$。置 $M_i=K_iQ_iR_i$。以 $\mathbb E_*$ 表示在六个区间内对无平方因子数 $k_i$ 及素数 $q_i,r_i$ 求和，除以 $M_1 M_2/L^4$。此测度总质量有界。对 $m_1\ne m_2$ 置 $G=(c_1,c_2,|m_1-m_2|)$。以下证明
+\begin{equation}\label{eq:gweight}
+      \mathbb E_*[\mathbf1_{m_1\ne m_2}G^{21/20}]\ll1.
+\end{equation}
+对 $d\mid G$ 有 $(d,m_i h_i')=1$。消去 $r_1,r_2$ 得
+\[
+      r_i\equiv-h_i\overline{h_i'}\pmod d,\qquad d\mid D_h=h_1^2 h_2'-h_2^2 h_1'.
+\]
+当 $d\le Z_0=X^{1/2000}$ 时，固定 $k_1,h_2$。后一条件变成
+\[
+      k_1^2 h_2' q_1^2-h_2^2 k_1' q_1-h_2^2 k_1\equiv0\pmod d .
+\]
+首项系数可逆。逐个素数幂 $l^j$ 配方，根数至多 $8l^{j/2}$。非零平方的阶为偶数 $2v<j$，约去后至多四个单位根，提升有 $l^v$ 种。零平方至多有 $l^{j/2}$ 个根，在 2 处代换至多再损失因子 2。对 $q_1$ 再对 $r_1,r_2$ 用 Brun--Titchmarsh，小因子贡献至多是常数乘
+\[
+                  \sum_{d\ge1}\frac{8^{\omega(d)}d^{21/20+1/2}}{\phi(d)^3}<\infty .
+\]
+
+
+当 $h_1\ne h_2$ 时，由 $h_i^2/h_i'$ 已约分知 $D_h\ne0$。可能的 $d\mid |D_h|$ 仅有 $X^{o(1)}$ 个，且 $d\le X^{0.070}$。对每个 $d>Z_0$，在 $r_i$ 的两个类中按整数计。归一化后其贡献为
+\[
+  \ll L^2\left(d^{-19/20}+\frac{d^{1/20}}{R_1}+\frac{d^{1/20}}{R_2}
+                         +\frac{d^{21/20}}{R_1R_2}\right).
+\]
+由 $0.070\cdot21/20<0.100$，各项均节省一个幂次。若 $h_1=h_2$，则 $k_1=k_2$ 且 $q_1=q_2$。设 $R_1\le R_2$，固定 $h_1,r_1$ 后对 $d\mid c_1$ 求和。有 $r_2\equiv r_1\bmod d$ 且 $r_2\ne r_1$，只有 $O(R_2/d)$ 种选择。带权计数至多为 $R_2 X^{0.070/20+o(1)}$，由 $h_1=h_2$ 节省的 $X^{-0.011+o(1)}$ 足以吸收。故~\eqref{eq:gweight} 成立。
+
+在 $\mathbb E_*$ 下，$W(c_i)$ 及非对角上的 $W(|m_1-m_2|)$ 的每个固定次矩均有界。事实上展开 $W(v)^J\le\sum_{d\mid v}\mu^2(d)C_J^{\omega(d)}/d$。当 $d>Z_0$ 时总计至多 $Z_0^{-1}X^{o(1)}$。对较小的 $d$，$d\mid c_i$ 只指定 $r_i$ 的一个类，代价 $O(1/\phi(d))$。对差值的整除只指定 $r_1$ 模 $d/(d,h_1)$ 的至多一个类，代价 $O((d,h_1)/\phi(d))$。因 $q_1>Z_0$ 且 $K_1>Z_0$，$(d,h_1)$ 的均值为 $O(\tau_0(d))$。所得级数收敛。用指数 $21/20,63,63,63$ 的 Hölder 不等式得
+\begin{equation}\label{eq:gc}
+       \mathbb E_*[\mathbf1_{m_1\ne m_2}\, G\,W(c_1c_2|m_1-m_2|)^2]\ll 1 .
+\end{equation}
+
+\itemhead{从表示数到取值数。}
+用到一个对两个一次式一致的上筛。对长度 $X^{0.7}\le U\le X^2$ 的区间，使 $a_i j+e_i$（$i=1,2$）均为超过 $X^{0.2}$ 的素数的整数 $j$ 的个数满足
+\[
+          \ll U W(D_0)^2/L^2,\qquad D_0=|2a_1a_2(a_1e_2-a_2e_1)|\ne0 .
+\]
+为完整起见，对与 $D_0$ 互素、无平方因子的 $d\le Z=X^{0.1}$，置 $w(d)=2^{\omega(d)}/d$、$g(d)=\prod_{l\mid d}2/(l-2)$、$J_0=\sum_d g(d)$。每个参与筛选的素数排除两个类。用 Selberg 权~\cite{FI}，令 $\sum_{d:j\mid d}\lambda_dw(d)=\mu(j)g(j)/J_0$。反演得 $\lambda_1=1$、$|\lambda_d|\le3^{\omega(d)}$。对两个一次式乘积的因子权和取平方，由 $1/w((d,e))=\sum_{l\mid(d,e)}1/g(l)$ 得主项 $U/J_0$。余项为 $O(Z^{2+o(1)})$。把 $\prod_{l\le Z^{1/10},\, l\nmid D_0}(1+g(l))$ 的展开归一化为概率。此时 $\log d$ 的均值至多为 $(1/5+o(1))\log Z$，故至少一半质量位于 $Z$ 以下。由 $1+g(l)\ge(1-1/l)^{-2}$ 及 Mertens 公式得 $J_0\gg L^2/W(D_0)^2$。
+
+若 $z=c_i p_i+m_i$ 有两个表示，由固定模数素数定理，对角贡献 $|\mathcal A|\ll X/b$。非对角时 $(c_1,c_2)=G$。包括 $b\mid z$ 在内的同余指定唯一的类 $z=z_0+B_0j$，$B_0=bc_1c_2/G$。对 $p_i$ 的一次式有 $a_i=B_0/c_i$、$e_i=(z_0-m_i)/c_i$，故 $a_1e_2-a_2e_1=b(m_1-m_2)/G\ne0$。在 $U=C_1X/(yB_0)\ge X^{0.7}$ 上用上述上筛。因 $c_i\ge m_i/(2y)$，每对 $m_1,m_2$ 贡献
+\[
+               \ll\frac{Xy}{bM_1M_2 L^2}W(b)^2G\, W(c_1c_2|m_1-m_2|)^2 .
+\]
+由~\eqref{eq:gc} 在 $O(L^6)$ 个盒上求和得
+\begin{equation}\label{eq:Rsecond}
+                        \sum_z R(z)^2\ll Xy(\log y)^2/b .
+\end{equation}
+
+
+\itemhead{剔除不合要求的值。}
+令 $Z_1=C_1X/y$。在 $z\le Z_1$ 且 $b\mid z$、$(z/b,b)=1$ 的数中，只有 $O(Z_1/(by))+o_y(Z_1)$ 个未能同时满足 $z,z'$ 无平方因子及 $s(z/b)\le1$。事实上对 $z$ 本身和末一条件，按倍数求和至多损失 $2(Z_1/b)\sum_{l>y}l^{-2}$，先排除含平方因子的 $z$ 再计倒数和。对无平方因子的 $z$，若 $l^2\mid z'$ 则 $l>y$。取充分大的固定 $B_1$，由引理~\ref{lem:tail}，$l>(\log Z_1)^{B_1}$ 的代价是 $o(Z_1)$。对更小的 $l$，由~\eqref{eq:rankin} 剔除最大素因子不超过 $Z_2=\exp(\sqrt{\log Z_1})$ 的 $z$，其余写成 $z=jt$，其中 $t$ 为最大素因子。则 $b\mid j$，$l^2\mid j't+j$ 至多指定 $t$ 的一个可逆类。在 $\max(Z_2,\pmax(j))<t\le Z_1/j$ 上用 Siegel--Walfisz，合计不超过
+\[
+        \frac{Z_1}b\sum_{l>y}\frac1{l(l-1)}+o(Z_1).
+\]
+这里按 $j$ 求和时，由最大素因子的唯一性，相应区间内无限制素数的总数至多为 $Z_1/b$。由柯西不等式及~\eqref{eq:Rsecond}，损失的原像数为 $O(X\log y/(b\sqrt y))+o_y(X)$。相对~\eqref{eq:Rfirst}，此比例为 $O((\log y)^4/\sqrt y)+o_y(1)$。余下输入满足
+\[
+              0<n''/n=s(n)s(z)\le\frac{C_1}{y}
+                              \left(1+\sum_{l\le y}1/l\right).
+\]
+先取充分大的 $y$，再取充分大的 $X$。再用一次柯西不等式，至少有 $\gg X/(by(\log y)^8)$ 个不同的 $z$。两条结论得证。
+\end{proof}
+消元、二次同余、一次式的行列式及有限尺度比较见 \srcfile{latest/lean/Triple19.lean}{Triple19.lean}。
+
+
+\section{通过局部分布检测精确表示}\label{s:spike}
+在 1 的小邻域里，有两种来源不同的样本。可能已有一对有限子集给出等号，其余素数只产生很小的正尾和。也可能每一种有限选取都错过目标。两者贡献的量级不同。
+
+\begin{theorem}\label{thm:spike}
+固定正有理数 $t$ 及 $h>0$，下列极限存在，
+\[
+ M_t(h)=\lim_{X\to\infty}\frac1X
+  \#\{2\le n\le X:n,n'\ \text{均无平方因子},\ |n''/n-t|\le h\}.
+\]
+记 $\mathcal C_t$ 为满足 $s(A)s(B)=t$ 的互素无平方因子整数有序对 $A,B>1$ 的集合。则
+\begin{equation}\label{eq:K}
+    \lim_{h\downarrow0}\log^2(1/h)\,M_t(h)
+          =K_t:=e^{-2\gamma}\sum_{(A,B)\in\mathcal C_t}\frac1{\phi(A)B}.
+\end{equation}
+级数收敛。对 $t=1$，$K_1>0$ 等价于第 307 题有解。若无解则 $M_1(h)\ll_\eps h^{1/2-\eps}$。
+\end{theorem}
+
+\subsection{素数的独立标记模型}
+对每个素数独立选择标记 $0,L,R$，相应概率为 $w_p(0)/c_p,w_p(L)/c_p,w_p(R)/c_p$，其中 $c_p$ 如定理~\ref{thm:dens}，且
+\begin{equation}\label{eq:marks}
+     w_p(0)=(1-1/p)^2,\qquad w_p(L)=\frac{p-1}{p^2},\qquad
+     w_p(R)=\frac{(p-1)^2}{p^3}.
+\end{equation}
+记 $U,V$ 分别为左、右标记素数的倒数和。二者期望有限，故几乎处处收敛。
+
+\begin{lemma}\label{lem:model}
+在 $2\le n\le X$ 中对 $n,n'$ 均无平方因子者逐个赋予质量 $1/X$，则 $(s(n),s(n'))$ 的分布弱收敛于 $(U,V)$ 的分布乘以 $c$。$UV$ 的分布无原子，支撑为 $[0,\infty)$，在其中每个开区间都取正质量，且集中在一个 Hausdorff 维数为零的集合上。
+\end{lemma}
+\begin{proof}
+固定一张有限素数表，指定其中哪些素数整除 $n$，写 $n=ak$，$a$ 为指定素数的积。令 $k$ 无平方因子且与整张表互素。对表内其余素数，$s(n)$ 在其平方的乘积模数下联合等分布。事实上，既约分母为 $d>1$ 的非平凡加法特征在 $k$ 上求和时，由于求逆置换可逆类，其素数平均为 $\mu(d)/\phi(d)\le1/2$。在~\eqref{eq:meanf} 的论证中取固定模数及指数 $1/2$，每条和均为 $O(X/\sqrt{\log X})$。$a$ 只贡献固定相位。
+
+在 $p$ 处，$p\parallel n$ 的密度为 $(p-1)/p^2$，此时 $p\nmid n'$。若 $p\nmid n$，则 $p\nmid n'$ 与 $p\parallel n'$ 的条件概率分别为 $1-1/p$ 和 $1/p-1/p^2$。由此得~\eqref{eq:marks}，表外还须乘上保证 $n$ 无平方因子的因子 $\prod(1-1/p^2)$。
+
+当 $p\le(\log X)^B$、$j=1,2$ 时，按定理~\ref{thm:three} 最后一步剥去大于 $\exp(\sqrt{\log X})$ 的最大素数，得到
+\[
+ \#\{2\le n\le X:\mu^2(n)=1,\ p^j\mid n'\}
+              \ll_B X/p^j+O_{A,B}(X/\log^A X).
+\]
+故在表 $p\le Y$ 以外，直至 $(\log X)^B$，$n'$ 的平方整除代价及平均倒数尾和在归一化后均为 $O(1/Y)+o(1)$。更高处对平方用引理~\ref{lem:tail}，倒数尾和用逐点上界 $O((\log X)^{1-B})$。对 $n$ 本身用 $\sum_{p>Y}p^{-2}$。先令 $X$ 再令 $Y$ 趋于无穷便得弱收敛。
+
+几乎必然有无穷多枚右标记素数，且其倒数和有限。条件于右标记后，其余素数的倒数和发散，各自独立地以概率 $1/p$ 成为左标记。由既约分母的唯一性，任取其中有限一批，子集倒数和互异。再条件于该批以外的选择，任一指定的 $UV$ 值的概率至多为这批素数上的 $\prod(1-1/p)$，可任意小。故 $UV$ 无原子。可用两段不交的有限素数逼近任意正实数对，规定到充分大的截点为止的其余标记为空，再用期望控制尾部。这就给出全支撑。
+
+
+为证奇异性，令 $H_y$ 为不超过 $y$ 的非空标记素数的乘积。则 $\mathbb E\log H_y\le C\log y$。给定小的 $\delta>0$，取 $a=\delta/(2C)$。以至少 $1/2$ 的概率有 $H_{y^a}\le y^\delta$。独立地，$(y^a,y]$ 内没有非空标记的概率趋于 $a^2$。故 $\liminf_j\log H_{2^j}/\log 2^j\le\delta$ 有正概率。它是尾事件，因而几乎必然成立。取可数列 $\delta$ 降至零。二进尺度上，由期望 $O(1/y)$ 和 Borel--Cantelli，两侧倒数尾和之和几乎必然最终至多为 $y^{-1/2}$。于是几乎每个点对都无穷多次落在以 $(s(A),s(B))$ 为中心、半径 $2y^{-1/2}$ 的圆盘内，且 $AB\le y^\delta$。这样的中心有 $O(y^\delta\log(2y))$ 个。对任意 $d>2\delta$，这些圆盘半径的 $d$ 次幂之和在所有尺度上收敛。令 $\delta$ 降至零，又因乘法在有界盒上是 Lipschitz 映射，即得结论。
+\end{proof}
+从而 $M_t(h)=c\Pr(|UV-t|\le h)$。单凭奇异性还不能得到指定点 $t$ 附近的估计。
+
+\subsection{删去因子后的迭代估计}
+若某一对有限的左、右子集的乘积 $(A,B)$ 属于 $\mathcal C_t$，称该样本包含精确对。我们需要一个在删去标记后仍可使用的估计。
+
+\begin{lemma}\label{lem:half}
+令 $x$ 充分大、$L=\log x$，固定 $C\ge4$。对互素无平方因子整数对赋权 $1/(\phi(A)B)$ 或 $1/(AB)$，这里允许某个因子为 1。要求 $\pmax(AB)\le xL^C$、$\omega(AB)\le L^C$，且不存在 $A_0\mid A,B_0\mid B$ 使 $(A_0,B_0)\in\mathcal C_t$。记满足 $|s(A)s(B)-t|\le1/z$ 的权重和为 $T(z)$。对 $1\le z\le x$ 一致地有
+\begin{equation}\label{eq:half}
+           T(z)\ll_{t,C} z^{-1/2}\exp\big(O_{t,C}((\log L)^2)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+即使去掉精度条件，由因子为 $1+2/p+O(1/p^2)$ 的欧拉积，总和也只有 $O_C(L^2)$。设在全区间已有 $T(z)\le M L^jz^{-a}$，其中 $0\le a<1/2$、$j\ge2$、$M\ge1$。要把 $a$ 换为 $b=1/(3-2a)$，代价为与 $a$ 无关的 $O_{t,C}(L^{O_C(1)})$。可设 $z\ge\max(2,2/t)$。
+
+从一侧删去因子 $D\le d<2D$，其素因子均至少为 $P$，且 $1\le P\le z$。固定剩余对，另一侧的倒数和至少为 $t/(2L^C)$。故 $s(d)$ 落在长 $O_t(L^C/z)$ 的区间中。不同分数间距至少为 $1/(4D^2)$。对下文用到的不超过 $x$ 固定幂的 $d$，添回后权重至多乘 $1/\phi(d)\ll_C L/D$。删除使两和之积变化至多 $L^{2C}/P$，且不会增加精确对。以 $P/(2L^{2C})$ 为新参数用归纳估计，若该参数小于 1 则用平凡界。每对二进尺度 $D,P$ 上得到
+\begin{equation}\label{eq:removefactor}
+          \ll_{t,C} M L^{j+O_C(1)}(D^{-1}+D/z)P^{-a}.
+\end{equation}
+
+
+令 $q$ 为 $t$ 的既约分母，$K=16(q+1)L^{2C+1}$。若 $z^{1-2b}\le4q$，由 $b-a=(1-a)(1-2b)$ 直接用旧界。否则以 $Y=Kz^{2b}$ 截断两侧。至少一侧截断后的乘积达到 $z^b$。若均较小，所得差非零，由有理性它大于 $1/(qz^{2b})$，但又至多为 $1/z+2L^{2C}/Y$。在达到 $z^b$ 的一侧按以下方式选取，二进舍入只影响常数。
+\begin{enumerate}
+\item
+若有素数 $p\ge z^{1/3}$，取 $d=p$、$P\asymp\min(p,z)$。当 $p\le z$ 时，~\eqref{eq:removefactor} 的两项除共同因子外分别至多为常数乘 $z^{-(1+a)/3}$、$K^{1-a}z^{-1+2b(1-a)}$。用 $3b\le1+a$ 及 $1-2b(1-a)=b$ 即可。当 $p>z$ 时，由 $3b\le1+a$ 用 $p z^{-1-a}\le K z^{-b}$。
+\item
+若全部素数更小且截断后的乘积至多为 $z^{1/2}$，取该侧截断后的整个乘积，令 $P=1$。
+\item
+否则取乘积至少为 $z^{1/2}$ 的一个按包含关系极小的子集。其最小素数 $p$ 权重为 $m=\log_z p\le1/3$。在该子集及再去掉 $p$ 的子集中，选对数尺度上更接近 $z^{1/2}$ 的乘积 $d$。则 $|\log_z d-1/2|\le m/2$ 且 $\pmin(d)\ge p$。取 $P\asymp p$，节省指数至少为 $1/2-(1/2-a)m\ge(1+a)/3\ge b$。
+\end{enumerate}
+对两侧及 $O_{t,C}(L^2)$ 组尺度求和即证改进。从 $a=0$ 起，迭代 $r$ 次得 $a_r=(2^r-1)/(2^{r+1}-1)$。取 $r=\ceil{\lgb L}$，则 $z^{1/2-a_r}=O(1)$ 一致成立，总代价如~\eqref{eq:half}。有限选取及指数计算见 \srcfile{latest/lean/Half19.lean}{Half19.lean}。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:spike} 的证明]
+取 $x=1/h$、$L=\log x$、$y=xL^4$。除去对每个固定 $N$ 概率为 $O_N(x^{-N})$ 的事件，可假设 $U+V\le L$，不超过 $y$ 的素数中至多有 $L^4$ 个非空标记，且来自 $y$ 以上的倒数尾和 $R_y$ 至多为 $L^2/y$。事实上 $U+V$ 的每个固定阶指数矩有限，计数的指数矩为 $L^{O(1)}$，又因 $p>y$ 时 $e^{y/p}-1\ll y/p$，故 $\mathbb E\exp(yR_y)=O(1)$。
+
+在 $y$ 处截断，两和之积至多改变 $1/x$。对任意截点 $z$，指定截至该点的全部标记，设两侧乘积为 $A,B$。此事件的概率乘以 $c$ 为
+\begin{equation}\label{eq:pattern}
+            \frac{W(z)}{\phi(A)B},\qquad
+ W(z)=\prod_{p\le z}(1-1/p)^2\prod_{p>z}c_p
+                  \sim\frac{e^{-2\gamma}}{\log^2 z}.
+\end{equation}
+所以对截点 $y$ 内不含精确对的部分，在引理~\ref{lem:half} 取 $z=x/2$，得贡献
+\begin{equation}\label{eq:nosub}
+                  \ll_t x^{-1/2}\exp\big(O_t((\log L)^2)\big).
+\end{equation}
+
+若有精确对，其两侧倒数和都至少为 $t/L$。在 $z=x/L^2$ 以内再有一个标记就会使两和之积增加超过 $1/x$。在总质量为 $c$ 的测度中，规定一对精确表示的全部标记且在 $z$ 以内不再有其他标记，代价至多为 $W(z)/(\phi(A)B)$。此界也适用于该表示含有 $z$ 以上素因子的情形，因为指定每个这样的标记的概率至多为其与空标记的概率之比。
+
+写最简分数 $t=u/q$。由 $q A' B'=uAB$ 得 $A\mid qB'$、$B\mid qA'$，所以 $A/\log(2A)\ll_t B\ll_t A\log(2A)$，且由既约性 $A$ 唯一确定 $B$。式~\eqref{eq:K} 中的级数由常数乘 $\sum_{A\ge2}\log^2(2A)/A^2$ 控制。对前述上界求和即得所需上极限。反之，任取有限批精确对，逐个规定到 $z=xL^2$ 的全部标记。这些事件互斥，且由尾部期望 $O(1/z)$，以 $1-o(1)$ 的条件概率仍有 $0\le UV-t\le 1/x$。应用~\eqref{eq:pattern} 再扩大有限批，得到~\eqref{eq:K}。主项全部来自上方。严格从下方逼近时总有~\eqref{eq:nosub} 的上界。
+\end{proof}
+
+
+\subsection{不含精确对时的严格逼近}
+\begin{proposition}\label{prop:two}
+对两个符号及充分小的 $h>0$ 均有
+\[
+ \Pr\{0<\pm(UV-1)\le h,\ \text{不含精确对，}t=1\}
+                 \gg h/\log^4(1/h).
+\]
+\end{proposition}
+\begin{proof}
+先用有限标记，写 $1-UV=1/R>0$，$1/2\le U,V\le2$。向一侧加入素数 $p$ 时，记另一侧的和为 $c_0$，$P=c_0 R$，则新差值为 $(p-P)/(Rp)$。先固定一个 $R_0$ 充分大且已有素数均小于 $R_0/10$ 的起始构型。为此在左侧只取 2，右侧从充分大的奇素数开始累加倒数，在首次将达到 2 的前一步停止。此时 $R$ 至少为下一枚素数的两倍。在右侧再加一枚 $(P+P^{3/5},P+2P^{3/5}]$ 内的素数，即得 $R_0\asymp R^{7/5}$。这里使用指数超过 $7/12$ 的短区间素数定理~\cite{TZ}。
+
+令 $x=1/h$、$a=1.0002$、$b=1.415$、$b_0=1.416$。在 $x>R^{b_0}$ 时，每步可选左右任一侧，取一切满足 $R^{2-b}\le p-P\le R^{2-a}$ 的素数。令 $R'=Rp/(p-P)$，则 $R_0$ 充分大时有 $R^a\ll R'\ll R^b$、$R<R'<x$ 及 $p<R'/10$。素数严格递增，两侧和保持在 $[1/2,2]$。因 $2-b_0>7/12$，由分部求和一致地有
+\[
+ \sum_{\text{两侧}}\sum_p \frac1p\frac{R'}R\frac{\log R'}{\log R}
+                 =2\int_a^b u\,\dd u+o(1)=b^2-a^2+o(1)>1.
+\]
+事实上 $R'/(Rp)=1/(p-P)$，令 $v=p-P$，则对数之比为 $2-\log v/\log R+O(1/\log R)$。在上述范围内，从 $P$ 起长度 $v$ 的素数计数一致地为 $(1+o(1))v/\log R$。
+
+当 $R\le x\le R^{b_0}$ 时，在固定一侧加素数，使 $PR/(128x)\le|p-P|\le PR/(64x)$，任选 $p-P$ 的符号。区间长度 $\gg R^{2-b_0}$，其中素数的倒数和 $\gg R/(x\log R)$，留下的误差绝对值在 $1/(256x)$ 与 $1/(32x)$ 之间。由反向归纳，从任一状态到所有终端的附加权重 $\prod1/p$ 之和至少为某个正常数乘
+\[
+                           \frac{R\log R}{x(\log x)^2}.
+\]
+末步给出归纳起点，前面的求和式给出归纳步骤。因 $\log R$ 几何增长，深度有限。递增的素数能恢复路径，故终端互异。令截至 $y=x\log^4 x$ 的其他标记均为空。由~\eqref{eq:pattern}，全空概率的量级为 $1/\log^2 x$，每个插入标记与空标记之比至少为 $1/p$。以条件概率 $1-o(1)$，往后尾部使乘积改变至多 $1/(512x)$。
+
+在 1 以下的终端仍在下方。在 1 以上时，每枚已选素数至多为 $3x$，故去掉任一枚，乘积至少下降 $1/(6x)$，超过越界量与后续尾部影响之和。保留全部则已经超过 1。故两侧都不含精确对，命题得证。
+\end{proof}
+
+
+\section{在缩小的窗口内计数}\label{s:moving}
+定理~\ref{thm:spike} 先取 $X$ 的极限。本节在同一个估计中同时处理样本大小与窗口宽度。写 $L=\log X$，令
+\[
+       N(X,x)=\#\{2\le n\le X:n,n'\ \text{均无平方因子},\
+                                         |n''/n-1|\le1/x\}.
+\]
+记 $N_+(X,x)$ 为只计严格上方 $0<n''/n-1\le1/x$ 的情形。若存在 $(a,b)\in\mathcal C_1$ 使 $a\mid n,b\mid n'$，称该样本含解。
+
+\begin{theorem}\label{thm:finite}
+对固定 $0<\alpha<1$，取 $x=\exp(L^\alpha)$，则
+\begin{equation}\label{eq:fmain}
+                N(X,x)=(K_1+o(1))X/\log^2 x .
+\end{equation}
+更一般地，对固定 $0<\beta\le1/3$ 及 $x\ge\exp(L^\beta)$，$N(X,x)$ 中不含解的样本数为
+\begin{equation}\label{eq:fminor}
+          \ll_\beta X\exp\big(-L^\beta/2+O_\beta((\log L)^2)\big).
+\end{equation}
+该上界无条件适用于严格下方。固定 $0<\eta<557/2128$，若 $\mathcal C_1$ 非空，则
+\begin{equation}\label{eq:fpoly}
+             N_+(X,X^\eta)\asymp N(X,X^\eta)\asymp X/L^2.
+\end{equation}
+其中下界借助 Pascadi 近期的预印本~\cite[推论 4.10]{Pas} 越过 $\eta<1/4$ 的范围。隐常数可依赖所选的一组解。对 $\eta\ge1/2$，严格上方计数总满足取 $\beta=1/3$ 的~\eqref{eq:fminor}。
+\end{theorem}
+
+\subsection{从小素因子中抽出解}
+置 $\ell=L^\beta$、$x_0=e^\ell$、$y=x_0 L^4$、$Z=\exp(\ell^2)$ 及 $W=Z^2$。由~\eqref{eq:rankin}，最大素数不超过 $W$ 的样本数至多为
+\[
+          \ll XL^{O(1)}\exp(-L/(2\ell^2))\le XL^{O(1)}e^{-\ell/2}.
+\]
+其余写 $n=kp$，$p>W$ 为最大素数。对只含 $y$ 以内素因子的无平方因子整数 $u,v$，若 $uv\le Zy$，则 $u\mid n$、$v\mid n'$ 给出 $u\mid k$，并由 $(k,k')=1$ 至多给 $p$ 一个模 $v$ 的类。故在上述范围有
+\begin{equation}\label{eq:uv}
+     \#\{n:u\mid n,\ v\mid n'\}\ll XL/(uv)+X/(Wu)\ll XL/(uv).
+\end{equation}
+记 $A,B$ 为 $n,n'$ 中不超过 $y$ 的素因子乘积。若 $AB>Z$，则存在 $u\mid A,v\mid B$ 使 $Z<uv\le Zy$。在~\eqref{eq:uv} 中用 $\rho=1/\log y$ 加权，这些样本数
+\[
+         \ll XL\,Z^{-\rho}\prod_{p\le y}(1+2p^{-1+\rho})
+                      \le XL^{O(1)}\exp(-(1+o(1))\ell).
+\]
+其余样本满足 $|s(A)s(B)-1|\le2/x_0$，因为尾部影响为 $O(L^2/y)$。在引理~\ref{lem:half} 中以 $x_0$ 代 $x$，取 $C>4/\beta+1$、$z=x_0/2$ 及权重 $1/(AB)$，再用~\eqref{eq:uv}。这样即使只要求在 $y$ 内未包含解，也得到~\eqref{eq:fminor}。含解样本总有 $n''/n\ge1$。
+
+还有第二个限制。对包含 $(a,b)$ 的样本写 $n=ak$。因 $n'=bk+ak'$ 且 $b\mid n'$，有 $b\mid k'$。若 $n''/n>1$，则 $k$ 既非 1 也非素数。取它的两个素因子得 $s(k)\ge2/\sqrt k$。因 $b/a=s(a)\le(\lgb a)/2\le\sqrt a$，
+\[
+            n''/n-1\ge s(b)s(k)\ge \frac{2a^{3/2}}{b\sqrt n}
+                                             \ge\frac2{\sqrt n}.
+\]
+故在 $\eta\ge1/2$ 的严格上方窗口中，含解样本被全部排除。
+
+
+\subsection{规定开头的素因子}
+\begin{lemma}\label{lem:F}
+对 $(a,b)\in\mathcal C_1$ 令 $F_{a,b}(X,z)$ 计 $2\le n\le X$，要求 $n,n'$ 均无平方因子，且它们不超过 $z$ 的素因子乘积分别恰为 $a,b$。对每个固定解及 $\log z\sim L^\alpha$、$0<\alpha<1$，
+\begin{equation}\label{eq:fa}
+                     F_{a,b}(X,z)\sim\frac{e^{-2\gamma}X}{\phi(a)b\log^2 z}.
+\end{equation}
+在该范围或 $\log z\sim\eta L$、$0<\eta<1$ 时，对 $a,b\le L^C$ 及任意固定 $A,C>0$ 一致地有
+\begin{equation}\label{eq:fu}
+             F_{a,b}(X,z)\ll \frac{X\log(2ab)}{a\phi(b)\log^2 z}+O_A(XL^{-A}).
+\end{equation}
+这里的常数可依赖相应参数 $\alpha,\eta,C$。
+\end{lemma}
+\begin{proof}
+写 $n=am$，记 $\mathcal R_z(T)$ 为满足 $\pmin(m)>z$、无平方因子的 $m\le T$ 的集合，允许 $m=1$。对 $T\ge z$ 有 $|\mathcal R_z(T)|\ll T/\log z$。事实上，对 $\log T=\log m+\log(T/m)$ 求和。第二项的和是 $O(T)$，第一项由 Chebyshev 估计及欧拉积得至多为常数乘 $T\sum_{l\in\mathcal R_z(T)}1/l\ll T\log T/\log z$。在 $\log z\sim L^\alpha$、$T=X/a$ 时，
+\[
+                    |\mathcal R_z(T)|\sim e^{-\gamma}T/\log z.
+\]
+对 $z$ 以内的素数用相邻两阶 $J=\ceil{(\log L)^2}$ 和 $J+1$ 的 Bonferroni 截断。各乘积至多为 $z^{J+1}=X^{o(1)}$。阶乘尾和 $\sum_{j\ge J}(\sum_{p\le z}1/p)^j/j!$ 节省任意 $L$ 的幂，$z$ 以上的平方损失 $O(T/z)$。再用 Mertens 公式即可。
+
+在次幂范围内，对固定模数 $d$，$s(m)$ 在这个集合上模 $d$ 渐近均匀。事实上，对非平凡特征取 $f(m)=\mathbf1_{m\in\mathcal R_z(\infty)}e(js(m)/d)$，其素数平均参数 $\xi\le1/2$。重复~\eqref{eq:meanf} 的证明，当 $t\ge z$ 时余项为 $O_d(t)$。去掉 $z$ 以内的素数对每个 $l\le t/z$ 代价 $O(z)$，对 $l>t/z$ 补回缺少的主项代价 $O(t)$，因为由上述上界有 $\sum_{t/z<l\le t,\,l\in\mathcal R_z(t)}1/l\ll1$。沿用~\eqref{eq:meanf} 后的记号，积分 $T(\log z)$ 至多为 1。从 $\log z$ 积分得 $T(v)\ll_d(v/\log z)^{1/2}$，故特征和为 $O_d((X/a)/\sqrt{L\log z})=o((X/a)/\log z)$。对超过 $ab$ 全部素因子的固定 $R\ge3$，在 $R$ 内对 $n'$ 施加条件后保留的比例趋于
+\[
+  L_R(a,b)=\prod_{q\mid b}(1/q-1/q^2)
+       \prod_{\substack{q\le R\\q\nmid ab}}(1-1/q)
+         =\frac{a}{\phi(a)b}\prod_{q\le R}(1-1/q).
+\]
+
+\itemhead{筛积中的例外因子。}
+对 $m>1$，写 $n=kp$，$p$ 为最大素数。对固定 $R\ge2$ 置
+\[
+       H_R(k')=\prod_{\substack{R<q\le z\\q\mid k',\,q\nmid ab}}
+                      (1+1/(q-2)).
+\]
+在两种范围内均有如下估计，首项隐常数与 $R,a,b$ 无关，
+\begin{equation}\label{eq:HR}
+       \sum_{\substack{m\in\mathcal R_z(X/a)\\m>1}} (H_R(k')-1)
+            \ll\frac X{a\sqrt R\log z}+O_A(XL^{-A}).
+\end{equation}
+当 $m=p$ 时，因 $k'=b$，被加数为零。其余展开到 $d\mid k'$ 的非平凡无平方因子因子上，取指定素数及权重 $h(d)=\prod_{q\mid d}1/(q-2)$。对 $d>\sqrt z$，在展开式中将素因子权乘 $q^\delta$，再用 $\omega(k')\ll L$，得每项总计至多 $z^{-\delta/2}\exp(O_\delta(L^\delta))$。第一种范围取 $0<\delta<\alpha$，第二种取 $0<\delta<1$。
+
+
+对余下的 $d$ 写 $m=prl$，其中 $r$ 为 $m/p$ 的任一素因子，每种分解赋权 $1/(1+\omega(l))$。固定 $p,l$，则 $z<r\le\min(p,X/(apl))$ 且 $r\nmid pl$。条件 $d\mid (al)'r+al$ 至多给出一个可逆类。对 $d\le L^B$ 用 Siegel--Walfisz，主项至多为实际素数个数除以 $\phi(d)$。重新排除 $r\mid pl$ 的代价为每对 $p,l$ 损失 $O(L)$，因 $pl\le X/(az)$ 而可忽略，且所有端点至少为 $z$。带权主项合并后至多为 $|\mathcal R_z(X/a)|/\phi(d)$。在无平方因子支撑上用 $\sum_{d>1,\,\pmin(d)>R}h(d)/\phi(d)\ll1/R$ 求和。对 $L^B<d\le\sqrt z$ 直接计整数得 $O(X/(apld))$。对 $p,l$ 求和损失 $O(L^2)$，由 $\prod_{q>2}(1+1/(\sqrt q(q-2)))$ 收敛得 $\sum_{d>L^B}h(d)/d\ll L^{-B/2}$。取 $B$ 充分大即得~\eqref{eq:HR}。
+
+\itemhead{筛选导数。}
+为证~\eqref{eq:fa}，固定 $\alpha<\nu<1$，由~\eqref{eq:rankin} 去掉 $p\le\exp(L^\nu)$ 的样本。每个 $k$ 保留截至 $R$ 的固定同余条件，对 $R<q\le z$ 使用前面两阶 Bonferroni 截断。素数 $p$ 从 $\max(\pmax(k),\exp(L^\nu))$ 到 $X/k$，$k/a$ 的全部素因子大于 $z$。每个 $q$ 若不整除 $k'$ 就排除一个可逆类。包括固定部分在内的模数对充分大 $X$ 至多为 $(X/k)^{1/3}$，故每个 $k$ 适用可对区间端点及剩余类取最大值的 Bombieri--Vinogradov 定理。因 $\log(X/k)\ge L^\nu$，总误差为 $O_{R,A}(XL^{-A})$。截断误差仍由阶乘尾和控制。将固定类的素数积分换回实际计数，留下筛积
+\[
+            V_R(z)H_R(k'),\qquad V_R(z)=\prod_{R<q\le z}(1-1/(q-1)).
+\]
+对 $q>z$ 用引理~\ref{lem:tail} 排除平方。应用~\eqref{eq:HR}，在误差项中放弃小素数条件，得
+\[
+ F_{a,b}(X,z)=V_R(z)\frac{e^{-\gamma}X}{a\log z}
+             (L_R(a,b)+O(R^{-1/2})+o_R(1))+O_{R,A}(XL^{-A}).
+\]
+以 $\prod_{R<q\le z}(1-1/q)$ 除 $V_R(z)$，其比为 $\prod_{R<q\le z}(1-1/(q-1)^2)=1+O(1/R)$。先令 $X\to\infty$，再令 $R\to\infty$，相对误差 $O(R^{-1/2}\log R)$ 消失，即证~\eqref{eq:fa}。
+
+为证~\eqref{eq:fu}，另计 $m=1$。其余有 $p>z$。条件 $b\mid n'$ 对 $p\bmod b$ 至多指定一个可逆类。仅筛 $2<q\le z^{1/10}$、$q\nmid ab$ 的素数，取层次 $z^{1/4}$，上筛参数 $5/2$。此时 $bz^{1/4}\le(X/k)^{1/3}$，仍用 Bombieri--Vinogradov。从完整奇素数筛积去掉 $ab$ 的素因子，得每个素数的主权至多为常数乘 $\log(2ab)H_2(k')/(\phi(b)\log z)$。以 $H_2(k')\ll\log(2X)$ 换回实际计数，再用~\eqref{eq:HR} 及 $|\mathcal R_z(X/a)|\ll X/(a\log z)$ 即得~\eqref{eq:fu}。
+\end{proof}
+现在合并前面抽出的解。在~\eqref{eq:fmain} 取 $\beta=\min(\alpha,1/3)$，在~\eqref{eq:fpoly} 取 $1/3$。因 $AB\le Z$，由~\eqref{eq:uv}，满足 $\max(a,b)>L^8$ 的解至多贡献
+\[
+      \ll XL\sum_{\substack{(a,b)\in\mathcal C_1\\\max(a,b)>L^8}}\frac1{ab}
+                 \ll XL^{-7}\log(2L)=o(X/L^2)
+\]
+两侧大小相差至多对数因子，且一侧唯一确定另一侧。对更小的解有 $\min(s(a),s(b))\gg1/L$。若在 $z_-=x/L^4$ 以内再出现一枚额外素数，就会超过窗口。反之，由逐点尾界，$F_{a,b}(X,xL^4)$ 中的样本必在窗口内。对固定有限批解，后一组构型互斥。固定解用~\eqref{eq:fa}，其余用~\eqref{eq:fu}。由于
+\[
+          \sum_{(a,b)\in\mathcal C_1}\frac{\log(2ab)}{a\phi(b)}<\infty ,
+\]
+扩大有限批即得~\eqref{eq:fmain}。同一估计也给出~\eqref{eq:fpoly} 的上界。
+
+
+\subsection{长序列中心化后的离差估计}\label{s:disp}
+以下证明~\eqref{eq:fpoly} 的下界。离差法沿用 Fouvry 与 Radziwiłł~\cite{FR} 的思路。区间处理与相位分离可比较 Wright~\cite{Wr} 及 Dong、Robles 与 Zeindler~\cite[(5.15)--(5.19)]{DRZ}。额外范围来自 Pascadi 的三线性估计~\cite[推论 4.10]{Pas}。当 $\theta=7/64$ 时，正整数上序列满足
+\begin{equation}\label{eq:pas}
+ \left|\sum_{\substack{u,v\le Z\\(u,v)=1}}\sum_{j\le J}
+     x_u y_v z_j\,e(j\bar v/u)\right|
+   \ll Z^{o(1)}\|x\|_2\|y\|_2\|z\|_2
+           \sum_{(\lambda,\gamma)\in\mathcal E}Z^\lambda J^\gamma,
+\end{equation}
+\[
+     \mathcal E=\{(11/12,1/6),(261/286,32/143),(25/28,271/700),(0,1)\}.
+\]
+该推论中的 $\sqrt J$ 已计入上述指数。相位中横线表示对分母取逆。
+
+\begin{lemma}\label{lem:disp}
+令 $X=MN$，$N=X^\rho$，其中 $\rho$ 在 $(1/2,557/1064)$ 的固定紧子区间内。固定整数 $c\ne0$。设 $|\alpha_m|,|\beta_n|\le1$，分别支撑于 $[M,2M]$ 和 $[N,2N]$。设对每个 $A,B>0$ 有
+\begin{equation}\label{eq:zero}
+         \max_{d\le L^B}\max_{j\bmod d}
+             \left|\sum_{n\equiv j\bmod d}\beta_n\right|\ll_{A,B} NL^{-A}.
+\end{equation}
+这里包括非可逆类。则对每个固定 $\sigma,A>0$，
+\begin{equation}\label{eq:disp}
+           \sum_{\substack{q\le NX^{-\sigma}\\(q,c)=1}}
+                \left|\sum_{mn\equiv c\bmod q}\alpha_m\beta_n\right|
+                \ll_{A,\sigma,c}XL^{-A}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+首先，对任意固定 $\delta>0$，~\eqref{eq:disp} 在 $\min(X^{1/2-\delta},NX^{-\sigma})$ 以内成立。对 $Q\le NX^{-\sigma}$ 还有
+\begin{equation}\label{eq:variance}
+ \sum_{q\le3Q}\sum_{j\bmod q}^{*}
+             \left|\sum_{n\equiv j\bmod q}\beta_n\right|^2
+                   \ll_{A,\sigma} N^2 L^{-A}.
+\end{equation}
+两式均用乘性特征，第二式用 Parseval。设 $q=hs$，导子为 $h$，把与 $s$ 互素的条件放入系数。固定 $s$，在 $H<h\le2H$ 上用权 $1/\phi(h)$ 的大筛，除去 $1/\phi(s)$ 及对数后，第一式上界为
+\[
+       \frac{\sqrt{MN(M+H^2)(N+H^2)}}H
+                 \ll X/H+X/\sqrt M+X/\sqrt N+H\sqrt X .
+\]
+第二式在相同因子以外的上界为 $O(N^2/H+NH)$。对 $s$ 和二进段求和只损失对数。对 $h>L^B$，取 $B$ 足够大即可。对 $h\le L^B$，将 $(n,s)=1$ 用 $j\mid s$ 作容斥。在 $j\le L^{B'}$ 时按模 $hj$ 用~\eqref{eq:zero}，否则因 $s<N$ 直接用 $O(N/j)$。长序列特征和为 $\ll N\tau_0(s)L^{-B'}$，其中 $B'$ 可任取。另一因子用平凡界，并用 $\sum_{s\le X}\tau_0(s)/\phi(s)\ll L^{O(1)}$。主特征已包括在内。
+
+现令 $X^{1/2-\delta}\ll Q\le NX^{-\sigma}$。取支撑于 $(1/2,3)$ 且在 $[1,2]$ 上至少为 1 的光滑非负函数 $\Phi,\Psi$。由柯西不等式，~\eqref{eq:disp} 中该二进段之平方 $\ll MQ\mathcal W$，其中
+\[
+   \mathcal W=\sum_{(q,c)=1}\Psi(q/Q)\sum_{(m,q)=1}\Phi(m/M)
+                  \left|\sum_{n\equiv c\bar m\bmod q}\beta_n\right|^2.
+\]
+目标为 $\mathcal W\ll_A MN^2 L^{-A}/Q$。展开后对角项 $n_1=n_2$ 由 $q\mid mn_1-c\ne0$ 得 $O(X^{1+o(1)})$。非对角项写
+\[
+ d=(n_1,n_2),\quad n_1=dd_1u,\quad n_2=dv,\quad
+ d_1\mid d^\infty,\quad (u,d)=(d_1u,v)=1.
+\]
+固定充分小的 $\eps>0$，只保留 $d,d_1\le X^\eps$。事实上，当 $d>X^\eps$ 时，固定 $m,n_1$ 只剩 $X^{o(1)}$ 种 $q,d$，且 $n_2\equiv n_1\bmod dq$，所以有 $O(N/(Qd))$ 种 $n_2\ne n_1$。若 $d_1>X^\eps$，$n_1$ 含至少为 $d_1$ 的平方因子，故只有 $O(NX^{-\eps/2})$ 个 $n_1$，此时按 $O(N/Q)$ 计 $n_2$。两种损失均节省幂次。
+
+
+在 $m\bmod q$ 的指定类上作 Poisson 求和，零频为 $M\widehat\Phi(0)/q$。在零频中补回去掉的数对，对角项代价 $O(MN)$，另外两类固定 $q,n_1$ 后用相同计数仍节省幂次。再用~\eqref{eq:variance}。由快速衰减将其余频率截断到 $0<|h|\le H=X^\eps Q/M$。令 $t=dd_1$，$d_1u-v=rq$，其中 $0<|r|\ll N/Q$。由互反公式及 $rq\equiv-v\pmod u$，相位为
+\[
+      \frac{ch\overline{tu}}q\equiv-\frac{ch\overline{uq}}t
+                    +\frac{chr\overline{tv}}u+\frac{ch}{qtu}\pmod1 .
+\]
+分母 1 表示模 1 为零。去掉末项每个相位损失 $O_c(X^{-1+\eps})$。每对 $n_1\ne n_2$ 只有 $X^{o(1)}$ 种 $q$，故连同 $M/Q$ 和对 $h$ 求和，总损失 $O_c(N^2 X^{-1+2\eps+o(1)})$。
+
+固定 $d,d_1,r$，再固定 $u\bmod t$、$q\equiv q_0\bmod t|c|$ 的可逆类。第一段相位只依赖于 $h$。由 $(u,v)=1$ 知 $(u,q)=1$。把 $d_1u-v\equiv rq_0\bmod |r|t|c|$ 用归一化的加法特征分离，其系数绝对值之和为 1。限制 $(v,d_1)=1$ 只涉及 $v$。令
+\[
+       w=\frac{d_1u-v}{rQ},\qquad z=\frac{hM}{Q},\qquad
+       F(w,z)=\Psi(w)\widehat\Phi(z/w)/w .
+\]
+在 $w\le0$ 处补零，则 $F$ 为固定的 Schwartz 函数。用 Fourier 反演把权分离为三个因子，代价为 $\|\widehat F\|_1$，同时处理了负的 $r$。
+
+按符号分开，对 $u,tv,j=|crh|$ 用~\eqref{eq:pas}，必要时取共轭。互素条件为 $(u,tv)=1$。因 $tv=d_1n_2$，可取 $Z\ll NX^\eps$、$J\le |cr|H$，空位补零。三个范数的乘积为 $O(N\sqrt H)$。对 $d,d_1$ 和固定类求和损失 $X^{O(\eps)}$。再对 $r$ 求和，除去 $X^{O(\eps)+o(1)}$ 及上文已估计的误差，得
+\[
+ \begin{aligned}
+ |\mathcal W_{\ne0}|&\ll \sum_{\mathcal E}
+             \frac M Q N^{1+\lambda}H^{1/2+\gamma}(N/Q)^{1+\gamma}\\
+       &\ll\sum_{\mathcal E} M^{1/2-\gamma}N^{2+\lambda+\gamma}Q^{-3/2}.
+ \end{aligned}
+\]
+相对于 $MN^2/Q$，每一项的比值之平方为 $N^{1+2\lambda+4\gamma}/(X^{1+2\gamma}Q)$。当 $\delta$ 趋于零时，$\rho$ 的四个上限依次为
+\[
+ \frac{3/2+2\gamma}{1+2\lambda+4\gamma}\ \in\
+       \left\{\frac{11}{21},\frac{557}{1064},\frac{796}{1517},\frac7{10}\right\}.
+\]
+其中第二个最小。依次取充分小的 $\delta,\eps$，即可节省固定幂次。对 $Q$ 求和得~\eqref{eq:disp}。
+\end{proof}
+
+\subsection{两个平移素数的局部因子}
+固定互素正整数 $a,b$，取 $RP\asymp X$ 且 $\log P/\log X$ 在 $(1/2,557/1064)$ 的固定紧子区间中。考虑素数
+\begin{equation}\label{eq:rp}
+  R<r\le2R,\quad r\equiv1\pmod{b^2},\qquad
+  P<p\le2P,\quad p\equiv-1\pmod{b^2}.
+\end{equation}
+分别记其个数为 $R_0,P_0$，记 $T(d)$ 为满足 $(br+a)(bp+a)\equiv a^2\bmod d$ 的素数对数。对固定 $\sigma,A>0$，下面证明
+\begin{equation}\label{eq:shift}
+ \sum_{\substack{d\le PX^{-\sigma}\\\mu^2(d)=1,\ (d,2ab)=1}}
+   |T(d)-R_0P_0 g(d)|\ll_{a,b,\sigma,A}XL^{-A},\qquad
+                  g(d)=\prod_{q\mid d}\frac{q-2}{(q-1)^2}.
+\end{equation}
+平移素数即使在固定模数下也有偏差。为使长序列中心化，令 $z_0=\exp(\sqrt L)$，
+\[
+        w(t)=\frac{\mathbf1_{P<t\le2P,\ t\equiv-1\bmod b^2,\ \pmin(t)>z_0}}
+                        {\log t}\prod_{q\le z_0}(1-1/q)^{-1}.
+\]
+在 $bt+a$ 处用~\eqref{eq:rp} 中的素数示性函数减去这一权作为 $\beta_{bt+a}$，其余处补零。因 $w(t)=O(L^{-1/2})$，系数模至多为 1。给 $bt+a$ 一个模 $d\le L^B$ 的类，合并固定同余后至多给出 $t$ 的一个模 $D=\lcm(b^2,d/(b,d))$ 的类。非可逆的 $t$ 类贡献为零。在可逆类上分别用 Siegel--Walfisz 与 $J=\ceil{(\log L)^2}$ 的 Bonferroni 论证，两者均给出
+\[
+                    \frac1{\phi(D)}\int_P^{2P}\frac{\dd t}{\log t}+O_A(PL^{-A}).
+\]
+事实上 $z_0^{J+1}=X^{o(1)}$，且筛积除 $D$ 的素因子处以外与归一化因子相消。这就验证了~\eqref{eq:zero}。在引理~\ref{lem:disp} 中取 $M=bR+a$、$N=bP+a$、$c=a^2$，短序列取 $br+a$ 处的示性函数，略缩小 $\sigma$ 以吸收固定常数。故只需在~\eqref{eq:shift} 中将 $p$ 换为权 $w(t)$ 后证明。
+
+
+固定 $r,d$。若 $(br+a,d)>1$ 则无贡献。否则 $t\equiv-ar\overline{br+a}\bmod d$ 合并固定同余后给出模 $D=b^2d$ 的一个类。该类与 $D$ 的公共素因子只可能是 $r>z_0$。对不整除 $D$ 的筛素数重复截断，得到
+\[
+  \frac1D\int_P^{2P}\frac{\dd t}{\log t}
+        \prod_{\substack{q\mid D\\q\le z_0}}(1-1/q)^{-1}
+                +O_A(P/(dL^A)+X^{o(1)}).
+\]
+补入整除 $D$ 且超过 $z_0$ 的素因子只使乘积相对改变 $O(L/z_0)$，故可将主项换成 $P_0/\phi(d)$，误差同阶。对 $r,d$ 求和，$X^{o(1)}$ 部分总代价 $X^{1-\sigma+o(1)}$。最后用容斥展开 $(br+a,d)=1$，得到
+\[
+       \frac{P_0}{\phi(d)}\sum_{j\mid d}\mu(j)
+                         \#\{r:r\equiv-a\bar b\bmod j\}.
+\]
+对 $j\le L^B$ 用 Siegel--Walfisz 将计数换成 $R_0/\phi(j)$，其余用 $O(R/\phi(j)+1)$ 控制差值。取 $B$ 充分大，使用 $\sum_{d\le X,j\mid d}1/\phi(d)\ll L/\phi(j)$、$\sum_{j>L^B}\phi(j)^{-2}\ll L^{-B/2}$ 和 $\sum_{d\le X}\tau_0(d)/\phi(d)\ll L^{O(1)}$。局部因子为 $(1-1/(q-1))/(q-1)$，即得~\eqref{eq:shift}。
+
+\begin{proof}[定理~\ref{thm:finite} 的最后一步]
+设 $(a,b)\in\mathcal C_1$，取参数满足
+\[
+   \max(\eta,1/4)<\eta',\qquad 2\eta'<\theta_0<\rho_1<\rho_2<557/1064 .
+\]
+取二次幂 $R\in[X^{1-\rho_2},X^{1-\rho_1}/2]$、$P=X/(4aR)$。依~\eqref{eq:rp} 置 $n=arp$、$n'=bm$。则
+\[
+       m=rp+a(r+p)/b,\qquad (br+a)(bp+a)=a^2+b^2m .
+\]
+因 $r+p\equiv0\bmod b^2$，$m$ 为整数且与 $b$ 互素。它也与 $a$ 互素，且 $ab$ 奇时为奇数。因此~\eqref{eq:shift} 给出筛 $m$ 所需的层次 $X^{\theta_0}$。在整除 $2ab$ 的素数以外，局部因子满足 $g(q)=1/q+O(1/q^2)$。筛至 $X^{\eta'}$，因 $2<\theta_0/\eta'<4$，由线性下筛知每个 $R$ 留下 $\gg X/L^3$ 对。因 $p>r>X^{\eta'}$ 是最大的两枚素数，$\gg L$ 个区间上的 $n$ 不重复。由引理~\ref{lem:tail}，去掉 $m$ 含平方因子的总损失为 $o(X/L^2)$。余下满足
+\[
+        0<n''/n-1=(s(a)+1/r+1/p)(s(b)+s(m))-1
+                    \ll_{a,b} L X^{-\eta'}\le X^{-\eta} .
+\]
+下界得证。对 $\eta<1/4$，还可改取 $\eta<\eta'<1/4$、$2\eta'<\theta_0<\min(4\eta',1/2)$ 和 $1/2<\rho_1<\rho_2<1-\eta'$。此时只用引理~\ref{lem:disp} 的小模数部分，它在该模数范围内的证明对 $(1/2,1)$ 的每个紧子区间均适用。因此这一部分独立于~\eqref{eq:pas}。
+\end{proof}
+平移恒等式及指数比较见 \srcfile{latest/lean/Kloosterman19.lean}{Kloosterman19.lean}。这项二分法没有给出可行的搜索上限。正下界只在某个起点以后成立，且起点可能依赖未知的解。
+
+
+\section{只缺少量配对的精确等式}\label{s:graph}
+把~\eqref{eq:question} 左端展开，得到完全二分图上的边权和。Erdős 第 306 题的二分图变体允许选择边集。Tang~\cite{Tang} 和 Li~\cite{Li} 发展了处理半素数问题的有限傅里叶方法。Phillips~\cite{P78} 研究了素数倒数图的限制条件和有限实例。这里仍要求边权和精确等于 1，考察图能接近完全二分图到什么程度。
+\begin{theorem}\label{thm:graph}
+存在一列不相交的等势素数集 $P,Q$，各含 $n/2$ 项，$n\to\infty$，又有缺边集 $\mathcal D\subset P\times Q$，使
+\[
+ \sum_{(p,q)\in(P\times Q)\setminus\mathcal D}\frac1{pq}=1,\qquad
+ |\mathcal D|=(1+o(1))n,\qquad S(P)S(Q)-1=n^{-1/2+o(1)} .
+\]
+在缺边图中，除 $o(n)$ 个点外，每个点的度数恰为 2，最大度至多为 $n^{1/2+o(1)}$。最小和最大素数分别为 $n^{\e^{-2}+o(1)}$ 和 $n^{1+o(1)}$。
+\end{theorem}
+最小素数的指数已达极限。如果最小素数至少是 $n^\alpha$，其中 $0<\alpha<1$ 固定，则
+\[
+ 2\le S(P)+S(Q)\le\sum_{n^\alpha\le p\le n\log^2 n}\frac1p+
+                    \frac1{\log^2 n}=\log(1/\alpha)+o(1).
+\]
+我们没有得到相应的缺边数下界。构造先删去长路径，平均每处理一个点只花略多于一条边。最后用两个较小尺度上的矩形阵列精确调节总质量。
+
+\subsection{局部条件和短修正}
+对于当前保留的图，记 $t_p$ 为 $p$ 的邻点的逆元在 $\F_p$ 中的和。以全体顶点之积乘边权和，再模 $p$，可知既约分母不含 $p$ 当且仅当 $t_p=0$。删去路径 $v_0,\ldots,v_{l+1}$ 的边就能同时处理其所有内部点，只要
+\begin{equation}\label{eq:path}
+ t_{v_i}=v_{i-1}^{-1}+v_{i+1}^{-1}\pmod {v_i}\quad(1\le i\le l).
+\end{equation}
+我们也要逐个处理一些顶点。设 $C$ 含有 $m\gg p/\log^{O(1)}p$ 个异于 $p$ 的素数，均 $\ll p\log^{O(1)}p$。以 $e(u)=\exp(2\pi i u)$ 记指数函数。设对某个固定的 $\nu>0$ 有
+\begin{equation}\label{eq:inv}
+ \max_{p\nmid h}\left|\sum_{q\in C} e(h\bar q/p)\right|\le m p^{-\nu},
+ \qquad \bar q\,q\equiv1\pmod p.
+\end{equation}
+即使禁用 $m/10$ 个元素，每个剩余类仍可表成三个不同元素的逆元之和。事实上，若第一项限于 $C_1\subseteq C$，有序表示数为
+\[
+              |C_1|m^2/p+O(m^2p^{-\nu}\log^{O(1)}p).
+\]
+非零频中，对一个不受限的和用~\eqref{eq:inv}，另两个用柯西不等式及 Parseval 等式。每个剩余类重数至多为对数幂，故误差为 $o(m^3/p)$。再扣去三个位置中出现禁用元素的计数，以及 $O(m\log^{O(1)}p)$ 个含重复项的表示即可。
+
+当 $x^{3/4}\le p\le x^{4/3}$、$p\nmid h$ 时，Fouvry 和 Shparlinski~\cite[定理 3]{FS} 给出
+\[
+     \left|\sum_{\substack{q\le x\\q\ \mathrm{prime},\,q\ne p}}e(h\bar q/p)\right|
+       \ll_\eps (x^{15/16}+p^{1/4}x^{2/3})p^\eps .
+\]
+对端点作差即可对上述规模的素数区间得到~\eqref{eq:inv}，这里要求端点与 $p$ 相差至多对数因子。还可从中抽出若干个指定大小的互不相交组。将随机排列分块，由不放回抽样的集中不等式，任一块的实部和虚部与期望的偏差超过 $m^{2/3}$ 的概率为 $O(\exp(-c m^{1/3}))$。因此对多项式个频率和模数同时成立，可取 $\nu=1/40$。抽样时可暂令 $p$ 的被加项为零，只对不含 $p$ 的块使用结论。
+
+对固定 $c_0>0$ 和 $R^{c_0}\le p<R$，取完整区间 $[R,2R)$ 或 $[2R,4R)$，用其中 $O(\log R)$ 个互异素数即可。当 $p\ge R^{4/5}$ 时，上述指数和估计除以 $m$ 后为 $O(R^{-1/25})$。每类重数为 $O(R/p)$，三元组计数的相对误差因而是 $O(R^{-1/25}\log R)$，重复位置另占 $O(\log^2 R/R)$。当 $p<R^{4/5}$ 时，取 $j=\ceil{C\log R}$，舍弃出现不足 $j$ 次的类至多损失 $jp=o(R/\log R)$ 个素数。由重数上界还剩下 $\gg p/\log R$ 个逆元类。取充分大的 $C$，由 Cauchy--Davenport 定理，$j$ 重和集为 $\F_p$。同类可取不同代表元。
+
+\subsection{用超图匹配选出不交路径}\label{s:paths}
+固定偶数 $l\ge4$，令 $X=Z\log Z$、$M=\fl{Z/(100\log Z)}$，使 $Z$ 趋于无穷。取互不相交、红蓝交替的 $V_0,\ldots,V_{l+1}$，各含 $M$ 枚素数。内部 $l$ 组取自 $(X,X+X/\sqrt{\log X}]$，端点组取自 $(2Z,3Z]$ 和 $(3Z,4Z]$。带经典误差项的素数定理保证候选充足。固定对组外全部内部模数均符合~\eqref{eq:inv} 的选取。每种颜色再加一个辅助组，分别由 $(4Z,5Z]$ 和 $(5Z,6Z]$ 内的素数独立等概率抽取 $M$ 项。其余顶点都在抽样前固定。初始图是完全二分图。
+
+\itemhead{联合分布。}
+任取至多 $2l$ 个内部顶点，其 $t_p$ 联合分布与独立均匀分布的全变差距离对任意 $A$ 都是 $O_{l,A}(Z^{-A})$。只需处理一种颜色。令 $D$ 为该色所考察顶点的乘积，考察异色辅助组的逆元和模 $D$。先以概率 $M/N$ 独立选取 $N$ 个候选素数中的各项，此概率与 0 和 1 均有固定正距离，再条件化于选中 $M$ 项，事件概率为 $\gg N^{-1/2}$。用频率 $\beta\in[0,1]$ 表示数量条件。对非零频 $h\bmod D$，特征函数乘积的绝对值至多为
+\[
+        \prod_u\exp(-c\|h\bar u/D+\beta\|^2),\qquad u\bar u\equiv1\bmod D .
+\]
+令 $L=\log Z$，取 $1\le k\le\ceil{L^2}$ 使 $\|k\beta\|\le L^{-2}$。因 $D$ 的各素因子均超过 $X$，$kh$ 的平衡代表元 $a$ 非零。若原距离小于 $L^{-6}$，存在整数 $b$ 满足
+\[
+        |b|\le 2D/L^2,\qquad ub=a+jD,\qquad |j|\ll Z/L^2+1 .
+\]
+各右端非零且大小为 $Z^{O_l(1)}$，在该尺度至多有 $O_l(1)$ 个素因子。因此这样的 $u$ 只有 $O_l(Z/L^2)=o(N)$ 个。所得上界 $\exp(-c'Z/L^{13})$ 在积分、条件化及对多项式个频率求和之后仍小于任意指定的负幂。由傅里叶反演及中国剩余定理即得结论。
+
+\itemhead{两个矩。}
+以满足~\eqref{eq:path} 的每组 $v_i\in V_i$ 为一条超边，组成 $(l+2)$ 部超图。记度和共度为 $d(v),d(v,w)$，令 $D_0=M^{l+1}/X^l=Z^{1-o(1)}$。两条路径至多涉及 $2l$ 个内部标签，换成独立均匀标签的总误差可忽略。因内部素数均为 $(1+o(1))X$，各点的期望度数为 $(1+o(1))D_0$。我们证明
+\begin{equation}\label{eq:hyp}
+\begin{split}
+ \mathbb E\sum_v(d(v)-D_0)^2&=o_l(MD_0^2),\\
+ \mathbb E\sum_{v\ne w}d(v,w)(d(v,w)-1)&\le Z^2\log^{O_l(1)} Z .
+\end{split}
+\end{equation}
+两条不同的有效路径不能在连续两个位置重合。由相邻两项，可依~\eqref{eq:path} 向前、向后唯一确定另一邻点，因为每个 $V_j$ 的直径都小于内部模数。设有 $k$ 个共同位置，其中 $t$ 个在内部。选定第一条路径，从左到右枚举第二条。在每个共同内部点，两边逆元和相等的条件唯一确定下一点。这些被确定的位置各不相同，也都不在共同位置中。对每个固定的重合方式，至多有 $M^{2(l+2)-k-t}$ 对，同时成立的概率至多为 $(1+o(1))X^{-2l+t}$。当 $k\ge2$ 时乘积至多为 $Z^{4-k}\log^{O_l(1)} Z$。求和给出第二式，在第一式中这部分也可忽略。相同路径对在第一式中贡献 $O_l(MD_0)$。
+
+若只重合于一个端点，两个事件所用标签互不相交。若唯一重合点是内部点 $v\in V_i$，以 $R_v(s)$ 表示从 $V_{i-1},V_{i+1}$ 各取一项、逆元和为 $s\in\F_v$ 的取法数。由~\eqref{eq:inv}、Parseval 等式及各组内的单射性，
+\[
+ \sum_s R_v(s)^2=M^4/v+O(M^3v^{-2\nu})=(1+o(1))M^4/v .
+\]
+这给出四个邻点的相容选法数上界。命中共同标签还要乘以 $1/v$。其余 $2l-2$ 个条件各贡献 $(1+o(1))/X$，因此在 $v$ 处的贡献至多为 $(1+o(1))D_0^2$，端点同样如此。扣去均值项即得~\eqref{eq:hyp} 第一式。
+
+\itemhead{选取路径。}
+以趋于 1 的概率，两和分别为 $o_l(MD_0^2)$ 和至多 $Z^{2+1/10}$。先去掉经过度数超过 $(1+\eps_Z)D_0$ 的点的全部超边，$\eps_Z\downarrow0$ 充分慢。由柯西不等式和第一式，损失 $o_l(MD_0)$ 条超边。再去掉经过初始共度超过 $D_0^{1/2}$ 的点对的超边，另损失 $O(Z^{2+1/10}/D_0^{1/2})=o_l(MD_0)$ 条。此时每条超边大小固定，最大共度至多为度数上界的平方根。由 Molloy 和 Reed 的超图染边定理~\cite[定理 2.1]{EGJ}，剩下的 $(1-o_l(1))MD_0$ 条超边可分拆为至多 $(1+o_l(1))D_0$ 个匹配。取最大的匹配。删去其中 $(1-o_l(1))M$ 条顶点不交路径的边后，除 $o_l(M)$ 个点以外，所有内部点均已处理，且恰好各缺两条边。
+
+\subsection{稀疏矩形上的精确修正}
+取 $[R,2R)$ 和 $[S,2S)$ 中的全体素数为 $V,U$，其中 $S=R^2$。允许预先去掉有界个素数。记
+\[
+ H_V=S(V),\qquad H_U=S(U),\qquad D=D(V)D(U),\qquad
+ L=\log R,\qquad \rho=L^{12}/R .
+\]
+\begin{lemma}\label{lem:adjust}
+当 $R$ 充分大，若 $Dt\in\Z$ 且 $\rho H_VH_U\le t\le 2\rho H_VH_U$，则 $V\times U$ 中有一个子集的权重和恰为 $t$，每行至多取 $O(RL^{11})$ 项，每列至多取 $O(L^{11})$ 项。
+\end{lemma}
+\begin{proof}
+各项以概率 $\theta=t/(H_V H_U)$ 独立入选，总权重 $W$ 的期望为 $t$，方差为 $\sigma^2=\theta(1-\theta)\sum_{p,q}(pq)^{-2}\asymp\theta/(RS L^2)$。我们证明
+\begin{equation}\label{eq:localmass}
+             \Pr(W=t)\sim\frac1{\sqrt{2\pi}\,D\sigma},
+       \qquad \sup_y\Pr(W=y)\ll\frac1{D\sigma}.
+\end{equation}
+因 $0\le W\le H_VH_U<1$ 且 $DW$ 是整数，可直接按模 $D$ 的频率 $h$ 反演，变换为
+\[
+   \Phi(h)=\prod_{p\in V,q\in U}\bigl(1-\theta+\theta e(h/(pq))\bigr).
+\]
+将 $h$ 等同于行标签 $a_p=h\bmod p$ 和列标签 $b_q=h\bmod q$。记模 $pq$ 的平衡代表元为 $m_{pq}$，对应因子绝对值至多为 $\exp(-c\theta |m_{pq}/(pq)|^2)$。
+
+\itemhead{分离标签。}
+固定行标签，称一列各因子绝对值的乘积为该列标签的权重。两个不同标签对应的相位之差模 1 为 $b\bar p/q$，其中 $0<b<q$。满足 $\|b\bar p/q\|<L^{-2}$ 的行仅有 $O(R/L^2+1)$ 个，因为 $p$ 必须整除某个 $b+jq$，其中 $|j|\ll R/L^2+1$，而这些非零整数各只有 $O(1)$ 个该尺度的素因子。由三角不等式，每列至多有一个标签的权重超过
+\[
+ \epsilon_0=\exp(-c_0\theta R/L^5)\le\exp(-c_0L^7)
+\]
+其中绝对常数 $c_0>0$ 充分小。事实上，两组相位距离的平方和在全体行上合计为 $\gg R/L^5$。令 $\delta=1/(\sqrt R\,L)$。若某个整数 $|J|\le4RS\delta$ 与至少 $2/3$ 的行标签相符，则只有 $J\bmod q$ 可能超过该阈值。在这些行上，它的相位距离至多为 $4\delta=o(L^{-2})$。
+
+\itemhead{比较两列。}
+若一列有某个标签使至少 $9/10$ 的行满足 $|m_{pq}|\le\delta pq$，则称该列合格。两列合格即可推出上述 $J$ 存在。对同时满足条件的行写
+\[
+ m_{pq_i}=b_i+k_iq_i,\qquad 0\le b_i<q_i,\qquad |k_i|\le2R\delta+1,\qquad
+ p\mid b_1-b_2+k_1q_1-k_2q_2 .
+\]
+由素因子计数，非零差只涉及 $O((R\delta+1)^2)=o(|V|)$ 行。其余行有 $m_{pq_1}=m_{pq_2}=J$，因 $8RS\delta<S^2\le q_1q_2$，此值唯一。这覆盖了至少 $2/3$ 的行。若范围内有两个这样的整数，它们之差被至少 $|V|/3$ 个行素数整除，故二者相等。
+
+若至多一列合格，则其余每列的所有标签权重和至多为 $\exp(-c\theta |V|\delta^2)+2S\epsilon_0$，因为唯一可能的例外标签也至少有十分之一的行不达标。可能的合格列用 $1+2S\epsilon_0$。由 $\theta |V|\delta^2\asymp\theta/L^3$，乘起来至多为 $\exp(-c'\theta R^2/L^4)$，即使对 $\exp(O(R))$ 种行标签求和仍可忽略。
+
+若 $J$ 存在但漏掉行 $p$，则取列标签 $J\bmod q$ 时该行相位为
+\[
+              J/(pq)+(a_p-J)\bar q/p\pmod 1 .
+\]
+第二项距离整数小于 $L^{-2}$ 的列至多落在模 $p$ 的 $O(p/L^2+1)$ 个剩余类中，共有 $O(S/L^2+S/p)=o(|U|)$ 列。其余列该标签的权重至多为 $\exp(-c\theta/L^4)$，其他标签权重至多为 $\epsilon_0$。乘积至多为 $\exp(-c'\theta R^2/L^5)$，仍足以对所有行标签求和。若 $J$ 与全部行相符，至少有一列不相符的标签组合对每个 $J$ 的总贡献至多为 $(1+2S\epsilon_0)^{|U|}-1$。这样的 $J$ 只有 $O(RS)$ 个。因此取模 $D$ 的平衡代表元时，$|h|\le4RS\delta$ 以外的 $\sum|\Phi(h)|=o(1)$。
+
+\itemhead{小频率和度数。}
+在剩下的范围内，$|\Phi(h)|\le\exp(-c\sigma^2h^2)$，给出~\eqref{eq:localmass} 的一致上界。对固定的 $K$ 和 $|h|\le K/\sigma$，
+\[
+ \Phi(h)e(-ht)=\exp\left(-2\pi^2\sigma^2h^2+
+ O\left(\theta |h|^3\sum_{p,q}(pq)^{-3}\right)\right).
+\]
+误差为 $O_K(1/(RS\sigma))=o(1)$，且 $RS\delta\sigma\to\infty$。取高斯函数的黎曼和，再令 $K\to\infty$，即得~\eqref{eq:localmass}。
+
+固定一行 $p$ 的全部选择，剩余部分的分母为 $D/p$，标准差仍与 $\sigma$ 同阶。由一致上界，剩余部分命中任意目标的概率为 $O(p/(D\sigma))$。因此条件化于 $W=t$ 时，该行坏事件的概率至多放大 $O(p)$ 倍，列同理至多放大 $O(q)$ 倍。无条件的行、列期望度数分别为 $\asymp RL^{11}$、$\asymp L^{11}$。超过两倍期望的指数尾乘以这些因子后求和仍是 $o(1)$。引理得证。
+\end{proof}
+
+\subsection{调节总质量并完成构造}
+\begin{proof}[定理~\ref{thm:graph} 的证明]
+令 $R=2^k$，其中 $k$ 是充分大的奇数，$S=R^2$，取
+\[
+ Z=S\,2^{2\ceil{10\lgb\log R}}\asymp S(\log R)^{20},\qquad
+ \alpha=\e^{-2},\qquad Z^\alpha/\log Z\le Y\le Z^\alpha\log Z .
+\]
+固定 $l$，用第~\ref{s:paths} 节的各组。另选入 $Y$ 至 $2Z$ 的全部素数，将 $[2^j,2^{j+1})$ 按 $j$ 奇红偶蓝染色。预留红档 $[R,2R)$ 和蓝档 $[S,2S)$ 给引理~\ref{lem:adjust}。最高两档 $[Z,2Z)$ 和 $[Z/2,Z)$ 分别为蓝、红。由素数定理及级数 $1-1/2+1/4-\cdots$，蓝点多出 $(2/3+o(1))Z/\log Z$ 个。在 $(6Z,8Z]$ 中从小到大取红色素数补齐。
+
+此时仅辅助组尚未确定，完整图总质量的期望 $B_0$ 是两侧倒数和期望的乘积。由 Mertens 公式，两期望之和为 $\log(\log Z/\log Y)+O_l(1/\log Z)$，之差为 $O_l(1/\log Z)$。后者由二进档主项 $\log(1+1/j)$ 的交错求和及素数定理经典误差项得到。首个不完整区间和 $2Z$ 以上各组贡献 $O_l(1/\log Z)$。当 $Y$ 由上端降到下端，$B_0$ 从小于 1 变为大于 1，两端距离均为 $\gg\log\log Z/\log Z$。
+
+在首次达到 $1+\frac32\rho H_VH_U$ 时停止。每添一枚素数，补齐组也至多增减一枚，故超额为 $O(1/Y)$。从最高两档顶端成对各去掉一枚素数，直到期望回到目标处或略低处。每一对改变 $\asymp1/Z$，故至多去掉 $O(Z/Y+1)=o(M)$ 对，两组仍为素数区间。现在 $B_0=1+\frac32\rho H_VH_U+O(1/Z)$。因不放回抽样的入选指标负相关，辅助组倒数和的方差为 $O(M/Z^2)$。由 $\rho H_VH_U\asymp(\log R)^{10}/R$，以趋于 1 的概率可同时得到所需路径匹配及完整图总质量 $1+(3/2+o(1))\rho H_VH_U$。
+
+删去匹配给出的路径。随后按下列顺序向指定的异色组删边，使当前 $t_p$ 为零。已处理的点不再动。
+\begin{enumerate}
+\item 未匹配的内部点使用异色端点组。
+\item 端点组、辅助组和补齐组使用最高两档中的异色档。
+\item 对高于预留蓝档的各档自上而下处理，每次用紧邻的下一档。
+\item 处理小于 $R$ 的素数，蓝点用 $[R,2R)$，红点用 $[2R,4R)$。
+\item 对严格在两预留档之间的各档自下而上处理，使用紧邻的更高档，最后指向预留蓝档。
+\end{enumerate}
+所指定的边在使用时均仍在图中。第四步以外均可由~\eqref{eq:inv} 作三项修正。每个大小为 $m$ 的目标组接收的请求数至多为 $C_0m$，$C_0$ 是绝对常数。第一步仅为 $o_l(M)$，其余由相邻区间、辅助组和补齐组的大小即得。不计第四步，每使用一个目标 $100(C_0+1)$ 次即禁用，任一时刻禁用的均不足 $m/10$。第四步有 $O(R/\log R)$ 个源点，各用 $O(\log R)$ 条边，每个源点对同一目标至多使用一次。
+
+到此删边总质量为 $O(\log R/R)$。每条边算给源点，路径按顺序定向。目标至少为 $R$，每个源点至多记入 $O(\log R)$ 条边，而源点倒数和有界。因此剩余质量 $W_0$ 满足 $W_0-1=(3/2+o(1))\rho H_VH_U$。由局部条件，其分母整除 $D$。预留矩形尚未动过，由引理~\ref{lem:adjust} 可在那里恰好删去 $W_0-1$。
+
+现有 $n=lM+O(M)$，其中隐常数为绝对常数。路径删去 $(l+1)(1-o_l(1))M$ 条边，三项修正删去 $O(M)+o_l(M)$ 条，第四步用 $O(R)$ 条，矩形用 $O(S(\log R)^{10})=o(M)$ 条。最大缺边度为 $O(R(\log R)^{11})$。沿偶数 $l\to\infty$ 取对角子列，使各固定 $l$ 的误差充分迅速地趋于零，且 $\log l=o(\log R)$，即有 $n=R^{2+o(1)}$。结合素数所在区间及最小素数的上界，定理得证。
+\end{proof}
+
+\Needspace{.60\textheight}
+\subsection{三个有限实例}
+下列实例的保留边权重和均恰为 1，均由另行开展的路径搜索得到。渐近证明不使用这些实例。作为对照，文献~\cite{P78} 中一个 $44\times45$ 的实例缺少 $1\,980$ 对中的 173 对。这里不主张最小性。
+\begin{center}\small
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$n$&$\max(P\cup Q)$&$|\mathcal D|$&保留边数&$\Delta(\mathcal D)$&核验\\
+\midrule
+78&397&143&$1\,378/1\,521$&10&Lean, Python\\
+84&433&153&$1\,611/1\,764$&7&Lean, Python\\
+$6\,000$&$59\,369$&$9\,109$&$8\,990\,891/9\,000\,000$&14&Python\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.142308cm,y=0.142308cm]
+\draw[step=1,color=ink!16,line width=.15pt] (0,0) grid (39,39);
+\foreach \i/\j in {0/32,1/6,1/7,1/8,1/16,1/30,2/4,2/5,2/7,2/13,2/15,2/24,2/29,2/38,3/4,3/9,3/13,3/17,3/23,3/24,4/1,4/9,4/12,4/15,4/16,4/25,5/5,5/7,6/2,6/8,6/9,6/12,6/17,6/19,6/20,7/7,7/8,7/9,7/10,7/13,7/15,7/23,7/34,7/36,8/1,8/2,8/3,8/4,8/8,8/9,8/20,8/21,9/2,9/4,9/7,9/8,9/17,10/8,10/9,10/14,10/20,10/25,11/3,11/7,11/10,11/31,12/6,12/22,13/2,13/3,14/33,14/34,15/10,15/13,15/26,15/27,15/28,16/0,16/13,16/21,17/3,17/10,17/22,17/27,17/31,18/2,18/12,18/15,18/25,18/37,19/5,19/12,19/19,20/8,20/9,21/12,21/13,21/20,21/35,22/5,22/13,22/17,23/11,23/32,23/37,24/18,24/32,25/7,25/28,25/30,25/33,26/34,26/35,27/7,27/24,27/33,28/8,28/22,28/25,28/29,29/8,30/11,30/20,30/21,30/26,31/2,31/29,32/6,32/7,33/7,33/15,34/19,34/32,35/14,35/34,35/36,36/9,36/23,37/16,37/18,38/17,38/30,38/35}{
+  \fill[sea] (\i+.04,\j+.04) rectangle (\i+.96,\j+.96);
+}
+\draw[ink!70,line width=.35pt] (0,0) rectangle (39,39);
+\node[above=2pt,ink] at (19.5,39) {$39\times39\quad|\mathcal D|=143$};
+\node[font=\footnotesize,left=1pt] at (0,.5) {$3$};
+\node[font=\footnotesize,left=1pt] at (0,38.5) {$397$};
+\node[font=\footnotesize,below=1pt] at (.5,0) {$2$};
+\node[font=\footnotesize,below=1pt] at (38.5,0) {$389$};
+\end{tikzpicture}\hspace{8mm}
+\begin{tikzpicture}[x=0.132143cm,y=0.132143cm]
+\draw[step=1,color=ink!16,line width=.15pt] (0,0) grid (42,42);
+\foreach \i/\j in {0/8,0/12,0/15,0/21,1/17,1/39,2/5,2/7,2/27,3/4,3/6,3/7,3/9,3/12,3/16,4/2,4/3,4/5,4/26,4/28,5/5,5/10,5/18,5/23,5/26,6/0,6/2,6/4,6/9,6/11,6/24,6/35,7/1,7/2,7/35,8/2,8/7,8/9,8/10,8/12,8/16,9/4,9/5,9/6,9/7,9/13,9/21,9/24,10/5,10/14,10/29,10/31,10/33,10/38,11/8,11/9,11/11,11/25,12/0,12/1,12/6,12/17,12/20,13/9,13/10,13/14,13/16,13/20,13/24,14/11,14/41,15/9,15/12,15/15,15/17,15/20,16/19,16/24,16/25,16/40,17/15,17/34,18/4,18/16,18/18,18/26,19/6,19/10,19/32,20/3,20/30,21/3,21/20,21/23,21/28,21/34,22/1,22/31,22/37,23/8,23/15,23/17,23/23,23/36,24/18,24/22,24/23,24/30,24/37,25/13,25/14,25/23,26/25,26/33,27/18,27/20,27/23,28/12,28/14,28/17,28/29,29/12,29/27,29/39,30/6,30/21,31/7,31/22,32/2,32/19,32/40,33/8,33/28,34/2,34/8,34/38,35/4,35/25,36/10,36/34,36/37,37/4,37/22,38/21,38/23,39/21,39/35,39/36,40/19,40/27,41/20,41/37,41/41}{
+  \fill[sea] (\i+.04,\j+.04) rectangle (\i+.96,\j+.96);
+}
+\draw[ink!70,line width=.35pt] (0,0) rectangle (42,42);
+\node[above=2pt,ink] at (21,42) {$42\times42\quad|\mathcal D|=153$};
+\node[font=\footnotesize,left=1pt] at (0,.5) {$3$};
+\node[font=\footnotesize,left=1pt] at (0,41.5) {$433$};
+\node[font=\footnotesize,below=1pt] at (.5,0) {$2$};
+\node[font=\footnotesize,below=1pt] at (41.5,0) {$431$};
+\end{tikzpicture}
+\caption{每个深色方格代表一条缺边。$P$ 中的素数自左向右递增，$Q$ 中的素数自下向上递增。两图按精确证书绘制。}\label{fig:grid}
+\end{figure}
+最后一例的 $6\,000$ 个点全为奇素数。\src{latest/evidence} 中各证书依次列出 $P,Q$ 和标为 \src{F} 的缺边行。程序 \srcfile{latest/src/verify_graph.py}{verify\_graph.py} 检验素性、互异性、通分后的整数等式及逐点同余。前两例另有 \srcfile{latest/lean/Graph19.lean}{Graph19.lean}、\srcfile{latest/lean/Witness19.lean}{Witness19.lean} 的形式核验。每例把缺边全部加回都会使质量严格超过 1。定理~\ref{thm:graph} 的论证只能同时控制有界个随机标签，尚不能在完全图上把全部标签同时置零。
+
+\appendix
+\section{合并两侧后出现的平方}\label{s:aff}
+每个解都给出 $(AB)'\pm2AB=(A\pm B)^2$。反之，若 $n$ 无平方因子，$n'+2n=y^2$、$n'-2n=z^2$，其中 $y>z\ge0$，则 $a=(y+z)/2$、$b=(y-z)/2$ 为整数，且 $ab=n$、$a^2+b^2=n'$。故 $a'=b+ia,\ b'=a-ib$ 对某个 $i\in\Z$ 成立。要由这两个因子得到原题的解，还须 $i=0$。计数论证可用于更一般的情形。
+
+\begin{proposition}\label{prop:aff}
+设 $g,u,v$ 为正整数，$i,j$ 为整数，绝对值均不超过 $(\log X)^C$，其中 $C>0$ 固定。若 $a,b\le X$，$ab$ 无平方因子，$(g,ab)=1$，且满足
+\begin{equation}\label{eq:aff}
+                  ga'=ub+ia,\qquad gb'=va+jb ,
+\end{equation}
+则这样的有序对数一致地为 $O_{C,\eps}(X^{8/9+\eps})$。
+\end{proposition}
+\begin{proof}
+由 $a$ 唯一确定 $b$，可先处理 $\max(a,b)\le X^{8/9}$ 的部分。余下各二进段中，参数仍至多为该段尺度的对数幂乘以常数。令 $\alpha=gs(a)-i=ub/a$，$\beta=gs(b)-j=va/b$。两数为正，$\alpha\beta=uv\ge1$，两数及其倒数均为对数幂所界，故两侧总重之差仍为 $o(1)$。下面列出第~\ref{s:energy} 至~\ref{s:select} 节所需的改动。
+
+对 $p\mid b$，由第二式得 $g b/p\equiv va\bmod p$。于是~\eqref{eq:local} 的剩余类改为
+\[
+                   s(a)\equiv i/g+uvp/g^2\pmod {p^2}.
+\]
+该类仍只由参数和素数确定。单素数、双素数的同余估计均不变，后者所需可逆性仍由去掉整除两枚素数之和的因子保证。对前缀 $a_0,b_0$，置 $D=gs(a/a_0), E=gs(b/b_0)$。若第一枚略去的素数 $p$ 超过充分高的对数幂，则 $D<\alpha,\ E<\beta$，且
+\[
+ \frac1{a_0 b_0}\le uv-(\alpha-D)(\beta-E)
+      =D\beta+(\alpha-D)E\ll (\log X)^{O_C(1)}/p ,
+\]
+第一步来自正性及清分母。这就给出~\eqref{eq:prefix} 所需的前缀限制，较小的 $p$ 自动满足。实数约束中用
+\[
+                      s(a)=\frac1g\left(i+\frac{uv}{gs(b)-j}\right).
+\]
+若删去 $b$ 中一段每项权重均有固定正下界的尾段，充分大时分母仍至少为 $\beta/2$，该映射的导数至多为对数幂。于是~\eqref{eq:block} 和~\eqref{eq:gate} 的区间估计至多相差 $T^{o(1)}$ 因子，交换两侧亦然。趋于零的下界仍可换成零。权重选取不需要其他改动。
+\end{proof}
+
+\begin{corollary}\label{cor:tworoot}
+取 $L=\fl{\lgb X}+2$。无平方因子整数 $n\le X$ 中至多有 $O_\eps(X^{4/9+\eps})$ 个允许 $0\le z<y$ 满足
+\[
+         y^2\le 2Ln,\qquad y^2\equiv z^2\equiv n'\pmod n .
+\]
+这包括存在整数 $d<c\le L$ 使 $n'+cn,n'+dn$ 同时为非负平方的所有情形。
+\end{corollary}
+\begin{proof}
+若 $n$ 奇，取 $U=y+z,\ V=y-z,\ g=4$。若 $n$ 偶，则两根均奇，取 $U=(y+z)/2,\ V=(y-z)/2,\ g=1$，此时 $U+V$ 为奇数且 $2\mid UV$。两种情况下均有 $(g,n)=1$、$n\mid UV$ 及 $(U+V)^2=gy^2\le8Ln$。记 $a=(n,U)$、$b=n/a$，写 $U=ar$、$V=bs$，则 $rs\le2L$ 且 $\max(a,b)\le\sqrt{8LX}$。分别模 $a,b$ 化简得到
+\[
+                  ga'=s^2b+ia,\qquad gb'=r^2a+jb,\qquad |i|,|j|\le8L .
+\]
+末个界由 $(bs)^2,(ar)^2\le8Lab$ 得到。对 $O(L^4)$ 组参数分别在 $\sqrt{8LX}$ 处使用命题~\ref{prop:aff} 后求和。关于平移的结论用到 $n'\le Ln$。
+\end{proof}
+另有独立的 Lean 显式界 $2^{143}L^{13}X^{47/96}$，对整数 $L\ge2$ 且 $X\le2^L$ 均成立，见 \srcfile{base/gates/RootCount.lean}{RootCount.lean}。此处 $4/9$ 是总乘积尺度上的指数。将 $X=M^2$ 代入，回到单侧尺度即得 $8/9$。
+
+\subsection{一个平方条件}
+设 $J=\fl{\lgb X}+13$、$|c|\le J$，记 $F_c(X)$ 为满足 $n'+cn=z^2$、$z>0$ 的无平方因子整数 $n\le X$ 的个数。因 $p'=1$，在 $c=0$ 时剔除素数。则
+\[
+                      F_c(X)\le 2^{25}J^6 X^{5/6}.
+\]
+例如 $130'=101$，故加上 $2\cdot130$ 后得到 $19^2$，减去 $2\cdot130$ 后却为负数。
+
+取 $T=2^{\fl{\fl{\lgb X}/6}+2}$，于是 $X\le T^6\le2^{12}X$ 且 $2T^6\le2^J$。若 $n$ 有大于 $T^4$ 的素因子 $p$，写 $n=up$，其中 $u\le T^2$。则 $z^2=(u'+cu)p+u$ 且 $z\le2JT^3$。由既约性并剔除上述素数情形后，$p$ 的系数非零，故由 $(u,z)$ 至多得到 $2JT^5$ 个解。否则分解 $n=uv$，使 $u,v\le T^4$。优先取区间 $[T^2,T^4]$ 内的因子，若无就将小素因子乘至首次达到 $T^2$，而 $n<T^2$ 时用 $u=1$。按 $U/2\le u<U$、$V/2\le v<V$ 作二进分段，则 $U,V\le2T^4$ 且 $UV\le4T^6$。
+
+以 $L_0$ 记不超过 $T$ 的奇素数个数。在每个分段中，对 $u'v+uv'+cuv$ 使用引理~\ref{lem:energy} 的方法，两侧标签取 $s_p(u)$ 和 $-c-s_p(v)$。对每个计入的数对，整除 $uvz$ 的素数至多产生 $5J$ 个例外。当 $L_0\ge10J$ 时，数对个数 $N$ 满足
+\[
+                 NL_0^2\le 2T\big((U+V)L_0^2+2UV(5J)^2\big).
+\]
+事实上，$p,q$ 的双线性型至多为 $T\sqrt{E_1 E_2}$，其中 $E_1,E_2$ 是两侧各自标签相同的数对数。用 $2UV\sqrt{E_1 E_2}\le V^2E_1+U^2E_2$，再代入 $\sum_{p,q}E_1\le UL_0^2+U^2(5J)^2$ 及第二侧同类界。若 $L_0<10J$ 直接用 $N\le UV$。由二项式系数的每个素数幂因子不超过 $T$，有 $2^T\le(T+1)T^{\pi(T)}$，进而 $T\le4JL_0$。两种情形都有 $N\le6408J^4T^5$。对至多 $(J+1)^2$ 个分段求和再加上大素数情形，得 $2^{15}J^6T^5$。完整证明另见 \srcfile{base/layers/Layers.lean}{Layers.lean} 及其导入的文件。
+
+\section{固定和、固定差与短区间}\label{s:slices}
+下面采用稠密因子方法，沿用 Phillips~\cite{Yu,PRare} 介绍的 Yu 在第 313 题中的思路及文献~\cite{PWin} 的因子区间。
+
+\begin{proposition}\label{prop:slices}
+考虑满足 $M\le A\le M+X$ 且 $|P|\,|Q|\le H$ 的解，其中 $M,X\ge0$、$H\ge1$ 为整数。若 $A+B$ 固定或 $B-A$ 固定，则解数至多为
+\[
+          (1+\fl{\lgb V})(V+t),\qquad
+            t=\fl{\sqrt{2HX}},\qquad V=t+2H .
+\]
+\end{proposition}
+\begin{proof}
+对素数并集的任一真子集，记其乘积为 $D$，清分母知~\eqref{eq:question} 中被删掉的乘积项之和至少为 $1/D$。它们至多有 $H$ 项，故某个未用素数不超过 $HD$。依次加入这样的素数，可知对每个 $1\le v\le AB$，在 $[v,Hv]$ 内都有 $AB$ 的因子。事实上，将 $p$ 添入乘积 $D$ 时，$v\le D$ 则用旧因子，$D<v\le p$ 时取 $p$，若 $v>\max(p,D)$ 则对 $v/p$ 取旧因子再乘 $p$。
+
+固定 $r\mid A$、$s\mid B$。对每个 $p\mid r$，固定的和或差给出 $B\bmod p$，故 $A/p\equiv B\bmod p$ 给出 $A\bmod p^2$。对 $p\mid s$ 交换两边。同一 $(r,s)$ 下不同的 $A$ 至少相差 $(rs)^2$。给定整数 $u\ge1$，若 $AB\le u$，用 $(A,B)$ 标记该解，否则选取满足 $u<rs\le H(u+1)=V_0$ 的 $(r,s)$。故计数至多为
+\[
+ \sum_{r\le V_0}\left(\fl{V_0/r}+\sum_{s>u/r}\fl{X/(rs)^2}\right)
+ \le (1+\fl{\lgb V_0})\left(V_0+\fl{2X/u}\right).
+\]
+对内层尾和用 $s^{-2}\le2/s-2/(s+1)$，再将 $r$ 作二进分组，每组对尾和贡献至多 $2X/u$。取 $u=\fl{t/H}+1$ 即有 $V_0\le V$ 且 $2X/u<t+1$。
+\end{proof}
+当 $A,B\le X$ 时，取 $H=(1+\fl{\lgb X})^2$，对给定和或差得到一致上界 $O(\sqrt X\log^2(2X))$。
+
+\subsection{平移方程}
+给定整数 $c\ne0$，计满足 $n'=n+c$ 且对各素数均有 $e_p=v_p(n)<p$ 的 $n\ge1$。当 $M+X\ge1$ 时，令 $J=1+\fl{\lgb(M+X)}$、$t=\fl{\sqrt{2JX}}$，则
+\begin{equation}\label{eq:line}
+    \#\{n\in[M,M+X]\text{ 满足上述条件}\}
+                  \le \max\{t+4J,2|c|\}+t .
+\end{equation}
+对 $M=0$、$0<|c|\le X^{1/20}$，上界为 $O(\sqrt{X\log(2X)})$，改进了文献~\cite[定理 D]{P66} 在同一范围给出的 $X^{3/5}\exp(O(\log X/\log\log X))$。
+
+设 $D=\prod_{p\mid n}p$、$K=n/D$，对 $d\mid D$ 记 $W(d)=\sum_{p\mid d}e_p d/p$。由 $c=K(W(D)-D)$、$(W(D),D)=1$，有 $e_p=1+v_p(|c|)$ 对 $p\mid n$ 成立~\cite{GOS,P66}。故 $D$ 确定 $n$。又 $c\equiv(n/d)W(d)\bmod d$ 确定 $n\bmod d^2$。从 $E=1$ 开始依次加入满足 $p\le2JE$ 的素因子，直到不能再加入，置 $F=D/E$。由 $\sum e_p\le J$ 得 $2E W(F)\le F$。在等式
+\[
+                       c/K=(W(E)-E)F+E W(F)
+\]
+中，第一个括号为非零整数，故 $F\le2|c|$。给定 $u\ge1$，若 $D\le u$，以 $D$ 标记 $n$。否则，若 $F>u$ 则取 $F$，若 $F\le u$ 则依前述因子区间论证乘上 $E$ 在 $[(u+1)/F,2J(u+1)/F]$ 内的一个因子。所得标记 $u<d\le\max\{2J(u+1),2|c|\}$。结合间距及 $\sum_{d>u}d^{-2}\le1/u$ 求和，再取 $u=\fl{t/(2J)}+1$，即得~\eqref{eq:line}。两项区间估计的形式化证明见 \src{base/general}。
+
+\subsection{差在区间内变动时的计数及连分数恢复}
+以下是合作笔记~\cite{Notes} 中利用 Phillips~\cite{PC} 的行列式整除关系得到的估计。对 $1\le C\le X$、$X\ge2$，
+\[
+ \#\{(P,Q)\text{ 满足 }\eqref{eq:question}: A\le X,\ 1\le A-B\le C\}
+                   \ll\sqrt{XC}\,(1+\log X)^{3/2}.
+\]
+令 $M=AB$、$J=\omega(M)$、$H=4\log X$。对 $M$ 的素因子递增序列的任一真前缀，记乘积为 $d$、下一项为 $p$。将每个缺少的乘积项算给其中一个略去的素数，则
+\[
+          1/d\le Js(M)/p,\qquad Js(M)\le J\log(J+1)\le2\log M\le H ,
+\]
+末步使用 $M\ge(J+1)!$ 及 $((J+1)!)^2\ge(J+1)^J$。令 $W=\sqrt{XC}$。当 $M<W$ 时按 $A$ 计数。否则由因子区间论证得因子 $z=rs$，其中 $r\mid A,s\mid B$ 且 $W/\sqrt H\le z\le W\sqrt H$。
+
+固定 $r,s$ 后，由 $B\equiv(A/r)r'\bmod r$ 得任意两组解均有 $r^2\mid A_1B_2-A_2B_1$，同理 $s^2$ 也整除该行列式。将点 $(A,A-B)$ 按斜率排序。由互素性知斜率互异。相邻点与原点构成的三角形面积至少为 $z^2/2$，内部互不相交，均位于面积为 $XC$ 的矩形中。因此上界为
+\[
+ W+\sum_{W/\sqrt H\le z\le W\sqrt H}\tau(z)(1+2W^2/z^2)
+             \ll W\sqrt H(1+\log X)
+\]
+其中用到二进区间上除数函数求和的初等上界。
+
+恢复候选时令 $L=\fl{\sqrt{2XC}}+1$，直接检验 $A<L$，其余枚举 $L\le z=rs\le HL$ 的互素分解。令 $g=A-B$，将
+\[
+           A\equiv-r(r')^{-1}g\bmod r^2,\qquad
+           A\equiv(1+s(s')^{-1})g\bmod s^2
+\]
+合并为 $A\equiv\rho g\bmod z^2$，逆元分别模 $r,s$ 求，模数为 1 时略去。于是 $j=(\rho g-A)/z^2$ 与 $g$ 互素，且
+\[
+                  0<\rho/z^2-j/g<1/(2g^2).
+\]
+故 $j/g$ 必为收敛分数。因行列式绝对值小于 $XC$，每种分解至多恢复一组互素候选。分解数为 $O(\sqrt{XC}(1+\log X)^2)$，未计分解和素性检验的时间。
+
+\section{具体构造的检验}\label{s:construct}
+\subsection{两个互素块}
+在 Qiao 的构造~\cite{Q,Q41} 中，令 $q$ 为奇素数，$m$ 为正奇数，$h=q+2$，设 $y=hm^2-2$ 是异于 $q$ 的素数。若 $P=\{2,q,y\}$ 有配对，则
+\[
+              B=hy+2q=(hm-2)(hm+2)=UV.
+\]
+令 $R,T$ 为两个互素奇因子 $U,V$ 的素因子集。由 $VU'+UV'=2qy=Vq(m-1)+Uq(m+1)$、$q(m-1)<U$ 及 $q(m+1)<2V$，得 Qiao 的两种情形
+\[
+                 U'=q(m-1)+eU,\qquad V'=q(m+1)-eV,\qquad e\in\{0,1\}.
+\]
+我们进一步得到下表的限制。形式化证明见 \srcfile{base/general/Results.lean}{Results.lean}。
+\begin{center}\small
+\begin{tabular}{@{}cccc l@{}}
+\toprule
+$e$ & $q\bmod4$ & $|R|\bmod8$ & $|T|\bmod8$ & 进一步的限制\\
+\midrule
+0 & 1 & 0 & 2 & 两侧均为偶数项\\
+0 & 3 & 6 & 0 & 若 $q=3$，只有此行可行\\
+1 & 1 & 1 & 1 & $|T|\ge9,\ q>9^9 m^8+2m+2$\\
+1 & 3 & 7 & 7 & $|T|\ge7,\ q>7^7 m^6+2m+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+对奇数 $n$，令 $F_n(t)=2(1-\leg{t}{n})$，其中括号为雅可比符号。对无平方因子奇数有
+\[
+                  \omega(n)\equiv1+n(n'-1)+F_n(n')\pmod8 .
+\]
+从 $n=1$ 开始，每加入一个新奇素数 $p$，由二次互反律知 $F$ 项模 8 增加 $(p-1)(n-1)$。代入 $(np)'=n+pn'$，右端即增加 1。相关计数律见 Phillips~\cite[C38--C39]{PC}。由 $hU'\equiv-q^2\bmod U$、$hV'\equiv q^2\bmod V$ 及 $U,V$ 模 $h$ 分别为 $-2,2$，二次互反律给出以下模 8 的等式，
+\[
+ \begin{aligned}
+ F_U(U')&\equiv2(U-1)+(h-1)(U-1)+2(h-1)+F_h(2),\\
+ F_V(V')&\equiv(h-1)(V-1)+F_h(2).
+ \end{aligned}
+\]
+两组项数模 8 分别化为 $1+3q+F_h(2)+e$ 及 $3+3q+F_h(2)-e$。用 2 的补充律即得表中结果。若 $e=1$，置 $k=|T|$、$w=V'$，则 $q=w+2m+2$、$V=mw+2(m+1)^2$。若 $k=1$，则 $w=1$ 且 $V=(2m+1)(m+2)$，矛盾。对 $p\mid V$ 的各项 $V/p$ 用算术几何平均不等式，得 $w^k\ge k^kV^{k-1}>k^k(mw)^{k-1}$，故有表中的 $q$ 下界。
+
+\itemhead{编号 41。}
+取 Qiao 数据~\cite{Q41} 中的 $m=\mathrm{residue}+41\cdot\mathrm{period}$，置 $Y=5m^2-2$。即使不假设 $Y$ 是素数，也没有 $Q$ 能满足 $(1/2+1/3+1/Y)S(Q)=1$。事实上，由 $(5Y+6,6Y)=1$ 得 $B=5Y+6$、$B'=6Y$。令 $D_0$ 为第一组指定的 103 个因子之积，$R=(5m-2)/D_0$、$C=(5Y+6)/R$。验证 $(R,C)=1$，取 $0\le n<R$ 满足 $Cn\equiv6Y\bmod R$。则 $R'\equiv n\bmod R$，故 $s(R)\ge n/R$。取 $L=5\,749\,145\,064\,350\,333$ 和 $x=2^{(R-1)/L}\bmod R$。证书核验 $L$ 的素性及
+\[
+           x^L\equiv1\bmod R,\quad (x-1,R)=1,\quad R<L^{54},\quad 53R<nL .
+\]
+对 $R$ 的每个素因子，$x$ 的阶均为 $L$，故各因子均大于 $L$ 且至多有 53 个。因此 $s(R)<53/L<n/R$，矛盾。此处不必完全分解 $R$，见 \srcfile{base/Index41.lean}{Index41.lean}。
+
+\itemhead{含 283 的固定集合。}
+令 $G$ 为所有不超过 271 的素数再加上 283。设 $P\cup Q=G\cup\{u,v\}$，其中 $u,v$ 是两个不同的新素数。Qiao~\cite{Q} 证明若新素数不超过 1500，只可能为 1087 或 1471。我们排除这两项。取 $d=D(G)u,\ n=d',\ M=n+2d$。则 $(A+B)^2=Mv+d$，且 $v$ 所在侧的乘积等于另一侧的导数，故 $v\le n$。从而 $0<A+B<M$。当 $u=1087$ 时，素数 $385696638034150544760458636615201$ 整除 $M$，但 $d$ 为模该素数的二次非剩余。当 $u=1471$ 时，$M$ 是两个不同奇素数的乘积。按递增顺序检验 $d$ 模 $M$ 的四个平方根，所得 $v$ 分别有非平凡因子 $2,5,2,3$。见 \srcfile{base/Erdos307.lean}{Erdos307.lean}。结合 Qiao 的结果可知，对这个特定的 $G$ 有 $\min(u,v)>1500$。
+
+\subsection{补入一枚或三枚素数}
+以下判据及构造限制来自两位作者的合作笔记~\cite{Notes}。取不交的素数集 $P,R$，设 $k=|P|$、$l=|R|$、$1\le l<k$、$A=D(P)$、$n=D(R)$、$y=n'$、$\eta=y/n$。要求 $n<A<(l+1)n$。将 $P$ 记为 $p_1<\cdots<p_k$，若 $k=2$ 则取 $m=1$，否则取 $m=\fl{k/2}+1$。在 $p_m,\ldots,p_k$ 中取相邻的 $s<p$，使 $1/(s-\eta)-1/(p-\eta)$ 最小。则
+\begin{equation}\label{eq:twotest}
+\begin{gathered}
+           nv-y\mid n^3+y^2(A/v)' \quad(v=s,p)\\
+              \Longleftrightarrow\quad A'=nt,\quad A=n+ty
+                         \quad\text{对某个 }t\in\Z_{>0}.
+\end{gathered}
+\end{equation}
+令 $T=n^2+A'y-An$。由 $vA'=A+v^2(A/v)'$ 得 $nT\equiv n^3+y^2(A/v)'\bmod(nv-y)$。因 $(n,y)=1$，两式要求 $T$ 为两模数的公倍数。两模数的最大公约数整除 $p-s$。对相邻差求和消去中间项，得
+\[
+ \frac{\lcm(ns-y,np-y)}{n^2}
+ \ge\left(\frac1{s-\eta}-\frac1{p-\eta}\right)^{-1}>(k-m)(p_m-\eta).
+\]
+将 $(2j+1)^{-2}$ 与 $1/(4j(j+1))$ 比较得 $\sum_{q\ \mathrm{prime}}q^{-2}<1/2$。由柯西不等式，$s(A)\eta\le(s(A)+\eta)^2/4<(k+l)/8<k/4$，故
+\[
+     |T|/n^2=\big|1+(A/n)(s(A)\eta-1)\big|
+            <\max\{k-1,(k-2)^2/4\}\le(k-m)(p_m-\eta).
+\]
+末步使用 $\eta\le(k-1)/2$、$m\ge2$ 时的 $p_m\ge2m-1$ 及 $p_1\ge2$。故 $T=0$ 且 $n\mid A'$。反向代入即可。若 $t$ 为素数且 $t<\min R$ 即得一组解。反之任取一组解，令 $|P|\ge|Q|$ 后取出 $t=\min Q$ 即符合上述检验。末步素性条件不可省去。取 $P=\{2,3\}$、$R=\{5\}$ 时，两式均成立而 $t=1$。
+
+\itemhead{三枚素数。}
+沿用 Bonfioli 的因数分解思路~\cite{B}。取不交的素数集 $R,T$，其中 $R\ne\varnothing$，令
+\[
+          C=D(R),\quad c=C',\quad H=D(T),\quad d=H',\quad
+          k=CH-cd,\quad F=(cH)^2+kC^2.
+\]
+能在 $R$ 补一枚素数 $p$、在 $T$ 补两枚素数 $u<v$ 而得到解，当且仅当 $k>0$、$(c,H)=1$，且存在满足 $f^2<F$、$f\equiv-cH\bmod k$ 的正因子 $f\mid F$，使下列三个商均为素数，
+\[
+             u=\frac{f+cH}{k},\qquad v=\frac{F/f+cH}{k},\qquad
+             p=\frac{Huv-C}{c}.
+\]
+由 $C+cp=Huv$ 及 $Cp=duv+H(u+v)$ 消去 $p$，得 $kuv=cH(u+v)+C^2$，故 $(ku-cH)(kv-cH)=F$ 且两因子均正。反之展开分解即可恢复两式。若 $u$ 或 $v$ 整除 $H$，则整除 $C^2$，矛盾。故 $Huv$ 无平方因子，且与其导数 $Cp$ 互素。由 $C+cp=Huv$ 排除 $p\mid C$，所添各项都是新素数。
+
+\subsection{三种构造的限制}
+\itemhead{保留含 1 的例子的分组。}
+Bonfioli~\cite{B} 讨论过 $a'=b,\ b'=a-b$，对互素的无平方因子整数 $a,b$，这相当于 $s(a)(1+s(b))=1$。例如 $(6,5)$。若补成 $A=ax,B=by$ 且 $abxy$ 无平方因子，则必须有
+\[
+           y=x+abt,\qquad x'=b^2t,\qquad y'=x-a(a-b)t,\qquad t\ge1.
+\]
+事实上，$b(y-x)=ax'$ 及 $b(y-y')=a(y-x)$ 分别给出 $a,b$ 均整除 $y-x$。若 $y=x$ 则只能 $x=y=1$，与第二式矛盾。反向代入即得充分性。
+
+\itemhead{拆分公共因子。}
+即使在无平方因子整数上，映射 $n\mapsto nn'$ 也有碰撞。取 $c=1173$、$x=12265$、$y=15887$，有 $(cx)'=662y$、$(cy)'=662x$。设 $cxy$ 无平方因子，$c>1$、$x<y$ 且 $cx(cx)'=cy(cy)'$。仅拆分 $c=uv$ 无法使 $ux,vy$ 成为解。写 $(cx)'=hy$、$(cy)'=hx$，展开并用 $(c,c')=1$ 得 $c\mid y^2-x^2$。若有解，则
+\[
+               hy=v^2y+uxv',\qquad hx=u^2x+vyu' .
+\]
+故 $h\ge u^2$ 且 $v=1$ 不可能。于是 $v'=ty$、$t\ge1$，由 $ux=vy'+ty^2>ty^2$ 得 $u>y>v$。此时
+\[
+ u^2\le h=v^2+tux<v^2+u^2x^2/y^2,\qquad
+ u^3v\le u^2(y^2-x^2)<v^2 y^2 ,
+\]
+矛盾。若连同 $x,y$ 的因子一起重新分配，仍有待研究。
+
+\itemhead{相等的部分和。}
+设原题有解且 $A>B$。若不全为零的整数 $r_p,s_q$ 满足
+\[
+ \sum_{p\mid A}r_p A/p=\sum_{q\mid B}s_q B/q=w,\qquad
+ L=\sum_{p\mid A}r_p^2/p+\sum_{q\mid B}s_q^2/q-w^2/(AB),
+\]
+则 $L$ 是正整数。因 $A/p\equiv B\bmod p$，另一侧同理，逐素数化简 $AB L$ 即知整除性。由柯西不等式，两个平方和分别至少为 $w^2/(AB)$。特别地，若系数只取 $0,1$，在 $0<w<B$ 时有 $L=1-(A-w)(B-w)/(AB)<1$。若 $w=B$，逐个模 $B$ 的各素因子则所有 $s_q=0$。故两组不可能有相等的非空子集和。
+
+若系数取自 $\{0,\pm1\}$，记出现的素数之积为 $T$，$C=AB/T$。逐个模素数化简可得 $|w|=Ct$，其中 $t>0$ 与 $T$ 互素。因此 $T'-LT=Ct^2$，又因 $|w|\le B<A$，有 $L=\fl{s(T)}$。未出现的素数恰由 $T'-LT$ 中指数为奇数的素因子确定。若所有素数均出现，奇偶性迫使 $A,B,w$ 全为奇数，且 $0<|w|<B$。此时
+\[
+         A/B<L=(A^2+B^2-w^2)/(AB)<A/B+B/A,\qquad L\equiv AB\bmod 8 .
+\]
+特别地，当 $A/B+B/A\le3$ 时不可能出现这种等式。对于一般解，尚无依据假设存在这样的带符号等式。
+
+\subsection{一个附加判别式条件}
+额外假设 $A^2+10AB+B^2$ 为平方。这相当于存在正整数 $w$ 满足 $w^2+(A+B)w=2AB$。令 $m=(A,w), n=(B,w)$，写 $A=mx$、$B=ny$、$w=tmn$。因 $(t,xy)=1$，由 $t^2mn+t(mx+ny)=2xy$ 得 $t\mid2$。模 $A$ 得 $x\mid tm+y$，同理 $y\mid tn+x$。两个正商之积为 3。必要时交换两侧，可取 $tm+y=x$、$tn+x=3y$。于是
+\[
+         k=2/t\in\{1,2\},\qquad x=(3m+n)/k,\qquad y=(m+n)/k .
+\]
+在该参数化中，若 $mnxy$ 无平方因子且 $A,B>1$，分别将 $A'=B,\ B'=A$ 模 $m,n$ 化简再代回，得等价检验
+\[
+         m'=n-im,\quad n'=3m-jn,\quad x'=ix-2n/k,\quad y'=jy-2m/k.
+\]
+此处 $i,j\ge1$ 且 $ij\le3$，等号迫使 $m=n=1$ 且 $B=1$。故只需检查 $(1,1),(1,2),(2,1)$。取 $m=21$、$n=31$、$k=2$ 时，前两式对 $(1,2)$ 成立，但 $A=987,B=806$ 有 $A'=B'=491$。这说明后两项检验不可忽略。尚未证明~\eqref{eq:question} 蕴含这个附加判别式条件。
+
+\Needspace{.635\textheight}
+\section{核验范围与未决问题}\label{s:verify}
+本版配套的源码与数据见 \release{}。文中区分三类证据。形式化定理可直接在 Lean 中查看命题及其前提。有限计算给出归约、枚举范围、整数检验和日志。解析证明依赖所引数学结果，其中部分代数恒等式和参数选取另作核验。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.395\linewidth}@{}}
+\toprule
+结果&源码入口&核验范围\\
+\midrule
+\eqref{eq:explicit}, \eqref{eq:eight} &
+\src{base/power}, \newline \src{latest/lean/Select9.lean} &
+完整显式 $47/48$ 证明。对 $8/9$ 核验有限选取引理。\\
+删项与 61 项&
+\src{base/joint}, \src{base/det61} &
+Lean，包括~\eqref{eq:gap59} 的证书覆盖性和 $F<10^{300}$。\\
+一侧三项或四项&
+\src{base/Erdos307.lean}, \src{base/plus213} &
+Lean 证明 211、68。推进到 213 还用了两套外部检验。\\
+其他小集合情形&
+\src{small}, \src{base/high15} &
+70、146、65 用外部程序。15 对 46 时 $z>10^{21}$ 由 Lean 核验。\\
+分组与 $F<10^{259}$&
+\src{base/high11} 至 \src{high16}, \src{base/level61} &
+Lean 核验条件归约，前提须用外部搜索。\\
+定理~\ref{thm:search}&
+\src{latest/src}, \src{latest/evidence}, \src{latest/lean} &
+C++ 与 CUDA 搜索。Lean 检验部分归约及 120 和 48 个末端并集。\\
+第~\ref{s:gap} 至~\ref{s:moving} 节&
+\src{latest/src}, \src{latest/lean} &
+纸面证明，另验部分有限不等式、常数及恒等式。\\
+第~\ref{s:graph} 节&
+\src{latest/lean/Witness19.lean}, \newline \src{verify\_graph.py} &
+三例均以精确算术核验，前两例还用 Lean。存在定理为解析证明。\\
+附录~\ref{s:aff} 至~\ref{s:construct}&
+\src{base/gates}, \src{base/layers}, \src{base/general}, \src{base/Index41.lean} &
+显式 $47/96,5/6$、区间界和若干排除由 Lean 核验。$4/9$ 推广依赖命题~\ref{prop:aff}。\\
+\bottomrule
+\end{tabular}
+\end{center}
+形式核验使用 Lean 和 Mathlib v4.31.0。我们以 \src{--trust=0} 编译主要目标，检查输出的公理并运行 \src{leanchecker}。若干模块共用源码或被合并到独立文件中，故文件数不能用作独立定理数。本版还重跑了 206 项比较程序与图例核验，并依据已存输出、输入和末端条件的独立检验复核较大规模搜索。另在隔离测试中故意改动证明目标或证书数据，共 22 例，均被拒绝。本次未重跑全部 CPU 和 GPU 枚举。校验和只能核对文件是否相同。
+
+\Needspace{.47\textheight}
+\subsection{怎样才能判定原题？}
+若给出精确解，只须验证两个整数等式即可独立核对。本文的方法还留下三个具体障碍。
+\begin{enumerate}
+\item 在定理~\ref{thm:first} 的精确第一步构造中，$E=B'-A$ 是 $b\ell$ 的非零倍数。若想靠整除性迫使 $E=0$，就要找到比 $|E|$ 大的正整数整除 $E$。现有的 $b\ell$ 下界和 $|E|$ 上界还做不到这一点。哪怕只剩一枚素数，也可能带有非零剩余。
+\item 在定理~\ref{thm:finite} 的允许范围内固定一个 $\eta$，若能独立于解的存在性证明 $N_+(X,X^\eta)\gg X/\log^2X$，即可证明有解。反之，若能给出 $o(X/\log^2 X)$ 的上界，即可排除全部解。目前的下界须以一组解为起点。
+\item 在 61 项中，连 15 对 46 的分组也还没有排除。即使排除它，较小侧仍有 17 至 30 项的可能。即使把 61 项全部排除，也只能将项数下界提高一项，更大的项数仍待处理。计数上界允许存在一个稀疏但非空的解集。
+\end{enumerate}
+
+\section*{致谢}
+感谢 Vico Bonfioli、D. Phillips 和 Yicheng Qiao 公开稿件、研究笔记、代码及形式化证明。Bonfioli 对二次特征及二周期表述的研究、Phillips 的因子区间与计数问题，以及 Qiao 对有限情形的分段方法，均影响了我们的研究。小集合部分沿用了 Bonfioli 所载 Han Wang 的连分数论证。感谢 Erdős Problems 网站、MathOverflow 的贡献者以及 Lean 和 Mathlib 社区。对持续更新的研究笔记，参考文献标明了本文采用的比较版本。
+
+\section*{作者贡献与人工智能使用说明}
+研究的主体思路和若干关键想法由叶梓、陶纬奇提出。两位作者使用 OpenAI Codex（GPT-6）编写并核验 Lean 形式化证明，设计、实现和运行大规模计算。Codex 也协助检索文献、探索数学方法、推导与检查部分证明，以及起草、修订和翻译本文。两位作者对文中的结论、引用及核验范围负责。本文为预印本，解析论证和外部搜索的覆盖性仍有待独立审阅。
+
+\medskip
+\noindent{\small\textcopyright\ 2026 叶梓、陶纬奇. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. 中英文文本为同一篇论文的两个语言版本。}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}\setlength{\parsep}{0pt}
+\bibitem{EP} T. Bloom (ed.), \href{https://www.erdosproblems.com/307}{Erdős problem 307}, \emph{Erdős Problems}.
+\bibitem{UA} V. Ufnarovski and B. Åhlander, \href{https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf}{How to differentiate a number}, \emph{J. Integer Seq.} \textbf{6} (2003), article 03.3.4.
+\bibitem{MO} R. Israel and J. Rosen, comments on \href{https://mathoverflow.net/questions/320838/product-of-sum-of-reciprocals-of-prime-numbers}{Product of sum of reciprocals of prime numbers}, MathOverflow 320838, 14--15 January 2019.
+\bibitem{B} V. Bonfioli, \href{https://github.com/ElVec1o/erdos307/blob/a46fe87854a8b3028597ba3ff012303edb48362b/paper/erdos307.tex}{On the equation $n''=n$ and a problem of Erdős and Barbeau on products of prime-reciprocal sums}, v1.78.4, 17 December 2026.
+\bibitem{PC} D. Phillips, \href{https://github.com/duggiephresh/erdos-307/blob/8684231efa43390e5974866c1242655557e4d03b/CLAIMS.md}{Erdős problem 307. Index of claims}, public research notes and proofs, revision \texttt{8684231}, 2026.
+\bibitem{P80} D. Phillips, \href{https://github.com/duggiephresh/erdos-307/blob/8684231efa43390e5974866c1242655557e4d03b/two-cycles/density-below-2/NOTE.md}{Density of 2-cycles of the arithmetic derivative. Every constant below 2}, claim C80, Theorem 2, 2026.
+\bibitem{Q} Y. Qiao, \href{https://github.com/YichengQiao/erdos307-lean/tree/658eb1e6cb684bc5d8566e3a02014aaf78da282d}{A Lean proof of the 61-prime lower bound for Erdős problem 307}, code, papers and research notes, 2026.
+\bibitem{HB} D. R. Heath-Brown, \href{https://doi.org/10.1007/BF01475576}{The square sieve and consecutive square-free numbers}, \emph{Math. Ann.} \textbf{266} (1984), 251--259.
+\bibitem{CG} J. Cilleruelo and M. Z. Garaev, \href{https://arxiv.org/abs/1007.1526}{Concentration points on two and three dimensional modular hyperbolas and applications}, arXiv 1007.1526, 2010.
+\bibitem{RS} J. B. Rosser and L. Schoenfeld, \href{https://doi.org/10.1215/ijm/1255631807}{Approximate formulas for some functions of prime numbers}, \emph{Illinois J. Math.} \textbf{6} (1962), 64--94.
+\bibitem{Q11} Y. Qiao, \href{https://github.com/YichengQiao/erdos307-lean/blob/658eb1e6cb684bc5d8566e3a02014aaf78da282d/research/2026-12/computations/eleven19/METHOD-zh.md}{61 项中 11 项一侧的计算方法}, \cite{Q}, 2026.
+\bibitem{P95} D. Phillips, \href{https://github.com/duggiephresh/erdos-307/blob/8684231efa43390e5974866c1242655557e4d03b/gap-ladder/NOTE-2.md}{Near-misses for Erdős \#307. The rung $5/16$ under RH, and an unconditional rung $0.42212$}, claims C94 and C95, 2026.
+\bibitem{Stad} J. Stadlmann, \href{https://arxiv.org/abs/2212.10867v2}{On the mean square gap between primes}, arXiv 2212.10867v2, equation (2.10).
+\bibitem{H12} D. R. Heath-Brown, \href{https://wiki.math.ntnu.no/_media/ma3001/2025h/analyticnumbertheory/heathbrowntwelfthmoment.pdf}{The twelfth power moment of the Riemann-function}, \emph{Quart. J. Math. Oxford Ser.} (2) \textbf{29} (1978), 443--462.
+\bibitem{Kouk} D. Koukoulopoulos, \href{https://dms.umontreal.ca/~koukoulo/documents/publications/shortaps.pdf}{Primes in short arithmetic progressions}, equation (1.1).
+\bibitem{Chen} J. R. Chen, On the representation of a large even integer as the sum of a prime and the product of at most two primes, \emph{Sci. Sinica} \textbf{16} (1973), 157--176.
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, Amer. Math. Soc. Colloq. Publ. \textbf{57}, American Mathematical Society, 2010.
+\bibitem{BV} K. Ford, \href{https://ford126.web.illinois.edu/sieve2023.pdf}{Sieve methods}, lecture notes, 2023, Chapter 3. See also T. Tao, \href{https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/}{The large sieve and the Bombieri--Vinogradov theorem}, 254A, Notes 3, 2015.
+\bibitem{Sed} A. Sedunova, \href{https://arxiv.org/abs/1705.06660}{A logarithmic improvement in the Bombieri--Vinogradov theorem}, arXiv 1705.06660, 2017, Proposition 1.
+\bibitem{BZ} S. Baier and L. Zhao, \href{https://doi.org/10.1016/j.jnt.2007.03.004}{An improvement for the large sieve for square moduli}, \emph{J. Number Theory} \textbf{128} (2008), 154--174.
+\bibitem{Ppush} D. Phillips, \href{https://github.com/duggiephresh/erdos-307/blob/8684231efa43390e5974866c1242655557e4d03b/derivative-density/push/NOTES.md}{Upper density, $n'$ prime, and two steps of the derivative frame}, research notes, 2026.
+\bibitem{Pext} D. Phillips, \href{https://github.com/duggiephresh/erdos-307/blob/8684231efa43390e5974866c1242655557e4d03b/derivative-density/extend/EXTEND.md}{T1 frame-1 extension. Squarefree values of $n'$ beyond $\theta=1/2$, and the full count}, Conjecture D, 2026.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge Studies in Advanced Mathematics \textbf{97}, Cambridge University Press, 2007.
+\bibitem{TZ} J. Thorner and A. Zaman, \href{https://arxiv.org/abs/2108.10878}{Refinements to the prime number theorem for arithmetic progressions}, arXiv 2108.10878, 2021.
+\bibitem{Pas} A. Pascadi, \href{https://arxiv.org/abs/2611.34917v1}{Sums of Kloosterman fractions and applications}, arXiv 2611.34917v1, 2026, Corollary 4.10.
+\bibitem{FR} É. Fouvry and M. Radziwiłł, \href{https://www.mathnet.ru/eng/cheb685}{Another application of Linnik dispersion method}, \emph{Chebyshevskii Sb.} \textbf{19} (2018), no. 3, 148--163.
+\bibitem{Wr} T. Wright, \href{https://arxiv.org/abs/2608.27732}{Trilinear Kloosterman fractions II. Subdyadic intervals and nearly balanced convolutions}, arXiv 2608.27732, 2026.
+\bibitem{DRZ} A. Dong, N. Robles and D. Zeindler, \href{https://arxiv.org/abs/2601.00292}{Bilinear forms with Kloosterman fractions and applications}, arXiv 2601.00292, 2026.
+\bibitem{Tang} Y. Tang, \href{https://doi.org/10.5281/zenodo.20767390}{A machine-checked proof of Erdős Problem 306 in Lean 4}, v0.0.3, Zenodo, 2026, 据 Li~\cite{Li} 转引.
+\bibitem{Li} S. Li, \href{https://arxiv.org/abs/2609.32140}{Unit fractions with semiprime denominators. An elementary proof of Erdős Problem \#306}, arXiv 2609.32140, 2026.
+\bibitem{P78} D. Phillips, \href{https://github.com/duggiephresh/erdos-307/blob/8684231efa43390e5974866c1242655557e4d03b/prime-reciprocal-graphs/NOTES.md}{Prime reciprocal graphs}, claim C78, 2026.
+\bibitem{FS} É. Fouvry and I. E. Shparlinski, \href{https://www.imo.universite-paris-saclay.fr/~etienne.fouvry/Fou-Shpar-Ternary-form.pdf}{On a ternary quadratic form over primes}, Theorem 3.
+\bibitem{EGJ} S. Ehard, S. Glock and F. Joos, \href{https://arxiv.org/abs/1907.09946}{Pseudorandom hypergraph matchings}, arXiv 1907.09946, 2019, Theorem 2.1 (Molloy and Reed).
+\bibitem{Yu} Y. Yu, \href{https://doi.org/10.5281/zenodo.24720979}{Erdős Problem 313. Divisibility-sensitive bounds hold for primary pseudoperfect counts in intervals}, Zenodo, record 24720979, v1, 2026. 据~\cite{PRare} 转引。
+\bibitem{PRare} D. Phillips, \href{https://github.com/duggiephresh/erdos-307/blob/8684231efa43390e5974866c1242655557e4d03b/twist-ladder/RARITY.md}{How often is the small multiplier small? Upper bounds for $N_\tau(X)$}, claims C89 and C90, 2026.
+\bibitem{PWin} D. Phillips, \href{https://github.com/duggiephresh/erdos-307/blob/8684231efa43390e5974866c1242655557e4d03b/two-cycles/WINDOW.md}{A divisor in a window for every 2-cycle, and effective bounds}, claims C62 and C63, 2026.
+\bibitem{P66} D. Phillips, \href{https://github.com/duggiephresh/erdos-307/blob/8684231efa43390e5974866c1242655557e4d03b/two-cycles/SHIFTED_LINES.md}{The lines $n'=n+c$. Structure, a Jacobi law, and a count of non-trivial solutions}, claim C66, 2026.
+\bibitem{GOS} J. M. Grau, A. M. Oller-Marcén and D. Sadornil, \href{https://arxiv.org/abs/2111.14211}{On $\mu$-Sondow numbers}, arXiv 2111.14211, 2021.
+\bibitem{Notes} 叶梓、陶纬奇，Erdős 第 307 题合作笔记，2026 年 12 月 16 日，未刊。本文收录了所用的论证。
+\bibitem{Q41} Y. Qiao, \href{https://github.com/YichengQiao/erdos307-lean/tree/658eb1e6cb684bc5d8566e3a02014aaf78da282d/research/2026-12/computations/squarefree-halves}{两块构造的计算数据}, \src{squarefree-halves}, \cite{Q}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

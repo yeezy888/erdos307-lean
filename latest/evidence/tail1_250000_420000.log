@@ -1,0 +1,3 @@
+BEGIN order=cost max=613 budget=1269857196651921 cut=32 threads=1 tmax=27 all=1555390 selected=777695 lo=250000 hi=420000
+PROGRESS max=613 n=112 shards=[1,2)/2 B=39 G=3 roots=68680/170000 prefix=2921404 built=1093201608 probes=932083824 pairs=367863881 light=282 leaves=0 rankloss=57512 seconds=120.0004
+DONE max=613 n=112 shards=[1,2)/2 B=39 G=3 roots=170000/170000 prefix=5413510 built=1366304780 probes=1173948210 pairs=419330565 light=323 leaves=0 rankloss=105324 seconds=215.9735

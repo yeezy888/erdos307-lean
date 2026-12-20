@@ -1,0 +1,9 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking Kloosterman19
+'E307.Kloosterman19.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Kloosterman19.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Kloosterman19.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Kloosterman19.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Kloosterman19.two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Kloosterman19 with --fresh
+PASS Kloosterman19

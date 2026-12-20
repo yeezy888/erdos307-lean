@@ -1,0 +1,10 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking Range10
+'E307.Range10.det_trans' depends on axioms: [propext, Quot.sound]
+'E307.Range10.cases4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Range10.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Range10.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Range10.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Range10.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Range10 with --fresh
+PASS Range10

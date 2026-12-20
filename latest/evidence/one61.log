@@ -1,0 +1,4 @@
+BEGIN mode=1 k=61 cut=50000 top=2000000000 bits=26 pre=56 target=2/1 threads=4 goal=19999800003999920
+SIEVE small=5133 large=98217154 buckets=1 maxbucket=98217154
+PLAN tasks=140073 begin=0 end=140073 total=140073 sec=20.5007
+DONE bases=743394592 probes=743394592 candidates=1087968432 full=0 hits=0 sec=73.70915

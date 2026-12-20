@@ -1,0 +1,7 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+'E307.Index41.identify' depends on axioms: [propext]
+'E307.Index41.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.no_reciprocal_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.exclude_index41' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Index41
+replaying Index41 with --fresh

@@ -1,0 +1,15 @@
+graph_78.txt
+vertices=78 each_side=39 primes=2..397
+edges=1378 of 1521, missing=143, maximum_missing_degree=10
+degree histogram {1: 4, 2: 23, 3: 18, 4: 12, 5: 10, 6: 3, 7: 2, 8: 3, 9: 2, 10: 1}
+full_mass≈1.059437784552, retained_mass=1, local_congruences=78 PASS
+graph_84.txt
+vertices=84 each_side=42 primes=2..433
+edges=1611 of 1764, missing=153, maximum_missing_degree=7
+degree histogram {1: 1, 2: 23, 3: 22, 4: 12, 5: 14, 6: 9, 7: 3}
+full_mass≈1.074239598556, retained_mass=1, local_congruences=84 PASS
+graph_odd6000.txt
+vertices=6000 each_side=3000 primes=3..59369
+edges=8990891 of 9000000, missing=9109, maximum_missing_degree=14
+degree histogram {1: 63, 2: 2864, 3: 1504, 4: 784, 5: 405, 6: 180, 7: 86, 8: 46, 9: 27, 10: 15, 11: 10, 12: 10, 13: 3, 14: 3}
+full_mass≈1.165334527666, retained_mass=1, local_congruences=6000 PASS

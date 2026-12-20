@@ -1,0 +1,4 @@
+PASS k 61 range 617 40571397 required through 40571397 {'files': 17, 'rounds': 77, 'levels': 77, 'comparisons': 12261329183}
+PASS k 62 range 617 143361 required through 143361 {'files': 9, 'rounds': 63, 'levels': 57, 'comparisons': 29964317361, 'tested': 5}
+k >= 63 forces max <= 489 < 617
+AUDIT PASS H 123 {'files': 26, 'rounds': 140, 'levels': 134, 'comparisons': 42225646544, 'tested': 5}

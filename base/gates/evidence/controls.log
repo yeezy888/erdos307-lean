@@ -1,0 +1,14 @@
+Original build is not modified.
+BadCenter rejected
+BadCenter.lean:101:13: error: unsolved goals
+BadCore rejected
+BadCore.lean:45:4: error: linarith failed to find a contradiction
+BadParity rejected
+BadParity.lean:87:39: error: Tactic `decide` proved that the proposition
+BadAssignment rejected
+BadAssignment.lean:59:48: error: Type mismatch
+BadExponent rejected
+BadExponent.lean:78:13: error: unsolved goals
+BadShift rejected
+BadShift.lean:36:66: error: unsolved goals
+Six negative controls passed.

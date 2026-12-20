@@ -1,0 +1,12 @@
+Original build is not modified.
+BadShift rejected
+BadShift.lean:38:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+BadRatio rejected
+BadRatio.lean:82:15: error: unsolved goals
+BadLinear rejected
+BadLinear.lean:47:2: error: unsolved goals
+BadPower rejected
+BadPower.lean:69:2: error: Type mismatch
+BadSign rejected
+BadSign.lean:113:2: error: unsolved goals
+Five negative controls passed.

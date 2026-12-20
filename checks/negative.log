@@ -1,0 +1,57 @@
+==power==
+Original build is not modified.
+BadSign rejected
+BadSign.lean:21:2: error: unsolved goals
+BadPower rejected
+BadPower.lean:114:26: error: Application type mismatch: The argument
+BadTarget rejected
+BadTarget.lean:70:17: error: unsolved goals
+BadExponent rejected
+BadExponent.lean:69:13: error: unsolved goals
+BadScope rejected
+BadScope.lean:29:17: error: Application type mismatch: The argument
+Five negative controls passed.
+==general==
+Original build is not modified.
+BadGap rejected
+BadGap.lean:74:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+BadWeight rejected
+BadWeight.lean:131:38: error: unsolved goals
+BadBlock rejected
+BadBlock.lean:30:35: error: Tactic `decide` proved that the proposition
+BadWindow rejected
+BadWindow.lean:37:39: error: Application type mismatch: The argument
+Four negative controls passed.
+==layers==
+Original build is not modified.
+BadShift rejected
+BadShift.lean:38:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+BadRatio rejected
+BadRatio.lean:82:15: error: unsolved goals
+BadLinear rejected
+BadLinear.lean:47:2: error: unsolved goals
+BadPower rejected
+BadPower.lean:69:2: error: Type mismatch
+BadSign rejected
+BadSign.lean:113:2: error: unsolved goals
+Five negative controls passed.
+==gates==
+Original build is not modified.
+BadCenter rejected
+BadCenter.lean:101:13: error: unsolved goals
+BadCore rejected
+BadCore.lean:45:4: error: linarith failed to find a contradiction
+BadParity rejected
+BadParity.lean:87:39: error: Tactic `decide` proved that the proposition
+BadAssignment rejected
+BadAssignment.lean:59:48: error: Type mismatch
+BadExponent rejected
+BadExponent.lean:78:13: error: unsolved goals
+BadShift rejected
+BadShift.lean:36:66: error: unsolved goals
+Six negative controls passed.
+Unmodified certificate batch accepted.
+base/build/negative/BadLeaf.lean:9:7692: error: Tactic `decide` proved that the proposition
+BadLeaf rejected.
+base/build/negative/BadWitness.lean:382:4: error: Tactic `decide` proved that the proposition
+BadWitness rejected.

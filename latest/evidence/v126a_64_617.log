@@ -1,0 +1,171 @@
+BEGIN k=64 H=126 low=617 top=1593 lo=112 hi=250 mass=0 volume=10.1 mode=run cap=8000000 pick=0
+SCORE A=0 B=1 T=438895170
+CUT i=44 j=44 t=270690091
+CUT i=45 j=45 t=278682391
+CUT i=44 j=45 t=269999374
+CUT i=46 j=46 t=286689972
+CUT i=45 j=46 t=278006955
+CUT i=44 j=46 t=269314241
+CUT i=47 j=47 t=294786131
+CUT i=46 j=47 t=286103114
+CUT i=45 j=47 t=277410400
+CUT i=48 j=48 t=302965967
+CUT i=47 j=48 t=294282950
+CUT i=46 j=48 t=285590236
+CUT i=49 j=49 t=311172697
+CUT i=48 j=49 t=302489680
+CUT i=47 j=49 t=293796966
+CUT i=50 j=50 t=319392697
+CUT i=49 j=50 t=310709680
+CUT i=48 j=50 t=302016966
+CUT i=51 j=51 t=327638893
+CUT i=50 j=51 t=318955876
+CUT i=49 j=51 t=310263162
+CUT i=48 j=51 t=301551238
+CUT i=52 j=52 t=335923552
+CUT i=51 j=52 t=327240535
+CUT i=50 j=52 t=318547821
+CUT i=49 j=52 t=309835897
+CUT i=53 j=53 t=344220817
+CUT i=52 j=53 t=335517490
+CUT i=51 j=53 t=326845086
+CUT i=50 j=53 t=318133162
+CUT i=54 j=54 t=352579586
+CUT i=53 j=54 t=343845900
+CUT i=52 j=54 t=335203855
+CUT i=51 j=54 t=326491931
+CUT i=55 j=55 t=360974091
+CUT i=54 j=55 t=352207150
+CUT i=53 j=55 t=343598360
+CUT i=52 j=55 t=334886436
+CUT i=56 j=56 t=369403508
+CUT i=55 j=56 t=360599560
+CUT i=54 j=56 t=352005896
+CUT i=53 j=56 t=343315853
+CUT i=52 j=56 t=334538552
+CUT i=57 j=57 t=377867049
+CUT i=56 j=57 t=369024171
+CUT i=55 j=57 t=360416324
+CUT i=54 j=57 t=351779394
+CUT i=53 j=57 t=343002093
+CUT i=58 j=58 t=386341796
+CUT i=57 j=58 t=377456577
+CUT i=56 j=58 t=368838004
+CUT i=55 j=58 t=360239492
+CUT i=54 j=58 t=351476840
+CUT i=59 j=59 t=394849671
+CUT i=58 j=59 t=385916130
+CUT i=57 j=59 t=377288401
+CUT i=56 j=59 t=368678577
+CUT i=55 j=59 t=359984715
+CUT i=54 j=59 t=351180237
+CUT i=60 j=60 t=403379235
+CUT i=59 j=60 t=394393024
+CUT i=58 j=60 t=385758757
+CUT i=57 j=60 t=377139502
+CUT i=56 j=60 t=368514279
+CUT i=55 j=60 t=359709801
+CUT i=61 j=61 t=411919528
+CUT i=60 j=61 t=402863775
+CUT i=59 j=61 t=394229553
+CUT i=58 j=61 t=385605496
+CUT i=57 j=61 t=376987997
+CUT i=56 j=61 t=368250094
+CUT i=61 j=62 t=411347304
+CUT i=60 j=62 t=402722319
+CUT i=59 j=62 t=394098656
+CUT i=58 j=62 t=385476647
+CUT i=57 j=62 t=376842919
+CUT i=56 j=62 t=367994205
+CUT i=61 j=63 t=411256010
+CUT i=60 j=63 t=402638669
+CUT i=59 j=63 t=394014659
+CUT i=58 j=63 t=385388233
+CUT i=57 j=63 t=376657639
+CUT i=61 j=64 t=411184784
+CUT i=60 j=64 t=402566797
+CUT i=59 j=64 t=393938026
+CUT i=58 j=64 t=385304500
+CUT i=57 j=64 t=376483248
+CUT i=61 j=65 t=411116357
+CUT i=60 j=65 t=402493670
+CUT i=59 j=65 t=393857920
+CUT i=58 j=65 t=385175962
+CUT i=61 j=66 t=411036405
+CUT i=60 j=66 t=402409368
+CUT i=59 j=66 t=393767404
+CUT i=58 j=66 t=385013238
+CUT i=61 j=67 t=410988445
+CUT i=60 j=67 t=402354318
+CUT i=59 j=67 t=393704178
+CUT i=61 j=68 t=410937916
+CUT i=60 j=68 t=402296979
+CUT i=59 j=68 t=393639044
+CUT i=61 j=69 t=410908976
+CUT i=60 j=69 t=402259293
+CUT i=59 j=69 t=393592023
+CUT i=61 j=70 t=410876358
+CUT i=60 j=70 t=402217246
+CUT i=59 j=70 t=393509490
+CUT i=61 j=71 t=410841271
+CUT i=60 j=71 t=402172515
+CUT i=61 j=72 t=410804822
+CUT i=60 j=72 t=402126721
+CUT i=61 j=73 t=410774756
+CUT i=60 j=73 t=402087098
+CUT i=61 j=74 t=410746154
+CUT i=60 j=74 t=402048864
+CUT i=61 j=75 t=410722129
+CUT i=60 j=75 t=402014661
+CUT i=61 j=76 t=410694897
+CUT i=60 j=76 t=401977246
+CUT i=61 j=77 t=410665337
+CUT i=60 j=77 t=401943471
+CUT i=61 j=78 t=410643837
+CUT i=61 j=79 t=410615890
+CUT i=61 j=80 t=410586209
+CUT i=61 j=81 t=410570901
+CUT i=61 j=82 t=410542570
+CUT i=61 j=83 t=410528114
+CUT i=61 j=84 t=410506911
+CUT i=61 j=85 t=410489037
+CUT i=61 j=86 t=410483764
+CUT i=61 j=87 t=410483764
+CUT i=61 j=88 t=410483764
+CUT i=61 j=89 t=410483764
+CUT i=61 j=90 t=410483764
+PLANNED sec=0.000
+RANK r=12 L=4 R=1 maxL=54 minR=53 approx=2.03e+04/5.03e+03
+TABLE r=12 cl=144 cr=4 store=R key=4 max=4
+LEVEL r=12 stored=4 expanded=4 blocks=1 probes=144 comparisons=33 candidates=0 tested=0 leaves=0 sec=0.0000
+RANK r=11 L=5 R=1 maxL=56 minR=54 approx=2.15e+04/5.3e+03
+TABLE r=11 cl=202 cr=11 store=R key=5 max=11
+LEVEL r=11 stored=11 expanded=11 blocks=1 probes=202 comparisons=65 candidates=0 tested=0 leaves=0 sec=0.0000
+RANK r=10 L=5 R=2 maxL=57 minR=55 approx=2.33e+04/9.09e+03
+TABLE r=10 cl=301 cr=26 store=R key=6 max=26
+LEVEL r=10 stored=26 expanded=26 blocks=1 probes=301 comparisons=143 candidates=0 tested=0 leaves=0 sec=0.0000
+RANK r=9 L=6 R=3 maxL=59 minR=56 approx=2.56e+04/1.23e+04
+TABLE r=9 cl=448 cr=66 store=R key=8 max=66
+LEVEL r=9 stored=66 expanded=66 blocks=1 probes=448 comparisons=128 candidates=0 tested=0 leaves=0 sec=0.0000
+RANK r=8 L=6 R=3 maxL=60 minR=57 approx=2.79e+04/1.31e+04
+TABLE r=8 cl=670 cr=145 store=R key=9 max=145
+LEVEL r=8 stored=145 expanded=145 blocks=1 probes=670 comparisons=188 candidates=0 tested=0 leaves=0 sec=0.0000
+RANK r=7 L=7 R=4 maxL=62 minR=58 approx=3.02e+04/1.6e+04
+TABLE r=7 cl=967 cr=343 store=R key=10 max=343
+LEVEL r=7 stored=343 expanded=343 blocks=1 probes=967 comparisons=355 candidates=0 tested=0 leaves=0 sec=0.0001
+RANK r=6 L=8 R=6 maxL=64 minR=59 approx=3.29e+04/2.03e+04
+TABLE r=6 cl=1421 cr=844 store=R key=11 max=844
+LEVEL r=6 stored=844 expanded=844 blocks=1 probes=1421 comparisons=598 candidates=0 tested=0 leaves=0 sec=0.0001
+RANK r=5 L=9 R=10 maxL=66 minR=60 approx=3.62e+04/2.6e+04
+TABLE r=5 cl=2013 cr=2355 store=L key=12 max=2013
+LEVEL r=5 stored=2013 expanded=2013 blocks=1 probes=2355 comparisons=1196 candidates=0 tested=0 leaves=0 sec=0.0002
+RANK r=4 L=12 R=17 maxL=70 minR=61 approx=4.11e+04/3.28e+04
+TABLE r=4 cl=2642 cr=5901 store=L key=13 max=2642
+LEVEL r=4 stored=2642 expanded=2642 blocks=1 probes=5901 comparisons=2142 candidates=0 tested=0 leaves=0 sec=0.0003
+RANK r=3 L=17 R=29 maxL=76 minR=62 approx=4.7e+04/4.12e+04
+TABLE r=3 cl=3196 cr=7964 store=L key=13 max=3196
+LEVEL r=3 stored=3196 expanded=3196 blocks=1 probes=7964 comparisons=3280 candidates=0 tested=0 leaves=0 sec=0.0004
+RANK r=2 L=25 R=63 maxL=85 minR=62 approx=5.47e+04/1.03e+06
+TABLE r=2 cl=3493 cr=3792 store=L key=13 max=3493
+LEVEL r=2 stored=3493 expanded=3493 blocks=1 probes=3792 comparisons=1706 candidates=0 tested=0 leaves=0 sec=0.0002
+DONE k=64 H=126 low=617 top=1593 sec=0.003

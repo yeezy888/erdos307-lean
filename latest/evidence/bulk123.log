@@ -1,0 +1,9 @@
+First k primes separately excluded 61 283
+PASS k 61 range 284 40571397 required through 40571397 {'files': 19, 'rounds': 95, 'levels': 95, 'comparisons': 12371909295}
+First k primes separately excluded 62 293
+PASS k 62 range 294 143361 required through 143361 {'files': 11, 'rounds': 82, 'levels': 76, 'comparisons': 30980108508, 'tested': 5}
+First k primes separately excluded 63 307
+PASS k 63 range 308 489 required through 489 {'files': 2, 'rounds': 6, 'levels': 6, 'comparisons': 467}
+k >= 64 forces max <= 1 < 311
+RATIONAL CHECK PASS min(A,B)^2 > (938/1000)^2 * 10^ 123
+AUDIT PASS H 123 {'files': 32, 'rounds': 183, 'levels': 177, 'comparisons': 43352018270, 'tested': 5}

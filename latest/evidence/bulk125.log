@@ -1,0 +1,23 @@
+PASS fra_62_1024.log {'files': 1, 'cuts': 881, 'levels': 17, 'rounds': 21, 'comparisons': 74907109, 'tested': 0, 'leaves': 0}
+PASS fra_62_1048576.log {'files': 1, 'cuts': 417, 'levels': 6, 'rounds': 9, 'comparisons': 124709445, 'tested': 0, 'leaves': 0}
+PASS fra_62_131072.log {'files': 1, 'cuts': 841, 'levels': 11, 'rounds': 23, 'comparisons': 4691629090, 'tested': 4, 'leaves': 0}
+PASS fra_62_16384.log {'files': 1, 'cuts': 1616, 'levels': 19, 'rounds': 24, 'comparisons': 3224101514, 'tested': 3, 'leaves': 0}
+PASS fra_62_2048.log {'files': 1, 'cuts': 1243, 'levels': 16, 'rounds': 20, 'comparisons': 85788129, 'tested': 1, 'leaves': 0}
+PASS fra_62_2097152.log {'files': 1, 'cuts': 283, 'levels': 4, 'rounds': 7, 'comparisons': 16368997, 'tested': 0, 'leaves': 0}
+PASS fra_62_262144.log {'files': 1, 'cuts': 686, 'levels': 8, 'rounds': 19, 'comparisons': 4206089451, 'tested': 1, 'leaves': 0}
+PASS fra_62_32768.log {'files': 1, 'cuts': 1296, 'levels': 19, 'rounds': 26, 'comparisons': 3678026983, 'tested': 5, 'leaves': 0}
+PASS fra_62_4096.log {'files': 1, 'cuts': 1670, 'levels': 17, 'rounds': 21, 'comparisons': 206255275, 'tested': 1, 'leaves': 0}
+PASS fra_62_4194304.log {'files': 1, 'cuts': 167, 'levels': 2, 'rounds': 2, 'comparisons': 8066364, 'tested': 0, 'leaves': 0}
+PASS fra_62_524288.log {'files': 1, 'cuts': 547, 'levels': 7, 'rounds': 14, 'comparisons': 1932991742, 'tested': 2, 'leaves': 0}
+PASS fra_62_617.log {'files': 1, 'cuts': 634, 'levels': 18, 'rounds': 21, 'comparisons': 51422616, 'tested': 0, 'leaves': 0}
+PASS fra_62_65536.log {'files': 1, 'cuts': 1038, 'levels': 14, 'rounds': 25, 'comparisons': 4251195535, 'tested': 4, 'leaves': 0}
+PASS fra_62_8192.log {'files': 1, 'cuts': 1865, 'levels': 18, 'rounds': 22, 'comparisons': 1053193864, 'tested': 3, 'leaves': 0}
+PASS fra_62_8388608.log {'files': 1, 'cuts': 71, 'levels': 1, 'rounds': 1, 'comparisons': 1924146, 'tested': 0, 'leaves': 0}
+PASS fra_63_1024.log {'files': 1, 'cuts': 692, 'levels': 19, 'rounds': 23, 'comparisons': 188975900, 'tested': 0, 'leaves': 0}
+PASS fra_63_617.log {'files': 1, 'cuts': 662, 'levels': 19, 'rounds': 26, 'comparisons': 733644583, 'tested': 3, 'leaves': 0}
+PASS z125a_63_2048.log {'files': 1, 'rounds': 9, 'levels': 7, 'comparisons': 895234826, 'tested': 0, 'leaves': 0}
+PASS z125a_63_4096.log {'files': 1, 'rounds': 7, 'levels': 6, 'comparisons': 66044672, 'tested': 0, 'leaves': 0}
+PASS 62 617 14336182
+PASS 63 617 48928
+PASS min(A,B) > 2.966 * 10^62
+PASS H=125 for k >= 62 using lower limit 617 {'files': 19, 'cuts': 14609, 'levels': 228, 'rounds': 320, 'comparisons': 25490570241, 'tested': 27}

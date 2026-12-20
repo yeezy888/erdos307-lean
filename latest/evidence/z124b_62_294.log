@@ -1,0 +1,22 @@
+BEGIN k=62 H=124 B=61 low=294 top=353 target=2/1 lo=62 hi=71 cap=23000000
+JOIN r=1 stored=L key=5 records=1 expanded=1 probes=9 L=19967426710097719,423265146 R=-94424392161002,21444815
+STEP r=1 lb=61 rb=61 rows=1 comparisons=1 tested=0 leaves=0 sec=0.00001
+JOIN r=2 stored=L key=10 records=43 expanded=43 probes=45 L=19933297017264954,414672321 R=-59088703115065,29985108
+STEP r=2 lb=61 rb=61 rows=43 comparisons=3 tested=0 leaves=0 sec=0.00001
+JOIN r=3 stored=R key=11 records=120 expanded=120 probes=798 L=19901142676428941,405989304 R=-23501514502965,38514672
+STEP r=3 lb=61 rb=61 rows=120 comparisons=43 tested=0 leaves=0 sec=0.00005
+JOIN r=4 stored=R key=12 records=210 expanded=210 probes=8086 L=19869193794639803,397296590 R=12599568529526,47022547
+STEP r=4 lb=61 rb=61 rows=210 comparisons=423 tested=0 leaves=0 sec=0.00033
+JOIN r=5 stored=R key=12 records=252 expanded=252 probes=51210 L=19837648053314881,388584666 R=49499937533217,55497294
+STEP r=5 lb=61 rb=61 rows=252 comparisons=3191 tested=0 leaves=0 sec=0.00202
+JOIN r=6 stored=R key=12 records=210 expanded=210 probes=207171 L=19807436572952343,379807365 R=86674658722809,63960835
+STEP r=6 lb=61 rb=61 rows=210 comparisons=10680 tested=0 leaves=0 sec=0.00790
+JOIN r=7 stored=R key=11 records=120 expanded=120 probes=546401 L=19777762982447891,371002887 R=124697472411022,72390252
+STEP r=7 lb=61 rb=61 rows=120 comparisons=31948 tested=0 leaves=0 sec=0.02107
+JOIN r=8 stored=R key=10 records=45 expanded=45 probes=918822 L=19748944538643856,362154173 R=163607978247598,80784757
+STEP r=8 lb=61 rb=61 rows=45 comparisons=40352 tested=0 leaves=0 sec=0.03412
+JOIN r=9 stored=R key=8 records=10 expanded=10 probes=969424 L=19720291243514916,353296765 R=203448615697798,89143526
+STEP r=9 lb=61 rb=61 rows=10 comparisons=38085 tested=0 leaves=0 sec=0.03568
+JOIN r=10 stored=R key=5 records=1 expanded=1 probes=595811 L=19691962631616899,344422117 R=244942391631408,97440791
+STEP r=10 lb=61 rb=61 rows=1 comparisons=18608 tested=0 leaves=0 sec=0.02232
+DONE k=62 H=124 B=61 low=294 top=353 levels=10 comparisons=143334 tested=0 leaves=0 sec=0.1245

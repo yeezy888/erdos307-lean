@@ -1,0 +1,5 @@
+rows 49961 probes 209551622144 rows with matches 49961
+counts {'fails ArithmeticTest': 3680589, 'matches': 3680589, 'window': 3680589}
+mask-set SHA256 03811f7a421cc6f1e6d4376c454f0b695f7f6389f389118b92a9cd059d55c709
+10^20 hits recovered 76816
+No split satisfies the required conditions at second-largest prime >= 10^18.

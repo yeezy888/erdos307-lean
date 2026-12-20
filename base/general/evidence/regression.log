@@ -1,0 +1,13 @@
+Limit 1000000
+c=-1 [1, 2, 6, 42, 1806, 47058]
+c=+1 [30, 858, 1722, 66198]
+distinct nonempty shifts 433538
+divisor gaps 784301
+formal block substitutions, not solutions 25960
+nontrivial shared products 226808
+odd squarefree counts 405286
+paired inputs 553964
+regular 721990
+regular nonsquarefree 114064
+short intervals 50000
+Finite independent checks passed.

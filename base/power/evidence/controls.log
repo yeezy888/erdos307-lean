@@ -1,0 +1,12 @@
+Original build is not modified.
+BadSign rejected
+BadSign.lean:21:2: error: unsolved goals
+BadPower rejected
+BadPower.lean:114:26: error: Application type mismatch: The argument
+BadTarget rejected
+BadTarget.lean:70:17: error: unsolved goals
+BadExponent rejected
+BadExponent.lean:69:13: error: unsolved goals
+BadScope rejected
+BadScope.lean:29:17: error: Application type mismatch: The argument
+Five negative controls passed.

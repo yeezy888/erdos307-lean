@@ -1,0 +1,114 @@
+bits=2762 W=32340 phi=6720 M=512 H=16558080 stride=87 maxb=107521 backend=FLINT
+initial OK seconds=0.637682
+shift m=1 d=6720 parts=1 block=6721 seconds=0.637732
+level 2 OK sample=377970934 seconds=0.83356
+shift m=2 d=13440 parts=1 block=13441 seconds=0.833601
+level 4 OK sample=123844242 seconds=1.22084
+shift m=4 d=26880 parts=1 block=26881 seconds=1.22089
+level 8 OK sample=443739336 seconds=2.02057
+shift m=8 d=53760 parts=1 block=53761 seconds=2.0206
+level 16 OK sample=521605407 seconds=3.63059
+shift m=16 d=107520 parts=1 block=107521 seconds=3.63063
+level 32 OK sample=943132286 seconds=7.48612
+shift m=32 d=215040 parts=2 block=107521 seconds=7.48615
+  chunk 1/6 multiplications=2 time=9.36475
+  chunk 2/6 multiplications=4 time=10.3407
+  chunk 3/6 multiplications=6 time=11.3064
+  chunk 4/6 multiplications=8 time=12.2789
+  chunk 5/6 multiplications=10 time=13.2276
+  chunk 6/6 multiplications=11 time=13.7137
+level 64 OK sample=177786114 seconds=16.3061
+shift m=64 d=430080 parts=4 block=107521 seconds=16.3061
+  chunk 1/12 multiplications=2 time=19.2054
+  chunk 2/12 multiplications=5 time=20.5518
+  chunk 3/12 multiplications=9 time=22.3326
+  chunk 4/12 multiplications=13 time=24.1511
+  chunk 5/12 multiplications=17 time=25.9417
+  chunk 6/12 multiplications=21 time=27.8174
+  chunk 7/12 multiplications=25 time=29.7185
+  chunk 8/12 multiplications=29 time=31.6709
+  chunk 9/12 multiplications=33 time=33.5361
+  chunk 10/12 multiplications=36 time=34.9255
+  chunk 11/12 multiplications=38 time=35.8694
+  chunk 12/12 multiplications=39 time=36.4068
+level 128 OK sample=484577012 seconds=41.7769
+shift m=128 d=860160 parts=8 block=107521 seconds=41.777
+  chunk 1/24 multiplications=2 time=47.2371
+  chunk 2/24 multiplications=5 time=48.6162
+  chunk 3/24 multiplications=9 time=50.5085
+  chunk 4/24 multiplications=14 time=52.9425
+  chunk 5/24 multiplications=20 time=55.9232
+  chunk 6/24 multiplications=27 time=59.1829
+  chunk 7/24 multiplications=35 time=62.911
+  chunk 8/24 multiplications=43 time=66.7446
+  chunk 9/24 multiplications=51 time=70.6899
+  chunk 10/24 multiplications=59 time=74.509
+  chunk 11/24 multiplications=67 time=78.4481
+  chunk 12/24 multiplications=75 time=82.1538
+  chunk 13/24 multiplications=83 time=85.8595
+  chunk 14/24 multiplications=91 time=89.5381
+  chunk 15/24 multiplications=99 time=93.3513
+  chunk 16/24 multiplications=107 time=97.1551
+  chunk 17/24 multiplications=115 time=101.133
+  chunk 18/24 multiplications=122 time=104.391
+  chunk 19/24 multiplications=128 time=107.254
+  chunk 20/24 multiplications=133 time=109.541
+  chunk 21/24 multiplications=137 time=111.353
+  chunk 22/24 multiplications=140 time=112.73
+  chunk 23/24 multiplications=142 time=113.67
+  chunk 24/24 multiplications=143 time=114.165
+level 256 OK sample=251284850 seconds=125.682
+shift m=256 d=1720320 parts=16 block=107521 seconds=125.682
+  chunk 1/48 multiplications=2 time=134.78
+  chunk 2/48 multiplications=5 time=136.207
+  chunk 3/48 multiplications=9 time=138.094
+  chunk 4/48 multiplications=14 time=140.5
+  chunk 5/48 multiplications=20 time=143.283
+  chunk 6/48 multiplications=27 time=146.711
+  chunk 7/48 multiplications=35 time=150.493
+  chunk 8/48 multiplications=44 time=154.777
+  chunk 9/48 multiplications=54 time=160.035
+  chunk 10/48 multiplications=65 time=165.514
+  chunk 11/48 multiplications=77 time=171.474
+  chunk 12/48 multiplications=90 time=178.313
+  chunk 13/48 multiplications=104 time=185.592
+  chunk 14/48 multiplications=119 time=193.541
+  chunk 15/48 multiplications=135 time=201.991
+  chunk 16/48 multiplications=151 time=210.655
+  chunk 17/48 multiplications=167 time=219.875
+  chunk 18/48 multiplications=183 time=228.927
+  chunk 19/48 multiplications=199 time=237.049
+  chunk 20/48 multiplications=215 time=245.565
+  chunk 21/48 multiplications=231 time=254.311
+  chunk 22/48 multiplications=247 time=262.691
+  chunk 23/48 multiplications=263 time=271.407
+  chunk 24/48 multiplications=279 time=280.351
+  chunk 25/48 multiplications=295 time=289.358
+  chunk 26/48 multiplications=311 time=298.462
+  chunk 27/48 multiplications=327 time=307.633
+  chunk 28/48 multiplications=343 time=316.282
+  chunk 29/48 multiplications=359 time=324.745
+  chunk 30/48 multiplications=375 time=333.917
+  chunk 31/48 multiplications=391 time=342.969
+  chunk 32/48 multiplications=407 time=354.166
+  chunk 33/48 multiplications=423 time=363.672
+  chunk 34/48 multiplications=438 time=371.881
+  chunk 35/48 multiplications=452 time=378.869
+  chunk 36/48 multiplications=465 time=385.407
+  chunk 37/48 multiplications=477 time=392.26
+  chunk 38/48 multiplications=488 time=398.76
+  chunk 39/48 multiplications=498 time=405.015
+  chunk 40/48 multiplications=507 time=410.485
+  chunk 41/48 multiplications=515 time=415.716
+  chunk 42/48 multiplications=522 time=421.633
+  chunk 43/48 multiplications=528 time=426.63
+  chunk 44/48 multiplications=533 time=430.515
+  chunk 45/48 multiplications=537 time=433.528
+  chunk 46/48 multiplications=540 time=435.882
+  chunk 47/48 multiplications=542 time=437.205
+  chunk 48/48 multiplications=543 time=438.154
+level 512 OK sample=255455989 seconds=462.218
+inclusive upper bound=28485204464640
+residue=1989346205381667654623409045464841562959039784616191686632761843694335119528463534924422612362511404682090343081783815469219499244578599725660142414946204610654104203674125126015434169397912010633066119251543149634859786093015493001398181646700194508419528186828347085200988476024577532239832253639554715680204963629263138723686650573629214951022660761690133606280324979726221182476397591943449516578260963069701501724645787697411490992513484752230942669362483403452399031793066089216431423148093544845050774542575845630065799073321332313010293261218463971731654431838162594287271906964523376719659549956890459496953208622824979860122531019502472357177315216323619361971918991876832322536938811166815283958090925300881090290059545703984023523780823057567622752159783142914001884930382598030652806039285016147335434164177818875397632
+gcd=1
+seconds=465.21

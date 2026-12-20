@@ -1,0 +1,1 @@
+'E307.CF.branch0' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,77 @@
+Run  gap_search.py --self-test
+OK   gap_search
+Run  bounds.py
+OK   bounds
+Run  size59.py
+OK   size59
+Run  small_sides.py
+OK   small_sides
+In file included from five/fixplus.cpp:11:
+gmpxx.h:2163:29: warning: identifier '_mpz' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2163 | inline mpz_class operator"" _mpz(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpz
+gmpxx.h:2168:29: warning: identifier '_mpq' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2168 | inline mpq_class operator"" _mpq(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpq
+gmpxx.h:2175:29: warning: identifier '_mpf' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2175 | inline mpf_class operator"" _mpf(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpf
+3 warnings generated.
+In file included from five/high57.cpp:12:
+gmpxx.h:2163:29: warning: identifier '_mpz' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2163 | inline mpz_class operator"" _mpz(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpz
+gmpxx.h:2168:29: warning: identifier '_mpq' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2168 | inline mpq_class operator"" _mpq(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpq
+gmpxx.h:2175:29: warning: identifier '_mpf' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2175 | inline mpf_class operator"" _mpf(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpf
+3 warnings generated.
+Run  five/short.py
+OK   five/short
+Run  five/n56_verify.py
+OK   five/n56
+Run  five/n56_check.py
+OK   five/n56_check
+Run  five63.py
+OK   five63
+Run  ./five/fixplus 5 6 200000 56
+Run  ./five/fixplus 7 8 200000 56
+Run  ./five/fixplus 11 12 200000 56
+Run  ./five/fixplus 13 14 200000 56
+OK   five/fix56
+Run  ./five/fixplus 5 6 200000 58
+Run  ./five/fixplus 7 8 200000 58
+OK   five/fix58
+Run  ./five/high57 5 57
+Run  ./five/high57 5 58
+Run  ./five/high57 7 57
+Run  ./five/high57 7 58
+OK   five/high57
+In file included from level61.cpp:3:
+gmpxx.h:2163:29: warning: identifier '_mpz' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2163 | inline mpz_class operator"" _mpz(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpz
+gmpxx.h:2168:29: warning: identifier '_mpq' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2168 | inline mpq_class operator"" _mpq(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpq
+gmpxx.h:2175:29: warning: identifier '_mpf' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2175 | inline mpf_class operator"" _mpf(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpf
+3 warnings generated.
+Run  ./level61 4 0
+Run  ./level61 4 1
+Run  ./level61 4 2
+Run  ./level61 4 3
+OK   level61
+All requested checks matched.

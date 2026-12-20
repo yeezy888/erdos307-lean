@@ -1,0 +1,9 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking Graph19
+replaying Graph19 with --fresh
+PASS Graph19
+Checking Witness19
+'E307.Graph.graph78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Graph.graph84' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Witness19 with --fresh
+PASS Witness19

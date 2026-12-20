@@ -1,0 +1,5 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking Leaves2000000000
+'E307.Dec19.Leaves.excluded2000000000' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Leaves2000000000 with --fresh
+PASS Leaves2000000000

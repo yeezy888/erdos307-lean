@@ -1,0 +1,2 @@
+cores 65665 mass pairs 65665 low 2000000001 top 4057139702 qmax 570
+PASS integer generation, independent prime counts and end tests {2000000000: 98222287, 4057139702: 192544872} terminals 0

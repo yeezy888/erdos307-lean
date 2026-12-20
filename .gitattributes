@@ -1,0 +1,8 @@
+* -text
+*.xz binary
+*.gz binary
+*.pdf binary
+base/det61/Data*.lean linguist-generated=true
+base/cf61/Data*.lean linguist-generated=true
+latest/lean/Leaves*.lean linguist-generated=true
+*.lean linguist-language=Lean

@@ -1,0 +1,18 @@
+BEGIN k=63 H=124 B=68 low=617 top=1023 target=2/1 lo=112 hi=172 cap=13000000
+JOIN r=1 stored=R key=6 records=60 expanded=60 probes=1227985 L=19983792544570502,422209197 R=-128554084993767,12851990
+STEP r=1 rows=60 comparisons=1151724 tested=0 leaves=0 sec=0.05786
+JOIN r=2 stored=R key=13 records=4410 expanded=4410 probes=2223034 L=19954974100766467,413360483 R=-94424392161002,21444815
+STEP r=2 rows=4410 comparisons=1196188 tested=0 leaves=0 sec=0.11413
+JOIN r=3 stored=R key=17 records=127574 expanded=127574 probes=2634731 L=19926320805637527,404503075 R=-59088703115065,29985108
+STEP r=3 rows=127574 comparisons=2561696 tested=0 leaves=0 sec=0.15987
+JOIN r=4 stored=R key=21 records=1066275 expanded=1066275 probes=1953614 L=19897992193739510,395628427 R=-23501514502965,38514672
+STEP r=4 rows=1066275 comparisons=993412 tested=0 leaves=0 sec=0.18081
+JOIN r=5 stored=L key=20 records=824248 expanded=824248 probes=2748011 L=19870137040536167,386728282 R=12599568529526,47022547
+STEP r=5 rows=824248 comparisons=2161872 tested=0 leaves=0 sec=0.13088
+JOIN r=6 stored=L key=18 records=164937 expanded=164937 probes=1925744 L=19842889084132897,377794796 R=49499937533217,55497294
+STEP r=6 rows=164937 comparisons=1211461 tested=0 leaves=0 sec=0.04875
+JOIN r=7 stored=L key=14 records=11697 expanded=11697 probes=272824 L=19816079432658366,368836778 R=86674658722809,63960835
+STEP r=7 rows=11697 comparisons=194890 tested=0 leaves=0 sec=0.00632
+JOIN r=8 stored=L key=7 records=112 expanded=112 probes=1823 L=19789694208383959,359854620 R=124697472411022,72390252
+STEP r=8 rows=112 comparisons=1613 tested=0 leaves=0 sec=0.00006
+DONE k=63 H=124 B=68 low=617 top=1023 levels=8 comparisons=9472856 tested=0 leaves=0 sec=0.7032

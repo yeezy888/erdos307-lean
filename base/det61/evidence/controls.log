@@ -1,0 +1,7 @@
+Original first block accepted
+build/detverify/Changed.lean:9:40969: error: Tactic `decide` proved that the proposition
+is false
+Changed block rejected
+build/detverify/Lost.lean:9:40457: error: Tactic `decide` proved that the proposition
+is false
+Lost block rejected

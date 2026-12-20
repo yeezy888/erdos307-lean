@@ -1,0 +1,64 @@
+Verification directory .check/run-rs1xQn
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Compiling PrimeMass
+Compiling Kernel
+Compiling Tensor
+Compiling Weights
+Compiling Symbols
+Compiling Sieve
+'E307.PS.square_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Heights
+Compiling Primes
+Compiling SquareBound
+'E307.PS.fixed_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Energy
+'E307.PS.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Incidence
+'E307.PS.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Relation
+Compiling Gap
+'E307.PS.light_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Scale
+Compiling BoxBound
+'E307.PS.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Smooth
+'E307.PS.smooth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Large
+'E307.PS.large_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Total
+'E307.PS.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Power
+'E307.PS.mem_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.all_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Affine
+'E307.PS.Gate.local_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling AffineGap
+'E307.PS.Gate.prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling AffineBox
+'E307.PS.Gate.aff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling AffineSmooth
+'E307.PS.Gate.calm_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling AffineLarge
+'E307.PS.Gate.aff_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling AffineCount
+'E307.PS.Gate.affine_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Roots
+'E307.PS.Gate.normalize_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RootLines
+'E307.PS.Gate.line_lhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.line_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RootCover
+'E307.PS.Gate.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RootCount
+'E307.PS.Gate.repeat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Gates
+'E307.PS.Gate.mem_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.mem_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.cycle_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.shifts_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.all_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.PS.Gate.both_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Gates
+replaying Gates with --fresh
+All checks passed.

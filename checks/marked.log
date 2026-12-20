@@ -1,0 +1,6 @@
+'E307.Mark19.permCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Mark19.hyperbola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Mark19.localStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Mark19.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Mark19.Curved.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Mark19 with --fresh

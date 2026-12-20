@@ -1,0 +1,29 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Index 41. Exact identity checks passed. Digits of Y, R, R2: 2221 836 832
+Order: 5749145064350333 | R-1; gcd(x-1,R) = 1 and x^L mod R = 1
+R < L^54, 53 R < n L. The second obstruction requires gcd(R2,B!)=1 for B = 28485204464640
+Generated sources match. Compiling the standalone file.
+'E307.three_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.four_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1471' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1087' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.necessary61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.second_bound_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.huge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bound213_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height263_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height259_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.identify' depends on axioms: [propext]
+'E307.Index41.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.no_reciprocal_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.exclude_index41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.via_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Erdos307
+replaying Erdos307 with --fresh
+completed 72 modules
+'Erdos307.Next61.FrameFive.small_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.above1500' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Above1500
+Checks completed.

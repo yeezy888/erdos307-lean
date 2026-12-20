@@ -1,0 +1,14 @@
+BEGIN k=61 H=123 B=74 low=2048 top=4095 target=2/1 lo=309 hi=564 cap=12000000
+JOIN r=1 stored=R key=8 records=255 expanded=255 probes=32338926 L=19995129079396005,416907261 R=-59088703115065,26501813
+STEP r=1 rows=255 comparisons=32215535 tested=0 leaves=0 sec=1.68456
+JOIN r=2 stored=R key=17 records=92310 expanded=92310 probes=10696718 L=19968743855121598,407925103 R=-23501514502965,35031377
+STEP r=2 rows=92310 comparisons=7536889 tested=0 leaves=0 sec=0.56344
+JOIN r=3 stored=L key=22 records=2278220 expanded=2278220 probes=13331217 L=19942634194547185,398927063 R=12599568529526,43539252
+STEP r=3 rows=2278220 comparisons=7238301 tested=0 leaves=0 sec=0.43408
+JOIN r=4 stored=L key=19 records=269846 expanded=269846 probes=50354401 L=19916927253673149,389905507 R=49499937533217,52013999
+STEP r=4 rows=269846 comparisons=25920222 tested=0 leaves=0 sec=0.80233
+JOIN r=5 stored=L key=14 records=13229 expanded=13229 probes=17050272 L=19891738336796574,380853156 R=86674658722809,60477540
+STEP r=5 rows=13229 comparisons=13763716 tested=0 leaves=0 sec=0.27012
+JOIN r=6 stored=L key=8 records=133 expanded=133 probes=281723 L=19866800680936224,371785639 R=124697472411022,68906957
+STEP r=6 rows=133 comparisons=146702 tested=0 leaves=0 sec=0.00292
+DONE k=61 H=123 B=74 low=2048 top=4095 levels=6 comparisons=86821365 tested=0 leaves=0 sec=3.7618

@@ -1,0 +1,7 @@
+odd side minimum product 822891775397605193867790505717795363990583661334824624707314926098627967065375935455
+exact bound implies z > 10^21
+G [2, 3, 23, 97, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281]
+D(G) 17293859979321846074185570146 > 2^93
+coarse interval and strict mass-product tests passed
+exact completion fails: z is not integral and z < 10^21
+remainder of (D(Q) - D(G)) modulo N(G) 7606137893942026940173408587

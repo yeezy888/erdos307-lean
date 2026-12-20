@@ -1,0 +1,51 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Checking Erdos307
+'E307.three_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.four_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1471' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.exclude_1087' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.necessary61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.second_bound_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.huge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.bound213_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height263_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height259_of_complete_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.identify' depends on axioms: [propext]
+'E307.Index41.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.no_reciprocal_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.exclude_index41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Index41.via_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Checks
+Checking Coverage
+Checking Radius
+Checking Period
+Checking LocalGap
+Checking Collect
+Checking Gap
+Checking HeightCore
+'E307.Det.height_of_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.Det.gap59_of_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Deletion
+Checking Short
+Checking ModPair
+Checking Signed
+'E307.Det.no_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Data01
+Checking Data02
+Checking Data03
+Checking Data04
+Checking Data05
+Checking Data06
+Checking Data07
+Checking Data08
+'E307.Det.branch0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Height300
+'E307.gap59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.gap59_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.height300' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.no_short61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E307.no_signed61' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Height300 with --fresh
+Height300 checks completed.

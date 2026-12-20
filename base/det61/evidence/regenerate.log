@@ -1,0 +1,14 @@
+{'nodes': 656, 'sieved': 262938, 'certificates': 11928, 'blocks': 300}
+{'nodes': 1257, 'sieved': 551290, 'certificates': 24707, 'blocks': 600}
+{'nodes': 1854, 'sieved': 875714, 'certificates': 38614, 'blocks': 900}
+{'nodes': 2454, 'sieved': 1135980, 'certificates': 49894, 'blocks': 1200}
+{'nodes': 2509, 'sieved': 1137542, 'certificates': 49961, 'blocks': 1255}
+Data01 3534487
+Data02 3469483
+Data03 3553784
+Data04 3844404
+Data05 3893654
+Data06 3931901
+Data07 3503613
+Data08 1159567
+complete 34.89

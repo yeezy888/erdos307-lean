@@ -1,0 +1,19 @@
+PASS CPU 499 6552 roots 276727 prefixes 0 leaves
+PASS CPU 571 68192 roots 11095762 prefixes 2 leaves
+PASS CPU 593 86185 roots 25688757 prefixes 12 leaves
+PASS v593_0 shard 0 [0,197285) 7590897 prefixes 8 leaves
+PASS v593_1 shard 1 [0,197285) 7590832 prefixes 4 leaves
+PASS joint outer coverage 593 394570 roots 15181729 prefixes 12 leaves
+PASS CPU 601 165725 roots 53474005 prefixes 42 leaves
+PASS v613_0 shard 0 [0,131164) 16175678 prefixes 62 leaves
+PASS tail0_131164_210000 shard 0 [131164,210000) 7008701 prefixes 0 leaves
+PASS tail0_210000_420000 shard 0 [210000,420000) 7973531 prefixes 0 leaves
+PASS tail0_420000_777695 shard 0 [420000,777695) 1358060 prefixes 0 leaves
+PASS v613_1 shard 1 [0,164760) 19504104 prefixes 58 leaves
+PASS tail1_164760_250000 shard 1 [164760,250000) 6240244 prefixes 0 leaves
+PASS tail1_250000_420000 shard 1 [250000,420000) 5413510 prefixes 0 leaves
+PASS tail1_420000_777695 shard 1 [420000,777695) 1358057 prefixes 0 leaves
+PASS joint outer coverage 613 1555390 roots 65031885 prefixes 120 leaves
+PASS terminal residues 120 leaves [(59, 1), (67, 5), (71, 1), (73, 3), (79, 6), (83, 5), (89, 3), (97, 7), (101, 3), (103, 2), (107, 8), (109, 12), (113, 9), (127, 7), (131, 5), (137, 4), (139, 3), (149, 4), (151, 1), (157, 4), (163, 2), (167, 4), (173, 3), (179, 2), (181, 3), (193, 2), (197, 3), (199, 2), (223, 1), (227, 1), (229, 1), (233, 1), (239, 1), (241, 1)]
+largest prime counts [(563, 1), (569, 1), (577, 3), (587, 1), (593, 6), (599, 11), (601, 19), (607, 27), (613, 51)]
+Coverage, overlap and leaf checks passed. Inner solver is external computation.
